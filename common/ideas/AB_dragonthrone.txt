@@ -88,6 +88,18 @@ TCR_ideas = {
 	
 	trigger = {
 		tag = TCR
+		### ABF Modified Trigger [[[
+		NOT = {
+			OR = {
+				has_country_flag = abf_tcr_china_path
+				has_country_flag = abf_tcr_india_path
+				has_country_flag = abf_tcr_persia_path
+			}
+		}
+		NOT = {
+			has_country_flag = kus_evolved_ideas
+		}
+		### ]]]
 	}
 	free = yes		
 	
@@ -135,6 +147,15 @@ TOC_ideas = {
 		NOT = {
 			tag = KUS
 		}
+		### ABF Modified Trigger [[[
+		NOT = {
+			OR = {
+				has_country_flag = abf_tcr_china_path
+				has_country_flag = abf_tcr_india_path
+				has_country_flag = abf_tcr_persia_path
+			}
+		}
+		### ]]]
 	}
 	free = yes		
 	

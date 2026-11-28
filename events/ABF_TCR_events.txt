@@ -7,29 +7,33 @@ normal_or_historical_nations = yes
 
 #### Shared [[[
 
-# 1.) Nexus of the World - Choose a direction
+# 0.) BRANCHING MISSIONS
 country_event = {
-	id = ABF_tcr_event.1
-	title = ABF_tcr_event.1.t
-	desc = ABF_tcr_event.1.d
+	id =  ABF_tcr_event.0
+	title =  ABF_tcr_event.0.t
+	desc =  ABF_tcr_event.0.d
 	picture = CITY_DEVELOPMENT_eventPicture
 	is_triggered_only = yes
 
 
 	option = { #India
-		name = ABF_tcr_event.1.a
+		name =  ABF_tcr_event.0.a
 		ai_chance = { factor = 33 }
 		set_country_flag = abf_tcr_india_path
 		country_event = { id = ABF_tcr_event.2 }
+		hidden_effect = {
+			if = {
+ 				limit = { has_custom_ideas = no }
+ 				swap_free_idea_group = yes
+			}
+		}
 		custom_tooltip = AB_EMPTY
+		change_technology_group = iranian
+		change_unit_type = iranian
 		override_country_name = abf_tcr_kushan
 		change_country_color = { 
 			color = { 33  96  48 } 
 		}
-		swap_non_generic_missions = yes
-		custom_tooltip = AB_EMPTY
-		change_technology_group = iranian
-		change_unit_type = iranian
 		custom_tooltip = AB_EMPTY
 		enable_estate_effect = {
 			estate = estate_jains
@@ -40,19 +44,11 @@ country_event = {
 			}
 		}
 		custom_tooltip = AB_EMPTY
-		hidden_effect = {
-			if = {
- 				limit = { has_custom_ideas = no }
- 				country_event = { id = ideagroups.1 } #Swap Ideas
-			}
-		}
 		unlock_government_reform = {
 			government_reform = ABF_tcr_kushan_confederacy
 		}
 		hidden_effect = {
 			add_government_reform = ABF_tcr_kushan_confederacy
-		}
-		hidden_effect = {
 			balkh_area = {
 				limit = {
 					NOT = {
@@ -101,28 +97,28 @@ country_event = {
 	}
 
 	option = { #Persia
-		name = ABF_tcr_event.1.b
-		ai_chance = { factor = 3 }
+		name =  ABF_tcr_event.0.b
+		ai_chance = { factor = 33 }
 		set_country_flag = abf_tcr_persia_path
 		country_event = { id = ABF_tcr_event.4 }
-		custom_tooltip = AB_EMPTY
-		change_country_color = { 
-			color = { 86 17  62 }
+		hidden_effect = {
+			if = {
+ 				limit = { has_custom_ideas = no }
+ 				swap_free_idea_group = yes
+			}
 		}
-		swap_non_generic_missions = yes
 		custom_tooltip = AB_EMPTY
 		change_technology_group = iranian
 		change_unit_type = iranian
+		change_country_color = { 
+			color = { 86 17  62 }
+		}
 		custom_tooltip = AB_EMPTY
 		unlock_government_reform = {
 			government_reform = ABF_tcr_persianempire
 		}
 		hidden_effect = {
 			add_government_reform = ABF_tcr_persianempire
-			if = {
- 				limit = { has_custom_ideas = no }
-				country_event = { id = ideagroups.1 } #Swap Ideas
- 			}
 			khorasan_region = {
 				limit = {
 					NOT = {
@@ -138,32 +134,32 @@ country_event = {
 	}
 
 	option = { #China
-		name = ABF_tcr_event.1.c
+		name =  ABF_tcr_event.0.b
 		ai_chance = { factor = 33 }
 		set_country_flag = abf_tcr_china_path
 		country_event = { id = ABF_tcr_event.6 }
 		custom_tooltip = AB_EMPTY
+		hidden_effect = {
+			if = {
+ 				limit = { has_custom_ideas = no }
+ 				swap_free_idea_group = yes
+			}
+		}
+		change_technology_group = chinese
+		change_unit_type = chinese
 		override_country_name = abf_tcr_lesser_yuezhi
 		change_country_color = { 
 			color = { 249 191 1 }
 		}
-		swap_non_generic_missions = yes
-		custom_tooltip = AB_EMPTY
-		change_technology_group = chinese
-		change_unit_type = chinese
 		custom_tooltip = AB_EMPTY
 		unlock_government_reform = {
 			government_reform = ABF_tcr_yuezhi_warlord
 		}
 		hidden_effect = {
 			add_government_reform = ABF_tcr_yuezhi_warlord
-			if = {
-				limit = { has_custom_ideas = no }
- 				country_event = { id = ideagroups.1 } #Swap Ideas
-			}
 		}
 		custom_tooltip = AB_EMPTY
-		event_target:emperor_of_china = {
+		event_target:EmperorOfChina = {
 			create_subject = {
 				subject_type = tributary_state
 				subject = TCR
@@ -205,6 +201,28 @@ country_event = {
 	}
 }
 
+# 1.) Nexus of the World - Choose a direction
+country_event = {
+	id = ABF_tcr_event.1
+	title = ABF_tcr_event.1.t
+	desc = ABF_tcr_event.1.d
+	picture = CITY_DEVELOPMENT_eventPicture
+	is_triggered_only = yes
+
+
+	option = { #India
+		name = ABF_tcr_event.1.a
+		ai_chance = { factor = 33 }
+		custom_tooltip = ABF_TCR_BRANCHING_MISSIONS_UNLOCK_TT
+		hidden_effect = {
+			ab_enable_branching_mission_review = {
+				key = ABF_TCR1_BRANCHING
+				ai_event_id = ABF_tcr_event.0 
+			}
+		}
+	}
+}
+
 # 2A.) Indian Religion #1
 country_event = {
 	id = ABF_tcr_event.2
@@ -239,6 +257,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = mahayana
+			set_heir_religion = mahayana
 			capital_scope = {
 				change_religion = mahayana
 			}
@@ -267,6 +287,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = buddhism
+			set_heir_religion = buddhism
 			capital_scope = {
 				change_religion = buddhism
 			}
@@ -275,8 +297,38 @@ country_event = {
 		}	
 	}
 
-	option = { #More Options
+	option = { #Convert to Zunist
 		name = ABF_tcr_event.2.e
+		ai_chance = { factor = 33 }
+		trigger = {
+			NOT = {
+				ROOT = {
+					religion = zunist
+				}
+		 	}
+		}
+
+		ROOT = {
+			change_religion = zunist
+		}
+		custom_tooltip = AB_EMPTY
+		add_country_modifier = {
+			name = "abf_conversion_zeal"
+			duration = 3650
+		}
+		hidden_effect = {
+			set_ruler_religion = zunist
+			set_heir_religion = zunist
+			capital_scope = {
+				change_religion = zunist
+			}
+			add_prestige = 50
+			add_stability = 1
+		}	
+	}
+
+	option = { #More Options
+		name = ABF_tcr_event.2.f
 		ai_chance = { factor = 33 }
 		country_event = { id = ABF_tcr_event.3 }
 	}
@@ -311,6 +363,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = vajrayana
+			set_heir_religion = vajrayana
 			capital_scope = {
 				change_religion = vajrayana
 			}
@@ -339,6 +393,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = hinduism
+			set_heir_religion = hinduism
 			capital_scope = {
 				change_religion = hinduism
 			}
@@ -367,6 +423,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = nestorian
+			set_heir_religion = nestorian
 			capital_scope = {
 				change_religion = nestorian
 			}
@@ -396,6 +454,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = zoroastrian
+			set_heir_religion = zoroastrian
 			capital_scope = {
 				change_religion = zoroastrian
 			}
@@ -419,6 +479,7 @@ country_event = {
 	desc = ABF_tcr_event.4.d
 	picture = east_asian_ANGRY_MOB_eventPicture
 	is_triggered_only = yes
+
 	option = { #Keep current religion
 		name = ABF_tcr_event.4.a
 		ai_chance = { factor = 33 }
@@ -446,6 +507,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = zoroastrian
+			set_heir_religion = zoroastrian
 			capital_scope = {
 				change_religion = zoroastrian
 			}
@@ -476,6 +539,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = manichaean
+			set_heir_religion = manichaean
 			capital_scope = {
 				change_religion = manichaean
 			}
@@ -520,6 +585,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = orthodox
+			set_heir_religion = orthodox
 			capital_scope = {
 				change_religion = orthodox
 			}
@@ -549,6 +616,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = sunni
+			set_heir_religion = sunni
 			capital_scope = {
 				change_religion = sunni
 			}
@@ -578,6 +647,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = shiite
+			set_heir_religion = shiite
 			capital_scope = {
 				change_religion = shiite
 			}
@@ -625,6 +696,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = confucianism
+			set_heir_religion = confucianism
 			capital_scope = {
 				change_religion = confucianism
 			}
@@ -653,6 +726,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = buddhism
+			set_heir_religion = buddhism
 			capital_scope = {
 				change_religion = buddhism
 			}
@@ -696,6 +771,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = vajrayana
+			set_heir_religion = vajrayana
 			capital_scope = {
 				change_religion = vajrayana
 			}
@@ -724,6 +801,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = mahayana
+			set_heir_religion = mahayana
 			capital_scope = {
 				change_religion = mahayana
 			}
@@ -752,6 +831,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = nestorian
+			set_heir_religion = nestorian
 			capital_scope = {
 				change_religion = nestorian
 			}
@@ -780,6 +861,8 @@ country_event = {
 			duration = 3650
 		}
 		hidden_effect = {
+			set_ruler_religion = maitreya
+			set_heir_religion = maitreya
 			capital_scope = {
 				change_religion = maitreya
 			}
@@ -1196,6 +1279,7 @@ country_event = {
 	#Buddhist/Hindu Option
 	option = {
 		name = abf_tcr_india_event.2.a
+
 		trigger = {
 			OR = {
 				ROOT = {
@@ -1212,7 +1296,16 @@ country_event = {
 				}
 			}
 		}
-
+		524 = {
+			move_capital_effect = yes
+			change_province_name = "Mathura"
+			rename_capital = "Mathura"
+			custom_tooltip = AB_EMPTY
+			add_province_modifier = {
+				name = abf_tcr_mathura
+				duration = -1
+			}
+        }
 		set_country_flag = ABF_tcr_built_mathura_temple_allowed
 		524 = {
 			add_great_project = {
@@ -1239,6 +1332,16 @@ country_event = {
 			}
 		}
 
+		524 = {
+			move_capital_effect = yes
+			change_province_name = "Mathura"
+			rename_capital = "Mathura"
+			custom_tooltip = AB_EMPTY
+			add_province_modifier = {
+				name = abf_tcr_mathura
+				duration = -1
+			}
+        }
 		set_country_flag = ABF_tcr_built_mathura_temple_allowed  
 		524 = {
 			add_great_project = {
@@ -1260,11 +1363,22 @@ country_event = {
 	option = {
 		name = abf_tcr_india_event.2.c
 		trigger = {
-			ROOT = {
+			OR = {
 				religion = zoroastrian
+				religion = zunist
 			}
 		}
 
+		524 = {
+			move_capital_effect = yes
+			change_province_name = "Mathura"
+			rename_capital = "Mathura"
+			custom_tooltip = AB_EMPTY
+			add_province_modifier = {
+				name = abf_tcr_mathura
+				duration = -1
+			}
+        }
 		set_country_flag = ABF_tcr_built_mathura_temple_allowed  
 		524 = {
 			add_great_project = {

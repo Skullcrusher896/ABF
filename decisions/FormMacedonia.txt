@@ -18,6 +18,14 @@ country_decisions = {
 		effect = {
 			add_prestige = 25
 			change_tag = MAC
+			#### ABF clear country name so you become Macedonia [[[
+			if = {
+				limit = {
+					has_country_flag = abf_tcr_persia_path
+				}
+				restore_country_name_effect = yes
+			}
+			### ]]]
 			### ABF TCR Modified Effect/Prevent decision again [[[
 			clr_country_flag = abf_tcr_macedona_rename_flag
 			# ]]]

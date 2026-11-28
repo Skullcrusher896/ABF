@@ -37,19 +37,24 @@ chinafire = {
 	allow_normal_conversion = yes
 	potential = {
 		is_revolutionary = no
+		### ABF modified potential [[[
 		OR = {
 			culture_group = east_asian
 			tag = CDL
-			### ABF modified potential [[[
 			has_country_flag = abf_tcr_china_path
-			### ]]]
 		}
 		NOT = {
 			tag = YUA
 		}
+		NOT = {
+			has_unlocked_government_reform = {
+				government_reform = abf_tcr_china_eight_banners_reform
+			}
+		}
+		### ]]]
 	}
 	modifiers = {
-			fire_damage = 0.1
+		fire_damage = 0.1
 	}
 }
 

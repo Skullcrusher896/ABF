@@ -16,6 +16,7 @@ ab_zun_1_start = {
 		required_missions = {
 			zun_zunbils
 		}
+
 		trigger = {
 			makran_area = {
 				type = all
@@ -29,7 +30,7 @@ ab_zun_1_start = {
 		}
 		
 		effect = {
-			create_admiral = { tradition = 35 }
+			add_sailors = 500
 			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = zun_naval_buildup
@@ -74,7 +75,7 @@ ab_zun_1_start = {
 		}
 
 		effect = { 
-			add_sailors = 2500
+			create_admiral = { tradition = 50 }
 			custom_tooltip = AB_EMPTY
 			define_advisor = {
 				type = naval_reformer
@@ -221,19 +222,27 @@ ab_india_zun_1 = {
 
 		trigger = { 
 			504 = {
-				owned_by = ROOT
+				development = 25
+				has_tax_building_trigger = yes
+				has_trade_building_trigger = yes
+				OR = {
+					has_dock_building_trigger = yes
+					has_shipyard_building_trigger = yes
+				}
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			504 = {
 				trade_share = {
 					country = ROOT
 					share = 50
 				}
-				development = 25
-				has_dock_building_trigger = yes
-				has_shipyard_building_trigger = yes
-				has_trade_building_trigger = yes
 			}
 		}
 
 		effect = { 
+			set_country_flag = scaling_trader_shh
+			custom_tooltip = AB_SHH_Merchant_trade_power_tt
+			custom_tooltip = AB_EMPTY
 			504 = {
 				add_province_modifier = {
 					name = abf_zun_tattagird
@@ -242,11 +251,14 @@ ab_india_zun_1 = {
 				center_of_trade = 2
 			}
 			custom_tooltip = AB_EMPTY
-			set_country_flag = scaling_trader_shh
-			custom_tooltip = AB_SHH_Merchant_trade_power_tt
-			custom_tooltip = AB_EMPTY
-			set_country_flag = has_trade_building_grant_dip
-			custom_tooltip = HAS_BUILD_TRADE_BUILDINGS
+			504 = {
+				add_trade_modifier = {
+					who = root
+					duration = 7300
+					power = 35
+					key = mer_sindh_conquest
+				}
+			}
 		}
 	}
 
@@ -274,34 +286,36 @@ ab_india_zun_1 = {
 		}
 
 		trigger = { 
+			2054 = {
+				religion = zunist
+				has_tax_building_trigger = yes
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			2053 = {
+				religion = zunist
+				has_tax_building_trigger = yes
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			2052 = {
+				religion = zunist
+				has_tax_building_trigger = yes
+				country_or_non_sovereign_subject_holds = ROOT
+			}
 			504 = {
 				trade_share = {
 					country = ROOT
 					share = 75
 				}
 			}
-			2054 = {
-				has_tax_building_trigger = yes
-				country_or_non_sovereign_subject_holds = ROOT
-				religion = zunist
-			}
-			2053 = {
-				has_tax_building_trigger = yes
-				country_or_non_sovereign_subject_holds = ROOT
-				religion = zunist
-			}
-			2052 = {
-				has_tax_building_trigger = yes
-				country_or_non_sovereign_subject_holds = ROOT
-				religion = zunist
-			}
 		}
 
 		effect = { 
-			define_advisor = {
-				type = inquisitor
-				skill = 3
-				cost_multiplier = 0.67
+			custom_tooltip = NED_TEN_ADM_DEV
+			hidden_effect = {
+				distribute_development = {
+					type = tax
+					amount = 10
+				}
 			}
 			custom_tooltip = AB_EMPTY
 			set_country_flag = abf_znn_tax_building_radiance
@@ -329,8 +343,14 @@ ab_india_zun_1 = {
 
 		trigger = { 
 			542 = {
-				owned_by = ROOT
 				base_production = 10
+				OR = {
+					has_production_building_trigger = yes
+					has_manufactory_trigger = yes
+				}
+				has_trade_building_trigger = yes
+				has_road_building_trigger = yes
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 		
@@ -354,8 +374,7 @@ ab_india_zun_1 = {
 					name = "abf_znn_golconda"
 					duration = -1
 				}
-				add_or_upgrade_production_building = yes
-				add_or_upgrade_trade_building = yes
+				add_manufactory = yes
 			}
 		}
 	}
@@ -392,8 +411,8 @@ ab_india_zun_1 = {
 			custom_tooltip = AB_EMPTY
 			define_advisor = {
 				type = visionary
-				skill = 5
-				cost_multiplier = 0.5
+				skill = 3
+				cost_multiplier = 0.33
 			}
 			custom_tooltip = AB_EMPTY
 			set_country_flag = abf_znn_great_project_india_buff 
@@ -459,64 +478,10 @@ ab_india_zun_1 = {
 		}
 
 		effect = { 
-			custom_tooltip = ABF_POLAND_DOMESTIC_ARMS_TT
-			tooltip = {
-				add_province_modifier = {
-						name = abf_tcr_west_indian_ports
-						duration = -1
-					}
-				add_center_of_trade_level = 1
-			}
-			hidden_effect = {
-				4457 = {
-					add_province_modifier = {
-						name = abf_tcr_west_indian_ports
-						duration = -1
-					}
-					add_center_of_trade_level = 1
-				}
-				517 = {
-					add_province_modifier = {
-						name = abf_tcr_west_indian_ports
-						duration = -1
-					}
-					add_center_of_trade_level = 1
-				}
-				529 = {
-					add_province_modifier = {
-						name = abf_tcr_west_indian_ports
-						duration = -1
-					}
-					add_center_of_trade_level = 1
-				}
-				2089 = {
-					add_province_modifier = {
-						name = abf_tcr_west_indian_ports
-						duration = -1
-					}
-					add_center_of_trade_level = 1
-				}
-				2030 = {
-					add_province_modifier = {
-						name = abf_tcr_west_indian_ports
-						duration = -1
-					}
-					add_center_of_trade_level = 1
-				}
-				531 = {
-					add_province_modifier = {
-						name = abf_tcr_west_indian_ports
-						duration = -1
-					}
-					add_center_of_trade_level = 1
-				}
-				534 = {
-					add_province_modifier = {
-						name = abf_tcr_west_indian_ports
-						duration = -1
-					}
-					add_center_of_trade_level = 1
-				}
+			define_advisor = {
+				type = trader
+				skill = 3
+				cost_multiplier = 0.25
 			}
 			custom_tooltip = AB_EMPTY
 			custom_tooltip = add_25_dip_per_privilege_burghers
@@ -525,6 +490,58 @@ ab_india_zun_1 = {
 					estate = burghers
 					max_privileges = 6
 					effect = "add_dip_power = 25"
+				}
+			}
+			custom_tooltip = AB_EMPTY
+			custom_tooltip = ABF_POLAND_DOMESTIC_ARMS_TT
+			tooltip = {
+				add_province_modifier = {
+					name = abf_tcr_west_indian_ports
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				4457 = {
+					add_province_modifier = {
+						name = abf_tcr_west_indian_ports
+						duration = -1
+					}
+				}
+				517 = {
+					add_province_modifier = {
+						name = abf_tcr_west_indian_ports
+						duration = -1
+					}
+				}
+				529 = {
+					add_province_modifier = {
+						name = abf_tcr_west_indian_ports
+						duration = -1
+					}
+				}
+				2089 = {
+					add_province_modifier = {
+						name = abf_tcr_west_indian_ports
+						duration = -1
+					}
+				}
+				2030 = {
+					add_province_modifier = {
+						name = abf_tcr_west_indian_ports
+						duration = -1
+					}
+				}
+				531 = {
+					add_province_modifier = {
+						name = abf_tcr_west_indian_ports
+						duration = -1
+					}
+				}
+				534 = {
+					add_province_modifier = {
+						name = abf_tcr_west_indian_ports
+						duration = -1
+					}
 				}
 			}
 		}
@@ -643,6 +660,8 @@ ab_persia_zun_1 = {
 		}
 		
 		effect = {
+			add_mercantilism = 3
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = per_gulf_trade
 				duration = 5475
@@ -811,10 +830,12 @@ ab_persia_zun_1 = {
 		}
 		
 		effect = {
-			add_country_modifier = {
-				name = "per_trade_empire"
-				duration = 5475
+			define_advisor = {
+				type = naval_reformer
+				skill = 3
+				cost_multiplier = 0.50
 			}
+			custom_tooltip = AB_EMPTY
 			custom_tooltip = TUR_MARKETPLACE
 			hidden_effect = {
 				for = {
@@ -831,6 +852,10 @@ ab_persia_zun_1 = {
 				}
 			}
 			custom_tooltip = AB_EMPTY
+			add_country_modifier = {
+				name = "per_trade_empire"
+				duration = 5475
+			}
 			pirate_coast_area = {
 				limit = {
 					NOT = { is_permanent_claim = ROOT }
@@ -909,11 +934,8 @@ ab_persia_zun_1 = {
 				name = per_trade_op
 				duration = -1
 			}
-			custom_tooltip = PER_COT
-			set_country_flag = enable_upgrading_centers_of_trade_dev
-			custom_tooltip = AB_EMPTY
-			set_country_flag = ned_buffed_free_enterprises
-			custom_tooltip = NED_MODIFY_FREE_ENTERPRISES_PRIVILEGE
+			set_country_flag = est_building_shipyard
+			custom_tooltip = TUN_SHIP_BONUS
 			custom_tooltip = AB_EMPTY
 			431 = {
 				add_trade_modifier = {
@@ -943,6 +965,7 @@ ab_persia_zun_1 = {
 					type = nahrawan
 					tier = 3
 				}
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 		
@@ -953,12 +976,6 @@ ab_persia_zun_1 = {
 					has_production_building_trigger = yes
 				}
 				custom_tooltip = INCOME_FROM_WORKSHOPS_DESC
-			}
-			custom_tooltip = AB_EMPTY
-			define_advisor = {
-				type = planner
-				skill = 3
-				cost_multiplier = 0.5
 			}
 			custom_tooltip = AB_EMPTY
 			iraq_arabi_area = {
@@ -972,6 +989,22 @@ ab_persia_zun_1 = {
 					name = per_granary_empire
 					duration = -1
 				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						near_east_superregion = {
+							higher_development_than = 410
+						}
+					}
+				}
+				custom_tooltip = JLR_HIGHEST_DEV_BAGDAD_YES
+				set_country_flag = abf_tcr_per_nahrawan_canal_buff_flag
+				custom_tooltip = ABF_TCR_PER_NAHRAWAN_CANAL_BUFF_TT
+			}
+			else = {
+				custom_tooltip = JLR_HIGHEST_DEV_BAGDAD_NO
+				custom_tooltip = ABF_TCR_PER_NAHRAWAN_CANAL_BUFF_TT
 			}
 		}
 	}
@@ -1125,12 +1158,6 @@ ab_zun_1_cont_below = {
 		}
 		
 		effect = {
-			define_advisor = {
-				type = planner
-				skill = 2
-				cost_multiplier = 0.5
-			}
-			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = seljuk_bridging
 				duration = 7300
@@ -1160,17 +1187,15 @@ ab_zun_1_cont_below = {
 		}
 
 		trigger = {
-			calc_true_if = {
-				all_owned_province = {
-					province_has_center_of_trade_of_level = 3
-				}
-				amount = 3
-			}
 			507 = {
 				trade_share = {
 					country = ROOT
 					share = 75
 				}
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 3
+				province_has_center_of_trade_of_level = 3
 			}
 		}
 		
@@ -1191,6 +1216,7 @@ ab_zun_1_cont_below = {
 		effect = {
 			capital_scope = {
 				change_trade_goods = silk
+				add_base_production = 3
 			}
 			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
@@ -1292,6 +1318,8 @@ ab_zun_1_cont_below = {
 		}
 
 		trigger = { 
+			legitimacy = 75
+			stability = 2
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 6
 				culture = afghani
@@ -1302,16 +1330,12 @@ ab_zun_1_cont_below = {
 					nationalism = 2
 				}
 			}
-			stability = 3
 		}
 
 		effect = { 
 			unlock_government_reform = {
 				government_reform = abf_znn_tribal_loyalties_reform
 			}
-			custom_tooltip = AB_EMPTY
-			set_country_flag = abf_recruiting_generals_grant_noble_loyalty_flag
-			custom_tooltip = ABF_GENERALS_GIVE_LOYALTY_TT
 		}
 	}
 
@@ -1330,9 +1354,6 @@ ab_zun_1_cont_below = {
 		}
 
 		trigger = { 
-			num_of_completed_idea_groups_adm = {
-				amount = 2
-			}
 			has_adm_advisor_2 = yes
 			has_dip_advisor_2 = yes
 			has_mil_advisor_2 = yes
@@ -1346,11 +1367,6 @@ ab_zun_1_cont_below = {
 				name = abf_znn_bactrian_script
 				duration = -1
 			}
-			add_country_modifier = {
-				name = "ger_imperial_institutions"
-				duration = 3650
-			}
-			custom_tooltip = AB_CENTRALIZE_RANDOM_DEV
 		}
 	}
 
@@ -1369,32 +1385,43 @@ ab_zun_1_cont_below = {
 		}
 		
 		trigger = { 
-		 	army_tradition = 75
-			army_professionalism = 0.5
+			has_global_modifier_value = {
+				which = artillery_power
+				value = 0.10
+			}
+			OR = {
+				employed_advisor = {
+					type = fortification_expert
+				}
+				employed_advisor = {
+					type = siegeengineer
+				}
+			}
+			533 = {
+				OR = {
+					has_production_building_trigger = yes
+					has_manufactory_trigger = yes
+				}
+				base_production = 5
+				base_manpower = 5
+				country_or_non_sovereign_subject_holds = ROOT
+			}
 			mysore_area = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT 
 			}
-			533 = {
-				has_production_building_trigger = yes
-			}
 		}
 
 		effect = { 
-			define_advisor = {
-				type = siegeengineer
-				skill = 2
-				religion = ROOT
-				culture = ROOT
-				cost_multiplier = 0.5
-			}
+			set_country_flag = nnv_scaling_dragoon
+			custom_tooltip = NNV_SCALING_DRAGOON
 			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = abf_ZNN_mysore_rockets
 				duration = -1
 			}	
-			custom_tooltip = STY_GER_EASTERN_SPEAR_BATTLE
 			set_country_flag = sty_winning_battle_grant_morale
+			custom_tooltip = STY_GER_EASTERN_SPEAR_BATTLE
 		}
 	}
 }
@@ -1473,12 +1500,13 @@ ab_zun_start_2 = {
 					}
 				}
 				custom_tooltip = ABF_ZNN_SHH_NOT_EXISTS_YES
+				kabulistan_area = {
+					add_local_autonomy = -25
+				}
+				custom_tooltip = AB_EMPTY
 				add_country_modifier = {
 					name = abf_znn_reunited_turk_shahi
 					duration = -1
-				}
-				kabulistan_area = {
-					add_local_autonomy = -25
 				}
 				hidden_effect = {
 					every_owned_province = {
@@ -1492,12 +1520,13 @@ ab_zun_start_2 = {
 			else = {
 				custom_tooltip = ABF_ZNN_SHH_NOT_EXISTS_NO
 				tooltip = {
+					kabulistan_area = {
+						add_local_autonomy = -25
+					}
+					custom_tooltip = AB_EMPTY
 					add_country_modifier = {
 						name = abf_znn_reunited_turk_shahi
 						duration = -1
-					}
-					kabulistan_area = {
-						add_local_autonomy = -25
 					}
 				}
 			}
@@ -1667,21 +1696,15 @@ ab_india_zun_2 = {
 				name = per_supply
 				duration = 7300
 			}
+			set_country_flag = has_trade_building_grant_dip
+			custom_tooltip = HAS_BUILD_TRADE_BUILDINGS
+			custom_tooltip = AB_EMPTY
 			west_india_region  = {
 				limit = {
 					NOT = { is_permanent_claim = ROOT	}
 					NOT = { is_core = ROOT	}
 				}
 				add_permanent_claim = ROOT
-			}
-			custom_tooltip = AB_EMPTY
-			504 = {
-				add_trade_modifier = {
-					who = root
-					duration = 7300
-					power = 35
-					key = mer_sindh_conquest
-				}
 			}
 		}
 	}
@@ -1773,11 +1796,9 @@ ab_india_zun_2 = {
 		}
 
 		trigger = {
-			calc_true_if = {
-				all_owned_province = {
-					region = deccan_region
-				}
-				amount = 25
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 25
+				region = deccan_region
 			}
 		}
 
@@ -1786,10 +1807,6 @@ ab_india_zun_2 = {
 				id = abf_zun_event.7
 			}
 			custom_tooltip = AB_EMPTY
-			add_country_modifier = {
-				name = zun_lands
-				duration = 5475
-			}
 			custom_tooltip = ABF_ZNN_DECCAN_TRADITION_TT
 			hidden_effect = {
 				every_owned_province = {
@@ -1800,6 +1817,10 @@ ab_india_zun_2 = {
 				}
 			}
 			custom_tooltip = AB_EMPTY
+			add_country_modifier = {
+				name = zun_lands
+				duration = 5475
+			}
 			coromandel_region  = {
 				limit = {
 					NOT = { is_permanent_claim = ROOT	}
@@ -1828,17 +1849,15 @@ ab_india_zun_2 = {
 
 		trigger = { 
 			541 = {
-				country_or_non_sovereign_subject_holds = ROOT
 				OR = {
 					has_manufactory_trigger = yes
 					has_production_building_trigger = yes
 				}
+				country_or_non_sovereign_subject_holds = ROOT
 			}
-			calc_true_if = {
-				all_owned_province = {
-					region = deccan_region
-				}
-				amount = 40
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 40
+				region = deccan_region
 			}
 		}
 
@@ -1847,12 +1866,13 @@ ab_india_zun_2 = {
 				limit = {
 					NOT = { capital = 541 }
 				}
-				country_event = { id = bah_mission_events.1 }
 				541 = {
 					add_loot_from_rich_province_general_effect = {
 						LOOTER = ROOT
 					}
 				}
+				custom_tooltip = AB_EMPTY
+				country_event = { id = bah_mission_events.1 }
 			}
 			custom_tooltip = AB_EMPTY
 			541 = {
@@ -1861,12 +1881,7 @@ ab_india_zun_2 = {
 					duration = -1
 				}
 				change_trade_goods = iron
-				add_base_production = 2
-			}
-			custom_tooltip = AB_EMPTY
-			add_country_modifier = {
-				name = "spoils_of_vijayanagar"
-				duration = 7300
+				add_manufactory = yes
 			}
 		}
 	}
@@ -1890,16 +1905,17 @@ ab_india_zun_2 = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
 			}
-			calc_true_if = {
-				all_owned_province = {
-					region = coromandel_region
-				}
-				amount = 20
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+				region = coromandel_region
 			}
 		}
 
 		effect = { 
 			add_navy_tradition = 15
+			create_admiral = {
+				tradition = 75
+			}
 			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = abf_tcr_coromandel_trade
@@ -1922,11 +1938,7 @@ ab_india_zun_2 = {
 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 		}
 		
-		trigger = { 
-			num_of_owned_provinces_with = {
-				value = 15
-				region = burma_region
-			}
+		trigger = {
 			karenni_area = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
@@ -1934,31 +1946,14 @@ ab_india_zun_2 = {
 			shan_hill_area = {
 				type = all 
 				country_or_non_sovereign_subject_holds = ROOT
+			} 
+			num_of_owned_provinces_with = {
+				value = 15
+				region = burma_region
 			}
 		}
 
 		effect = {
-			custom_tooltip = YUA_BURMA
-			tooltip = {
-				add_province_modifier = {
-					name = yua_burma
-					duration = -1
-				}	
-			}
-			hidden_effect = {
-				karenni_area = {
-					add_province_modifier = {
-						name = yua_burma
-						duration = -1
-					}
-				}
-				shan_hill_area = {
-					add_province_modifier = {
-						name = yua_burma
-						duration = -1
-					}
-				}
-			}
 			custom_tooltip = ABF_POLAND_DOMESTIC_ARMS_TT
 			tooltip = {
 				add_local_autonomy = -25
@@ -1988,6 +1983,28 @@ ab_india_zun_2 = {
 					}
 				}
 			}
+			custom_tooltip = AB_EMPTY
+			custom_tooltip = YUA_BURMA
+			tooltip = {
+				add_province_modifier = {
+					name = yua_burma
+					duration = -1
+				}	
+			}
+			hidden_effect = {
+				karenni_area = {
+					add_province_modifier = {
+						name = yua_burma
+						duration = -1
+					}
+				}
+				shan_hill_area = {
+					add_province_modifier = {
+						name = yua_burma
+						duration = -1
+					}
+				}
+			}
 	 	}
 	}
 
@@ -2007,13 +2024,13 @@ ab_india_zun_2 = {
 
 		trigger = { 
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 25
-				region = indonesia_region
-			}
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 3
 				region = indonesia_region
 				province_has_center_of_trade_of_level = 2
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 25
+				region = indonesia_region
 			}
 		}
 
@@ -2062,10 +2079,6 @@ ab_persia_zun_2 = {
 		}
 
 		trigger = {
-			persian_gulf_coast = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
 			431 = {
 				country_or_non_sovereign_subject_holds = ROOT 
 			}
@@ -2074,6 +2087,10 @@ ab_persia_zun_2 = {
 			}
 			2233 = {
 				country_or_non_sovereign_subject_holds = ROOT 
+			}
+			persian_gulf_coast = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 		
@@ -2195,18 +2212,11 @@ ab_persia_zun_2 = {
 
 		
 		effect = {
-			add_country_modifier = {
-				name = per_crescent
-				duration = 5475
-			}
-			iraq_arabi_area = {
-				add_prosperity = 100
+			add_power_projection = {
+				type = mission_rewards_power_projection
+				amount = 10
 			}
 			custom_tooltip = AB_EMPTY
-			add_country_modifier = {
-				name = lit_draining
-				duration = 5475
-			}
 			custom_tooltip = LIT_NEGATE_DEV
 			hidden_effect = {
 				every_owned_province = {
@@ -2218,6 +2228,11 @@ ab_persia_zun_2 = {
 						duration = -1
 					}
 				}
+			}
+			custom_tooltip = AB_EMPTY
+			add_country_modifier = {
+				name = per_crescent
+				duration = 5475
 			}
 		}
 	}
@@ -2235,19 +2250,11 @@ ab_persia_zun_2 = {
 		
 		trigger = {
 			410 = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			410 = {
 				development = 30
-			}
-			410 = {
 				has_tax_building_trigger = yes
-			}
-			410 = {
 				has_production_building_trigger = yes
-			}
-			410 = {
 				has_trade_building_trigger = yes
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 
@@ -2323,6 +2330,9 @@ ab_persia_zun_2 = {
 		}
 
 		effect = {
+			set_country_flag = nnv_winning_battle
+			custom_tooltip = NNV_WINNING_BATTLE
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = per_march
 				duration = 5475
@@ -2350,8 +2360,6 @@ ab_persia_zun_2 = {
 					}
 				}		
 			}
-			set_country_flag = nnv_winning_battle
-			custom_tooltip = NNV_WINNING_BATTLE
 		}
 	}
 
@@ -2528,22 +2536,24 @@ ab_zun_2_cont_bottom = {
 		}
 		
 		trigger = {
-			calc_true_if = {
-				all_owned_province = {
-					num_of_times_improved = 3
-					trade_goods = wool
-				}
-				amount = 8
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				trade_goods = wool
+				num_of_times_improved = 3
 			}
 		}
 		
 		effect = {
-			define_advisor = {
-				type = natural_scientist
-				skill = 3
-				religion = ROOT
-				culture = ROOT
-				cost_multiplier = 0.5
+			add_years_of_owned_provinces_production_income = {
+				years = 1
+				trigger = {
+					OR = {
+						trade_goods = cloth
+						trade_goods = wool
+						trade_goods = silk
+					}
+				}
+				custom_tooltip = MONOPOLY_INCOME_CLOTH_SILK_DESC
 			}
 			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
@@ -2575,11 +2585,10 @@ ab_zun_2_cont_bottom = {
 		}
 
 		trigger = {
-			calc_true_if = {
-				all_owned_province = {
-					has_trade_building_trigger = yes
-				}
-				amount = 10
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				has_trade_building_trigger = yes
+				has_road_building_trigger = yes
 			}
 		}
 		
@@ -2621,26 +2630,13 @@ ab_zun_2_cont_bottom = {
 		}
 
 		trigger = {
-			calc_true_if = {
-				all_owned_province = {
-					has_production_building_trigger = yes
-				}
-				amount = 10
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 15
+				has_production_building_trigger = yes
 			}
-			calc_true_if = {
-				all_owned_province = {
-					OR = {
-						has_building = mills
-						has_building = farm_estate
-						has_building = tradecompany
-						has_building = plantations
-						has_building = textile
-						has_building = weapons
-						has_building = wharf
-						has_building = furnace
-					}
-				}
-				amount = 5
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				has_manufactory_trigger = yes
 			}
 		}
 		
@@ -2651,27 +2647,16 @@ ab_zun_2_cont_bottom = {
 					has_production_building_trigger = yes
 				}
 				NOT = {
-					OR = {
-						has_building = mills
-						has_building = farm_estate
-						has_building = tradecompany
-						has_building = plantations
-						has_building = textile
-						has_building = weapons
-						has_building = wharf
-						has_building = furnace
-					}
+					has_manufactory_trigger = yes
 				}
 			}
 		}
 		
 		effect = {
-			add_years_of_owned_provinces_production_income = {
-				years = 0.5
-				trigger = {
-					has_production_building_trigger = yes
-				}
-				custom_tooltip = INCOME_FROM_WORKSHOPS_DESC
+			define_advisor = {
+				type = natural_scientist
+				skill = 3
+				cost_multiplier = 0.33
 			}
 			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
@@ -2826,13 +2811,11 @@ ab_zun_2_cont_bottom = {
 
 		trigger = { 
 			army_size = 100
-			army_professionalism = 0.85
 			num_of_rajput = 40
-			army_tradition = 80
-			OR = {
-				has_idea_group = offensive_ideas
-				has_idea_group = quality_ideas
-				has_idea_group = quantity_ideas
+			army_tradition = 75
+			army_professionalism = 0.60
+			num_of_completed_idea_groups_mil = {
+				amount = 2
 			}
 		}
 
@@ -3009,17 +2992,6 @@ ab_zun_3_start = {
 				tooltip = obj_convert_25_provinces_tooltip
 				check_variable = { which = num_converted_religion value = 25 }
 			}
-			OR = {
-				employed_advisor = {
-					type = theologian
-				}
-				employed_advisor = {
-					type = inquisitor
-				}
-				employed_advisor = {
-					type = missionary
-				}
-			}
 		}
 
 		effect = {
@@ -3168,15 +3140,6 @@ ab_india_zun_3 = {
 		}
 
 		effect = {
-			add_power_projection = {
-				type = mission_rewards_power_projection
-				amount = 25
-			}
-			custom_tooltip = AB_EMPTY
-			add_country_modifier = {
-				name = zun_wealth_indus
-				duration = 7300
-			}
 			custom_tooltip = PER_AE
 			hidden_effect = {
 				every_country = {
@@ -3193,6 +3156,10 @@ ab_india_zun_3 = {
 				}
 			}
 			custom_tooltip = AB_EMPTY
+			add_country_modifier = {
+				name = zun_wealth_indus
+				duration = 7300
+			}
 			hindusthan_region = {
 				limit = {
 					NOT = { is_permanent_claim = ROOT	}
@@ -3242,6 +3209,7 @@ ab_india_zun_3 = {
 				has_tax_building_trigger = yes
 				has_production_building_trigger = yes
 				province_has_center_of_trade_of_level = 2
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 			lahore_area = {
 				type = all
@@ -3347,19 +3315,13 @@ ab_india_zun_3 = {
 		}
 		
 		trigger = {
-			calc_true_if = {
-				all_owned_province = {
-					culture = rajput
-				}
-				amount = 15
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 15
+				culture = rajput
 			}
 		}
 
 		effect = {
-			add_country_modifier = {
-				name = ghu_rajputs
-				duration = 9125
-			}
 			hidden_effect = {
 				enable_estate_effect = {
 					estate = estate_nobles
@@ -3371,36 +3333,33 @@ ab_india_zun_3 = {
 			custom_tooltip = AB_EMPTY
 			custom_tooltip = GHU_RAJPUTS
 			hidden_effect = {
-				capital_scope = {
-					rajput_infantry = ROOT
+				for = {
+					amount = 10
+					effect = "
+						capital_scope = {
+							rajput_infantry = ROOT
+						}
+					"
 				}
-				capital_scope = {
-					rajput_infantry = ROOT
+			}
+			custom_tooltip = AB_EMPTY
+			add_country_modifier = {
+				name = ghu_rajputs
+				duration = 9125
+			}
+			if = {
+				limit = {
+					owns_all_provinces = {
+						culture = rajput
+					}
 				}
-				capital_scope = {
-					rajput_infantry = ROOT
-				}
-				capital_scope = {
-					rajput_infantry = ROOT
-				}
-				capital_scope = {
-					rajput_infantry = ROOT
-				}
-				capital_scope = {
-					rajput_infantry = ROOT
-				}
-				capital_scope = {
-					rajput_infantry = ROOT
-				}
-				capital_scope = {
-					rajput_infantry = ROOT
-				}
-				capital_scope = {
-					rajput_infantry = ROOT
-				}
-				capital_scope = {
-					rajput_infantry = ROOT
-				}
+				custom_tooltip = ABF_TCR_RAJPUT_FORT_BUFF_YES
+				set_country_flag = abf_tcr_rajput_fort_buff_flag
+				custom_tooltip = ABF_TCR_514_GP_BUFF_TT
+			}
+			else = {
+				custom_tooltip = ABF_TCR_RAJPUT_FORT_BUFF_NO
+				custom_tooltip = ABF_TCR_514_GP_BUFF_TT
 			}
 		}
 	}
@@ -3719,19 +3678,28 @@ ab_persia_zun_3 = {
 		}
 
 		trigger = {
-			NOT = { exists = ILK }
-			421 = {
-				country_or_non_sovereign_subject_holds = ROOT 
-			}
-			4340 = {
-				country_or_non_sovereign_subject_holds = ROOT 
-			}
-			424 = {
-				country_or_non_sovereign_subject_holds = ROOT 
-			}
-			tabriz_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT 
+			OR = {
+				AND = {
+					NOT = { exists = ILK }
+					416 = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				AND = {
+					421 = {
+						country_or_non_sovereign_subject_holds = ROOT 
+					}
+					4340 = {
+						country_or_non_sovereign_subject_holds = ROOT 
+					}
+					424 = {
+						country_or_non_sovereign_subject_holds = ROOT 
+					}
+					tabriz_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT 
+					}
+				}
 			}
 		}
 		
@@ -3747,8 +3715,6 @@ ab_persia_zun_3 = {
 		}
 
 		effect = {
-			add_army_professionalism = 0.05
-			custom_tooltip = AB_EMPTY
 			country_event = {
 				id = ab_persia.4
 			}
@@ -3833,11 +3799,21 @@ ab_persia_zun_3 = {
 				name = ilk_observatory
 				duration = -1
 			}
-			set_country_flag = abf_znn_radiance_innovatiness_gain_flag
-			custom_tooltip = ABF_ZNN_RADIANCE_INNOVATINESS_BUFF_TT
-			custom_tooltip = AB_EMPTY
 			set_country_flag = no_more_comet_sighted_event
 			custom_tooltip = ILK_COMET
+			custom_tooltip = AB_EMPTY
+			if = {
+				limit = {
+					innovativeness = 35
+				}
+				custom_tooltip = ABF_35_INNO_YES
+				set_country_flag = abf_znn_radiance_innovatiness_gain_flag
+				custom_tooltip = ABF_ZNN_RADIANCE_INNOVATINESS_BUFF_TT
+			}
+			else = {
+				custom_tooltip = ABF_35_INNO_NO
+				custom_tooltip = ABF_ZNN_RADIANCE_INNOVATINESS_BUFF_TT
+			}
 		}
 	}
 
@@ -3869,6 +3845,8 @@ ab_persia_zun_3 = {
 		
 		effect = {
 			country_event = { id = ab_zun.2 }
+			custom_tooltip = AB_EMPTY
+			custom_tooltip = ZUN_CRUSADE
 			if = { 
 				limit = {
 					tag = ZNN
@@ -3886,8 +3864,6 @@ ab_persia_zun_3 = {
 					swap_free_idea_group = yes
 				}
 			}
-			custom_tooltip = AB_EMPTY
-			custom_tooltip = ZUN_CRUSADE
 		}
 	}
 
@@ -4016,10 +3992,10 @@ ab_zun_3_cont_bottom = {
 
 		trigger = {
 			448 = {
-				country_or_non_sovereign_subject_holds = ROOT 
 				development = 12
 				has_trade_building_trigger = yes
 				has_tax_building_trigger = yes
+				country_or_non_sovereign_subject_holds = ROOT 
 			}
 		}
 		
@@ -4028,6 +4004,12 @@ ab_zun_3_cont_bottom = {
 		}
 		
 		effect = {
+			define_advisor = {
+				type = architect
+				skill = 2
+				cost_multiplier = 0.33
+			}
+			custom_tooltip = AB_EMPTY
 			448 = {
 				move_capital_effect = yes
 				custom_tooltip = AB_EMPTY
@@ -4036,9 +4018,6 @@ ab_zun_3_cont_bottom = {
 					duration = -1
 				}
 				change_trade_goods = cloth
-			}
-			custom_tooltip = AB_EMPTY
-			448 = {
 				if = {
 					limit = {
 						NOT = { province_has_center_of_trade_of_level = 1 }
@@ -4068,11 +4047,11 @@ ab_zun_3_cont_bottom = {
 
 		trigger = { 
 			2229 = {
-				country_or_non_sovereign_subject_holds = ROOT 
 				development = 15
 				has_trade_building_trigger = yes
 				has_tax_building_trigger = yes
 				has_production_building_trigger = yes
+				country_or_non_sovereign_subject_holds = ROOT 
 			}
 		}
 
@@ -4086,7 +4065,17 @@ ab_zun_3_cont_bottom = {
 					duration = -1
 				}
 				add_manufactory = yes
-				add_or_upgrade_production_building = yes
+			}
+			custom_tooltip = AB_EMPTY
+			custom_tooltip = ABF_ZNN_2229_REMOVE_TERRAIN_PENALTY_TT
+			hidden_effect = {
+				2229 = {
+					add_province_modifier = {
+						name = abf_negate_arid_mod
+						hidden = yes
+						duration = -1
+					}
+				}
 			}
 		}
 	}
@@ -4360,12 +4349,6 @@ ab_zun_3_cont_bottom = {
 
 		}
 		effect = {
-			define_advisor = {
-				type = planner
-				skill = 5
-				cost_multiplier = 0.5
-			}
-			custom_tooltip = AB_EMPTY
 			custom_tooltip = AB_SHH_gain_25_per_workshop_50_per_manufactory_tt
 			hidden_effect = {
 				every_owned_province = {
@@ -4384,6 +4367,12 @@ ab_zun_3_cont_bottom = {
 						add_treasury = 50
 					}
 				}
+			}
+			custom_tooltip = AB_EMPTY
+			define_advisor = {
+				type = planner
+				skill = 5
+				cost_multiplier = 0.5
 			}
 			custom_tooltip = AB_EMPTY
 			custom_tooltip = ABF_ZNN_COAL_REWARD_TT
@@ -4461,10 +4450,7 @@ ab_zun_3_cont_bottom = {
 		}
 
 		trigger = {
-			OR = {
-				innovativeness = 40
-				full_idea_group = innovativeness_ideas
-			}
+			innovativeness = 10
 			all_neighbor_country = {
 				NOT = {
 					tech_difference = 1
@@ -4475,7 +4461,7 @@ ab_zun_3_cont_bottom = {
 		effect = {
 			define_advisor = {
 				type = in_advisor
-				skill = 3
+				skill = 2
 				cost_multiplier = 0.25
 			}
 			custom_tooltip = AB_EMPTY
@@ -4515,10 +4501,16 @@ ab_zun_3_cont_bottom = {
 		}
 		
 		effect = {
-			define_advisor = {
-				type = treasurer
-				skill = 3
-				cost_multiplier = 0.67
+			custom_tooltip = RUSABIL_SUDEBNIK_EFFECT_TT
+			tooltip = {
+				add_unrest = -2
+				add_local_autonomy = -10
+			}
+			hidden_effect = {
+				every_owned_province = {
+					add_unrest = -2
+					add_local_autonomy = -10
+				}
 			}
 			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
@@ -4580,18 +4572,12 @@ ab_zun_3_cont_bottom = {
 		provinces_to_highlight = { }
 
 		trigger = { 
-			land_forcelimit = 25
-			army_tradition = 25
-			army_professionalism = 0.25
 			num_of_generals = 2
+			army_tradition = 25
+			army_size_percentage = 1
 		}
 
 		effect = { 
-			create_general_with_pips = {
-				tradition = 40
-				add_shock = 2
-			}
-			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = "gen_eur_defender"
 				duration = 5475
@@ -4771,7 +4757,7 @@ ab_zun_4_start = {
 				all_neighbor_country = {
 				  NOT = { army_size = ROOT }
 				}
-				army_size = 15
+				army_size = 10
 			}
 		}
 		
@@ -4956,17 +4942,21 @@ ab_india_zun_4 = {
 					name = per_integrating_kushan
 					duration = 5475
 				}
-				add_local_autonomy = -50
 			}
-			custom_tooltip = AB_EMPTY
 			sind_sagar_area = {
 				add_province_modifier = {
 					name = per_integrating_kushan
 					duration = 5475
 				}
-				add_local_autonomy = -50
 			}
-			custom_tooltip = AB_EMPTY
+			hidden_effect = {
+				sind_sagar_area = {
+					add_local_autonomy = -50
+				}
+				kashmir_area = {
+					add_local_autonomy = -50
+				}
+			}
 			lahore_area = {
 				limit = {
 					NOT = { is_permanent_claim = ROOT	}
@@ -5081,11 +5071,6 @@ ab_india_zun_4 = {
 		}
 
 		trigger = { 
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 25
-				country_or_non_sovereign_subject_holds = ROOT
-				region = hindusthan_region
-			}
 			upper_doab_area = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
@@ -5094,19 +5079,24 @@ ab_india_zun_4 = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
 			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 25
+				country_or_non_sovereign_subject_holds = ROOT
+				region = hindusthan_region
+			}
 		}
 
 		effect = { 
+			custom_tooltip = AB_SHH_CB_tt
+			hidden_effect = { 
+				set_country_flag = AB_SHH_activate_CB 
+	   		}
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = abf_znn_fury_of_zun
 				duration = 9125
 			}
 			custom_tooltip = ABF_ZNN_FURY_OF_ZUN_TT
-			custom_tooltip = AB_EMPTY
-			custom_tooltip = AB_SHH_CB_tt
-			hidden_effect = { 
-				set_country_flag = AB_SHH_activate_CB 
-	   		}
 			custom_tooltip = AB_EMPTY
 			bengal_region = {
 				limit = {
@@ -5164,8 +5154,36 @@ ab_india_zun_4 = {
 				name = "ghu_bengal_entrepot"
 				duration = -1
 			}
-			set_country_flag = has_trade_building_grant_dip
-			custom_tooltip = HAS_BUILD_TRADE_BUILDINGS
+			if = {
+				limit = {
+					564 = {
+						trade_share = {
+							country = ROOT
+							share = 75
+						}
+					}
+				}
+				custom_tooltip = ABF_TCR_NODE_YES
+			}
+			else = {
+				custom_tooltip = ABF_TCR_NODE_NO
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						564 = {
+							trade_share = {
+								country = ROOT
+								share = 75
+							}
+						}
+						province_has_center_of_trade_of_level = 1
+					}
+					ROOT = {
+						add_mercantilism = 1
+					}
+				}
+			}
 		}
 	}
 
@@ -5193,13 +5211,13 @@ ab_india_zun_4 = {
 		}
 
 		effect = { 
+			set_country_flag = abf_znn_rajput_development_bonus_flag
+			custom_tooltip = ABF_ZNN_DEVELOPING_RAJPUT_TT
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = ABF_ZNN_rajput_cap_expansion
 				duration = -1
 			}
-			set_country_flag = abf_znn_rajput_development_bonus_flag
-			custom_tooltip = ABF_ZNN_DEVELOPING_RAJPUT_TT
-			custom_tooltip = AB_EMPTY
 			set_country_flag = abf_znn_rajput_land_rights_buff
 			custom_tooltip = ABF_ZNN_LAND_RIGHTS_BUFF_TT
 		}
@@ -5217,30 +5235,17 @@ ab_india_zun_4 = {
 		}
 
 		trigger = {
-			is_at_war = no
-			if = {
-				limit = {
-					NOT = { owns = 4461 }
-				}
-				owns = 4461
-			}
 			4461 = {
-				is_state_core = root
 				development = 25
-				province_has_center_of_trade_of_level = 3
+				has_tax_building_trigger = yes
+				has_trade_building_trigger = yes
+				has_fort_building_trigger = yes
+				province_has_center_of_trade_of_level = 2
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 
 		effect = { 
-			4461 = {
-				add_province_modifier = {
-					name = "capital_of_rajputana"
-					duration = -1
-				}
-				add_base_production = 2
-				add_base_manpower = 2
-			}
-			custom_tooltip = AB_EMPTY
 			add_estate_loyalty_modifier = {
 				estate = estate_rajput
 				desc = ABF_ZNN_REBUILD_UJJAIN_TT
@@ -5252,6 +5257,18 @@ ab_india_zun_4 = {
 				desc = ABF_ZNN_REBUILD_UJJAIN_TT
 				influence = 5
 				duration = -1
+			}
+			custom_tooltip = AB_EMPTY
+			custom_tooltip = AB_SHH_decision_available_tt
+			custom_tooltip = AB_SHH_decision_explanation_tt
+			hidden_effect = { set_country_flag = AB_SHH_activate_rajput_decision }
+			custom_tooltip = AB_EMPTY
+			4461 = {
+				add_province_modifier = {
+					name = "capital_of_rajputana"
+					duration = -1
+				}
+				add_manufactory = yes
 			}
 		}
 	}
@@ -5370,18 +5387,6 @@ ab_india_zun_4 = {
 		}
 
 		trigger = {
-			kashgaria_area = {
-				development = 30
-				has_trade_building_trigger = yes
-			}
-			tarim_basin_area = {
-				development = 30
-				has_trade_building_trigger = yes
-			}
-			shanshan_area = {
-				development = 30
-				has_trade_building_trigger = yes
-			}
 			if = {
 				limit = {
 					has_dlc = "Dharma"
@@ -5399,6 +5404,16 @@ ab_india_zun_4 = {
 						area = shanshan_area
 					}
 					province_has_center_of_trade_of_level = 3
+				}
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 3
+				has_trade_building_trigger = yes
+				development = 30
+				OR = {
+					area = shanshan_area
+					area = tarim_basin_area
+					area = kashgaria_area
 				}
 			}
 		}
@@ -5563,7 +5578,7 @@ ab_persia_zun_4 = {
 
 		trigger = { 
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 8
+				value = 5
 				OR = {
 					area = armenia_area
 					area = imereti_area
@@ -5644,28 +5659,24 @@ ab_persia_zun_4 = {
 		}
 		
 		effect = {
-			add_army_tradition = 20
+			add_army_tradition = 25
+			custom_tooltip = AB_EMPTY
+			custom_tooltip = ABF_ZNN_JANISSARY_TT
+			hidden_effect = {
+				for = {
+					amount = 10
+					effect = "
+						capital_scope = {
+							janissary_infantry = ROOT
+						}
+					"
+				}
+			}
 			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = per_seljuk_betrayal
 				duration = 7300
 			}
-			custom_tooltip = ABF_ZNN_JANISSARY_TT
-			hidden_effect = {
-				capital_scope = {
-					janissary_infantry = ROOT
-					janissary_infantry = ROOT
-					janissary_infantry = ROOT
-					janissary_infantry = ROOT
-					janissary_infantry = ROOT
-					janissary_infantry = ROOT
-					janissary_infantry = ROOT
-					janissary_infantry = ROOT
-					janissary_infantry = ROOT
-					janissary_infantry = ROOT
-				}
-			}
-			custom_tooltip = AB_EMPTY
 			anatolia_region = {
 				limit = {
 					NOT = { is_permanent_claim = ROOT }
@@ -5958,15 +5969,13 @@ ab_zun_4_cont_below = {
 		}
 		
 		trigger = {
-			calc_true_if = {
-				all_owned_province = {
-					region = khorasan_region
-					development = 15
-					NOT = {
-						num_free_building_slots = 1
-					}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				development = 15
+				region = khorasan_region
+				NOT = {
+					num_free_building_slots = 1
 				}
-				amount = 8
 			}
 		}
 		
@@ -5988,10 +5997,6 @@ ab_zun_4_cont_below = {
 			}
 			set_country_flag = ab_industrious_trait_triple
 			custom_tooltip = LOT_TRIPLE_CHANCE
-			custom_tooltip = AB_EMPTY
-			set_country_flag = pap_courthouse_bonus
-			custom_tooltip = PAP_COURTHOUSE_BONUS
-
 		}
 	}
 
@@ -6523,33 +6528,25 @@ ab_india_zun_5 = {
 				province_id = 578
 				area = sind_sagar_area
 			}
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
 		}
 
 		trigger = { 
 			578 = {
-				owned_by = ROOT
 				development = 25
 				has_tax_building_trigger = yes
 				has_production_building_trigger = yes
 				has_trade_building_trigger = yes
-				has_road_building_trigger = yes	 
+				province_has_center_of_trade_of_level = 2	
+				country_or_non_sovereign_subject_holds = ROOT 
 			}
 			sind_sagar_area = {
 				type = all
-				base_tax = 8
+				development = 12
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 
 		effect = {
-			define_advisor = {
-				type = artist
-				skill = 3
-				cost_multiplier = 0.33
-			}
-			custom_tooltip = AB_EMPTY
 			578 = {
 				change_province_name = "Gandhara"
 				rename_capital = "Purushapura"
@@ -6558,9 +6555,8 @@ ab_india_zun_5 = {
 					name = abf_tcr_purushapura
 					duration = -1
 				}
-				add_base_manpower = 2
-				add_base_production = 2
-				add_base_tax = 2
+				change_trade_goods = silk
+				add_manufactory = yes
 			}
 			custom_tooltip = AB_EMPTY
 			sind_sagar_area = {
@@ -6641,8 +6637,10 @@ ab_india_zun_5 = {
 		required_missions = {
 			zun_cultural_frontier
 		}
-		provinces_to_highlight = {
+
+		provinces_to_highlight = { 
 			OR = {
+				area = sind_sagar_area
 				area = lahore_area
 				area = sirhind_area
 				area = upper_doab_area
@@ -6655,118 +6653,59 @@ ab_india_zun_5 = {
 				province_id = 507
 				province_id = 1343
 			}
-			OR = {
-				NOT = {
-					country_or_non_sovereign_subject_holds = ROOT
-				}
-				province_id = 507
-				province_id = 524
-				province_id = 1343
-			}
 		}
-		trigger = {
-			507 = {
-				is_strongest_trade_power = ROOT
-			}
-			524 = {
-				is_strongest_trade_power = ROOT
-			}
-			1343 = {
-				is_strongest_trade_power = ROOT
-			}
-			lahore_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
+
+		trigger = { 
+			mercantilism = 15
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 5
+				development = 15
 				has_road_building_trigger = yes
-				NOT = {
-					devastation = 1
+				has_trade_building_trigger = yes
+				province_has_center_of_trade_of_level = 2
+				OR = {
+					region = hindusthan_region
+					region = bengal_region
 				}
 			}
-			sirhind_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 15
+				development = 10
 				has_road_building_trigger = yes
-				NOT = {
-					devastation = 1
-				}
-			}
-			upper_doab_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-				has_road_building_trigger = yes
-				NOT = {
-					devastation = 1
-				}
-			}
-			lower_doab_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-				has_road_building_trigger = yes
-				NOT = {
-					devastation = 1
-				}
-			}
-			purvanchal_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-				has_road_building_trigger = yes
-				NOT = {
-					devastation = 1
-				}
-			}
-			bihar_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-				has_road_building_trigger = yes
-				NOT = {
-					devastation = 1
-				}
-			}
-			gaur_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-				has_road_building_trigger = yes
-				NOT = {
-					devastation = 1
-				}
-			}
-			east_bengal_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-				has_road_building_trigger = yes
-				NOT = {
-					devastation = 1
+				OR = {
+					region = hindusthan_region
+					region = bengal_region
 				}
 			}
 		}
+
 		effect = { 
+			set_country_flag = abf_tcr_great_trunk_road_mechanic_flag
+			custom_tooltip = ABF_TCR_GREAT_TRUNK_ROAD_MECHANIC_1_TT
 			tooltip = {
-				custom_tooltip = ABF_ZNN_GREAT_TRUNK_ROAD_TT
-				add_province_modifier = {
+				add_province_modifier = { 
 					name = abf_great_trunk_road_mod
 					duration = -1
 				}
 			}
+			custom_tooltip = ABF_TCR_GREAT_TRUNK_ROAD_MECHANIC_2_TT
 			hidden_effect = {
 				every_owned_province = {
 					limit = {
+						development = 10
+						has_road_building_trigger = yes
 						OR = {
-							area = lahore_area
-							area = sirhind_area
-							area = upper_doab_area
-							area = lower_doab_area
-							area = purvanchal_area
-							area = bihar_area
-							area = gaur_area
-							area = east_bengal_area
+							region = hindusthan_region
+							region = bengal_region
 						}
 					}
 					add_province_modifier = {
-						name = "abf_great_trunk_road_mod"
+						name = abf_great_trunk_road_mod
 						duration = -1
 					}
 				}
 			}
+			custom_tooltip = AB_EMPTY
 			set_country_flag = abf_znn_great_trunk_road_privilege_flag
 			custom_tooltip = ABF_ZNN_CITY_EXPANSION_PRIVILEGE_BUFF_TT
 		}
@@ -6807,13 +6746,6 @@ ab_india_zun_5 = {
 				cost_multiplier = 0.5
 			}
 			custom_tooltip = AB_EMPTY
-			custom_tooltip = ABF_POLAND_DOMESTIC_ARMS_TT
-			tooltip = {
-				add_province_modifier = {
-					name = abf_znn_nepal_war_machine
-					duration = -1
-				}
-			}
 			set_country_flag = abf_merc_gorhkas_unlocked_flag
 			custom_tooltip = ABF_MERC_GORKHAS_UNLOCK_TT
 			hidden_effect = {
@@ -6822,6 +6754,14 @@ ab_india_zun_5 = {
 				}
 				unlock_merc_company = {
 					merc_company = abf_merc_gorhkas_2
+				}
+			}
+			custom_tooltip = AB_EMPTY
+			custom_tooltip = ABF_POLAND_DOMESTIC_ARMS_TT
+			tooltip = {
+				add_province_modifier = {
+					name = abf_znn_nepal_war_machine
+					duration = -1
 				}
 			}
 		}
@@ -6947,13 +6887,7 @@ ab_india_zun_5 = {
 		}
 
 		effect = { 
-			create_general = { tradition = 100 }
-			custom_tooltip = AB_EMPTY
-			define_advisor = {
-				type = drillmaster
-				skill = 3
-				cost_multiplier = 0.67
-			}
+			create_general = { tradition = 75 }
 			custom_tooltip = AB_EMPTY
 			unlock_government_reform = {
 				government_reform = abf_znn_governmental_indo_afghan_rajputs
@@ -6973,27 +6907,28 @@ ab_india_zun_5 = {
 		}
 
 		trigger = {
-			is_at_war = no
-			owns = 4497
 			4497 = {
-				is_state_core = root
-				province_has_center_of_trade_of_level = 3
-				development = 25
-				NOT = { local_autonomy = 1 }
+				development = 30
+				has_tax_building_trigger = yes
+				has_trade_building_trigger = yes
+				has_production_building_trigger = yes
+				has_courthouse_building_trigger = yes
+				province_has_center_of_trade_of_level = 2
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 
 		effect = {
-			add_prestige = 20
+			add_prestige = 25
+			add_legitimacy = 25
 			custom_tooltip = AB_EMPTY
 			4497 = {
 				add_province_modifier = {
 					name = "kannauj_restored_modifier"
 					duration = -1
 				}
-				add_base_production = 3
-				add_base_manpower = 3
-				add_base_tax = 3
+				change_trade_goods = dyes
+				add_manufactory = yes
 			}
 			custom_tooltip = AB_EMPTY
 			set_country_flag = abf_znn_rajput_expansion_rights_buff
@@ -7185,10 +7120,6 @@ ab_persia_zun_5 = {
 		effect = {
 			add_yearly_manpower = 1.5
 			custom_tooltip = AB_EMPTY
-			add_country_modifier = {
-				name = per_tribal_recruitment
-				duration = 5475
-			}
 			custom_tooltip = GHU_MOGHULS
 			hidden_effect = {
 				every_owned_province = {
@@ -7199,6 +7130,10 @@ ab_persia_zun_5 = {
 				}
 			}
 			custom_tooltip = AB_EMPTY
+			add_country_modifier = {
+				name = per_tribal_recruitment
+				duration = 5475
+			}
 			ferghana_area = {
 				limit = {
 					NOT = { is_permanent_claim = ROOT }
@@ -7237,19 +7172,6 @@ ab_persia_zun_5 = {
 		}
 
 		effect = {
-			add_country_modifier = {
-				name = per_turkic_mercenaries
-				duration = 5475
-			}
-			central_asia_region = {
-				limit = {
-					owned_by = ROOT
-				}
-				add_province_modifier = {
-					name = rus_integrating_central_asia
-					duration = 7300
-				}
-			}
 			custom_tooltip = RUS_CENTRAL_ASIA
 			hidden_effect = {
 				every_owned_province = {
@@ -7260,6 +7182,10 @@ ab_persia_zun_5 = {
 				}
 			}
 			custom_tooltip = AB_EMPTY
+			add_country_modifier = {
+				name = per_turkic_mercenaries
+				duration = 5475
+			}
 			set_country_flag = ab_free_mercs
 			custom_tooltip = PER_FREE_MERCS
 			custom_tooltip = AB_EMPTY
@@ -7351,13 +7277,14 @@ ab_persia_zun_5 = {
 				id = abf_zun_event.9
 			}
 			custom_tooltip = AB_EMPTY
-			add_country_modifier = {
-				name = per_turks
-				duration = 9125
-			}
 			custom_tooltip = PER_PERSIANIZATION
 			hidden_effect = {
 				move_turkish_into_iranian_group = yes
+			}
+			custom_tooltip = AB_EMPTY
+			add_country_modifier = {
+				name = per_turks
+				duration = 9125
 			}
 		}
 	}
@@ -7431,10 +7358,6 @@ ab_persia_zun_5 = {
 				cost_multiplier = 0.5
 			}
 			custom_tooltip = AB_EMPTY
-			add_country_modifier = {
-				name = abf_tcr_desert_training
-				duration = -1
-			} 
 			set_country_flag = ARB_unlock_oasis_development_flag
 			custom_tooltip = ARB_unlock_oasis_development
 		}
@@ -7475,22 +7398,14 @@ ab_zun_5_cont_below = {
 		}
 
 		effect = {
+			add_yearly_manpower = 1
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = "tcr_irrigation"
 				duration = 9125
 			}
 			set_country_flag = ven_scaling_planner
 			custom_tooltip = VEN_SCALING_PLANNER
-			custom_tooltip = AB_EMPTY
-			set_country_flag = swa_architect_gain_build_time
-			custom_tooltip = SWA_ARCHITECT_SCALING
-			custom_tooltip = AB_EMPTY
-			if = {
-				limit = { has_dlc = "Mandate of Heaven" }
-				capital_scope = {
-					add_prosperity = 25
-				}
-			}
 		}
 	}
 
@@ -7515,26 +7430,27 @@ ab_zun_5_cont_below = {
 		}
 
 		trigger = { 
+			estate_loyalty = {
+				estate = estate_church
+				loyalty = 70
+			}
+			num_of_estate_agendas_completed = {
+				estate = estate_church
+				value = 3
+			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 25
 				base_manpower = 5
 				has_tax_building_trigger = yes
 				religion = ROOT
 			}
-			estate_loyalty = {
-				estate = estate_church
-				loyalty = 70
-			}
 		}
 		effect = { 
-			define_advisor = {
-				type = inquisitor
-				skill = 3
-				cost_multiplier = 0.67
+			add_government_power = { 
+				mechanic_type = zunist_radiance_mechanic
+				power_type = zunist_radiance
+				value = 10
 			}
-			custom_tooltip = AB_EMPTY
-			set_country_flag = xbh_religious_state_buff2
-			custom_tooltip = XBH_RELIGIOUS_STATE_PRIVILEGE2
 			custom_tooltip = AB_EMPTY
 			set_country_flag = abf_temple_unrest_buff_flag
 			custom_tooltip = ABF_TCR_TEMPLE_UNREST_BUFF_TT
@@ -7549,7 +7465,9 @@ ab_zun_5_cont_below = {
 					}
 				}
 			}
-			
+			custom_tooltip = AB_EMPTY
+			set_country_flag = xbh_religious_state_buff2
+			custom_tooltip = XBH_RELIGIOUS_STATE_PRIVILEGE2
 		}
 	}
 
@@ -7614,16 +7532,6 @@ ab_zun_5_cont_below = {
 		}
 		
 		effect = {
-			define_advisor = {
-				type = theologian
-				skill = 2
-				cost_multiplier = 0.5
-			}
-			custom_tooltip = AB_EMPTY
-			add_country_modifier = {
-				name = per_faith
-				duration = 5475
-			}
 			custom_tooltip = add_25_dip_per_privilege_church_max_4
 			hidden_effect = {
 				for_privilege_given_to_estate = {
@@ -7632,6 +7540,13 @@ ab_zun_5_cont_below = {
 					effect = "add_dip_power = 25"
 				}
 			}
+			custom_tooltip = AB_EMPTY
+			add_country_modifier = {
+				name = per_faith
+				duration = 5475
+			}
+			set_country_flag = mnk_triumph
+			custom_tooltip = IVR_CONVERT_BONUS
 		}
 	}
 

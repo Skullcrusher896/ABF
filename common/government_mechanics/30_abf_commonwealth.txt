@@ -46,7 +46,10 @@ commonwealth_mechanic = {
 			scaled_modifier = {
 				start_value = 99
 				trigger = {
-					mission_completed = pol_catholic_freedom_of_religion
+					OR = {
+						mission_completed = pol_catholic_freedom_of_religion
+						mission_completed = pol_catholic_com_freedom_of_religion
+					}
 				}
 				modifier = {
 					no_religion_penalty = yes
@@ -54,12 +57,24 @@ commonwealth_mechanic = {
 			}
 			scaled_modifier = {
 				trigger = {
-					mission_completed = pol_catholic_forge_the_intermarium
+					OR = {
+						mission_completed = pol_catholic_forge_the_commonwealth
+						mission_completed = pol_catholic_plc_forge_the_intermarium
+					}
 				}
 				modifier = {
 					global_autonomy = -0.05
 					governing_capacity_modifier = 0.10
 					max_absolutism = 10
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = abf_pol_catholic_com_commonwealth_prosperity_buff_flag
+				}
+				modifier = {
+					global_prosperity_growth = 0.10
+					innovativeness_gain = 0.15
 				}
 			}
 		}
@@ -223,6 +238,10 @@ commonwealth_mechanic = {
 						NOT = {
 							has_country_flag = abf_pol_embrace_diversity_culture_halved_malus_flag
 						}
+					}
+					custom_trigger_tooltip = {
+						tooltip = ABF_POL_CATHOLIC_COMMONWEALTH_PATH_TRIGGER_TT
+						has_country_flag = abf_catholic_poland_commonwealth_enabled_flag
 					}
 				}
 				if = {
@@ -552,6 +571,39 @@ commonwealth_mechanic = {
 						mechanic_type = commonwealth_mechanic
 						power_type = commonwealth_mil_power
 				 		value = -100
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = abf_pol_catholic_commonwealth_mechanic_spawn_cav_buff_flag
+					}
+					custom_tooltip = AB_EMPTY
+					custom_tooltip = ABF_5_COSSACKS
+					hidden_effect = {
+						for = {
+							amount = 5
+							effect = "
+								capital_scope = {
+									cossack_cavalry = ROOT
+								}
+							"
+						}
+					}
+					custom_tooltip = AB_EMPTY
+					random_list = {
+						10 = {
+							capital_scope = {
+								for = {
+									amount = 5
+									effect = "
+										hussars_cavalry = ROOT
+									"
+								}
+							}
+						}
+						90 = {
+
+						}
 					}
 				}
 				custom_tooltip = AB_EMPTY

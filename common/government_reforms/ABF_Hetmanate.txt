@@ -69,10 +69,6 @@ abf_htm_refuge_buffed = {
 	allow_normal_conversion = yes
 
 	potential = {
-		OR = {
-			tag = ZAZ
-			was_tag = ZAZ
-		}
 		has_unlocked_government_reform = {
 			government_reform = abf_htm_refuge_buffed
 		}
@@ -122,17 +118,18 @@ abf_htm_cossacks_registry_reform = {
 	icon = "cossacks"
 	allow_normal_conversion = yes
 	potential = {
-		OR = {
-			tag = ZAZ
-			was_tag = ZAZ
-		}
 		has_unlocked_government_reform = {
 			government_reform = abf_htm_cossacks_registry_reform
+		}
+		NOT  = {
+			has_unlocked_government_reform = {
+				government_reform = abf_lit_cossacks_hosts_reform
+			}
 		}
 	}
 
 	modifiers = {
-		special_unit_forcelimit = 0.15
+		allowed_cossack_fraction = 0.15
 		cossacks_loyalty_modifier = 0.15
 		cossacks_influence_modifier = 0.1
 		cossacks_privilege_slots = 2

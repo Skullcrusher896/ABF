@@ -602,6 +602,19 @@ estate_cossacks_recruit_cossack_generals = {
 		trigger = { has_government_mechanic = russian_modernization_mechanic }
 		modifier = { monthly_russian_modernization = -0.01 }
 	}
+	### ABF Conditional Modifier [[[
+	## Catholic Poland 
+	conditional_modifier = {
+		trigger = {
+			has_country_flag = abf_pol_catholic_plc_lipka_cossack_leaders_buff_flag
+		}
+		modifier = {
+			cav_to_inf_ratio = 0.10
+			cavalry_flanking = 0.10
+		}
+	}
+	## ]]
+	### ]]]
 	ai_will_do = {
 		factor = 10
 		modifier = {
@@ -663,7 +676,6 @@ estate_cossacks_prime_herding_rights = {
 				}
 			}
 		}
-		#### ]]]
 	}
 	on_granted_province = {
 		if = {

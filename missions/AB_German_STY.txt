@@ -638,6 +638,9 @@ sty_branch_1_army = {
 		} 
 
 		trigger = {  
+			# Accepted engine error in error.log:
+			# [triggerimplementation.cpp:17441]: Script error! Script Object Token: "has_building", Error: province Scope required
+			# The AI strategy pass reads this province filter in country scope.
 			development_in_provinces = {
 				has_fort_building_trigger = yes
 				value = 350

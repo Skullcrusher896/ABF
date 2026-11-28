@@ -366,52 +366,52 @@ united_germanic = {
 	gothic_new_new = {
 		primary = GTH
 		dynasty_names = { 
-			"of Gothia" "Amaling" "A awulfing" "Bal ing" "Ansiling" "Gainobal ing" "Wini aring" "Adalgaring"
-			"Badwiling" "Aiwareiking" " iudawulfing" "Airmanareiking" "Randobal ing" "Wultulfing" " iudabal ing" " rafstiling" " rasamunding" " rasareiking" 
-			"Dagamersing" "Agiling" "Airmanagilding" "Alafunsing" "Alareiking" "Witjareiking" "Albire ing" "Fri ureiking" "Swartsing" "Liuvageising" "Gutawinsing"
-			"Hunireiking" "Swin iling" "Anagasting" "Gaujareiking" "Sigireiking" "Audamunding" "Austrowulfing" "Dagalaifing" "Konigasting" " iudareiking" "Hrabning"
+			"of Gothia" "Amaling" "Athawulfing" "Balthing" "Ansiling" "Gainobalthing" "Winitharing" "Adalgaring"
+			"Badwiling" "Aiwareiking" "Thiudawulfing" "Airmanareiking" "Randobalthing" "Wultulfing" "Thiudabalthing" "Thrafstiling" "Thrasamunding" "Thrasareiking" 
+			"Dagamersing" "Agiling" "Airmanagilding" "Alafunsing" "Alareiking" "Witjareiking" "Albirething" "Frithureiking" "Swartsing" "Liuvageising" "Gutawinsing"
+			"Hunireiking" "Swinthiling" "Anagasting" "Gaujareiking" "Sigireiking" "Audamunding" "Austrowulfing" "Dagalaifing" "Konigasting" "Thiudareiking" "Hrabning"
 			"Gaisareiking"
 			# Gothicized Greek names
-			"Kaumnenus" "Angilus" "Keilikus" " aiaudaurokanus"
+			"Kaumnenus" "Angilus" "Keilikus" "Thaiaudaurokanus"
 			# some Gothicized Turkic names
 			"Saruxaning" "Karamaning" "Zanging"
 		}
 		male_names = {
-			Agibrands Agila Agilmun s Agiwulfs Agi ius Airmanagild Airmanareiks Air aweihs Aiwareiks Aiw areiksAizagais Aizamereis Aizareiks Aizawulfs Ai ika Ai iwulfs Alagais 
-			Alagild Alamanna Alareiks Alaweis Ala ius Albeis Albila Albireiks Albire s Amalareiks Anagasts Ansibairhts Ansihilms Ansila Ansire s Ansiwalds Ansiwins Arbogasts 
-			Argimun s Arugands Arugeisls Arumers Aruswin s Askalks Audagais Audamunds Audawakrs Audawins Audawulfs Auda ius Austrowulfs A alabairhts A alabal s A alabrands 
-			A alafri us A alagais A alagar A alahardusA alaharjis A alahilms A alamanna A alamers A alawins A alawulfs A anagild A anareiks A awulfs Baduharjis Badwila 
-			Bairahardus Bairamo s Baira ius Bairhtafri us Bairika Bairnuhardus Bal abairhts Bal amers  Bal areiks Bal are s Batwins Berimun s Brandawulfs Dagabairhts 
-			Dagaharjis Dagalaifs Dagamers Dagawalds Dagila Dagis ius Egika Egilmers Fafila Frauja Fraujila Fri ugairns Fri ureiks Froia Frumagild Frumareiks Frumare s
-			Fulkabairhts Gailamereis Gaizafri us Gaizahardus Gaizalaifs Gaizalaiks Gaizamers Gaizareiks Gaizawalds Gaizaweig Gaizawins Gaizawulfs Gaujaharjis Gaujareiks 
-			Gauts Geila Genobal s Geislamers Geislamereis Gibareiks Gibawul us GibikaGudagibans Gudahardus Gudareiks Gun ibal s Gun imereis Gutawins Haifstawulfs Harjabrands 
-			Harjafidails Harjafri us Harjawulfs Harjaweig Hildibadus Hildibal s Hildireiks Hl daharjis Hl daweig Hro abairhts Hro ireiks Hunibairhts Hunifri us Hunila 
-			Hunimun s Hunireiks Ibrawulfs Ingild Juggareiks Kin ila Kniwa Konigasts Konimunds Liuba Liubageis Liubagild Liudibairhts Liudibrands Liudigais Liudiwulfs 
-			Liubeis Ludawulfs Maloreiks Naudigais Naur rabairhts Naur ramanna O alabairhts O alafri us O alareiks Randobal s Redagais Reikahardus Reikare s Reikaswin s 
-			Reikawulfs Reikjamereis Sabbas Segga Sigifri us Sigimers Siginan s Sigireiks Kindaswin s Sigiswul us Sunjafri us Sunna Swerila Swin ila Totila Tulga Uftaharjis 
+			Agibrands Agila Agilmunths Agiwulfs Agithius Airmanagild Airmanareiks Airthaweihs Aiwareiks Aiwthareiks Aizagais Aizamereis Aizareiks Aizawulfs Aithika Aithiwulfs Alagais 
+			Alagild Alamanna Alareiks Alaweis Alathius Albeis Albila Albireiks Albireths Amalareiks Anagasts Ansibairhts Ansihilms Ansila Ansireths Ansiwalds Ansiwins Arbogasts 
+			Argimunths Arugands Arugeisls Arumers Aruswinths Askalks Audagais Audamunds Audawakrs Audawins Audawulfs Audathius Austrowulfs Athalabairhts Athalabalths Athalabrands 
+			Athalafri?us Athalagais Athalagar Athalahardus Athalaharjis Athalahilms Athalamanna Athalamers Athalawins Athalawulfs Athanagild Athanareiks Athawulfs Baduharjis Badwila 
+			Bairahardus Bairamoths Bairathius Bairhtafrithus Bairika Bairnuhardus Balthabairhts Balthamers Balthareiks Balthareths Batwins Berimunths Brandawulfs Dagabairhts 
+			Dagaharjis Dagalaifs Dagamers Dagawalds Dagila Dagisthius Egika Egilmers Fafila Frauja Fraujila Frithugairns Frithureiks Froia Frumagild Frumareiks Frumareths
+			Fulkabairhts Gailamereis Gaizafrithus Gaizahardus Gaizalaifs Gaizalaiks Gaizamers Gaizareiks Gaizawalds Gaizaweig Gaizawins Gaizawulfs Gaujaharjis Gaujareiks 
+			Gauts Geila Genobalths Geislamers Geislamereis Gibareiks Gibawulthus Gibika Gudagibans Gudahardus Gudareiks Gunthibalths Gunthimereis Gutawins Haifstawulfs Harjabrands 
+			Harjafidails Harjafrithus Harjawulfs Harjaweig Hildibadus Hildibalths Hildireiks Hludaharjis Hludaweig Hrothabairhts Hrothireiks Hunibairhts Hunifrithus Hunila 
+			Hunimunths Hunireiks Ibrawulfs Ingild Juggareiks Kinthila Kniwa Konigasts Konimunds Liuba Liubageis Liubagild Liudibairhts Liudibrands Liudigais Liudiwulfs 
+			Liubeis Ludawulfs Maloreiks Naudigais Naurthrabairhts Naurthramanna Othalabairhts Othalafrithus Othalareiks Randobalths Redagais Reikahardus Reikareths Reikaswinths 
+			Reikawulfs Reikjamereis Sabbas Segga Sigifrithus Sigimers Siginanths Sigireiks Kindaswinths Sigiswulthus Sunjafrithus Sunna Swerila Swinthila Totila Tulga Uftaharjis 
 			Uftila Wagrila Walahrafns Walamers Walhamereis Wamba Wandila Weitimers Widugauja Wiljahilms Wiljareiks Wingureiks Wisibadus Wisuwalds Witjagais Witjareiks Wulfareiks 
-			Wulfila  aija  aurismo s  iudabal s  iudabrands  iudagais  iudageisls  iudahaifsts  iudaharjis  iudaha us  iudahilms  iudahrabns  iudalaifs  iudamereis  iudamers 
-			 iudareiks  iudawulfs  iudeis   rafstila  rasamunds  rasareiks
+			Wulfila Thaija Thaurismoths Thiudabalths Thiudabrands Thiudagais Thiudageisls Thiudahaifsts Thiudaharjis Thiudahatthus Thiudahilms Thiudahrabns Thiudalaifs Thiudamereis Thiudamers 
+			Thiudareiks Thiudawulfs Thiudeis Thrafstila Thrasamunds Thrasareiks
 			# Greek/Christian imports
-			Ai a Manuel Xrwsaustaumus Xristufaurus Ailaiw erjus Herakljus  aiaugnostus Pantailaiema  aiaudausjus Staifanus Niketas Mixael Kwrillus Dawi  Ambrwsjus
-			Hailladjus Aiwlaugjus Aiwdaukimus Ailpidjus Aga aggailus Saulaumo Sokrates Gregaurius Gaiwargius Samuel Dauru aius Filippus Pa rfirjus  i  ius  addaius 
-			Elias Staifanus Laiwanidas Demetrjus Mai audjus Timau aius Andraias Aiwgainjus Aiwsaibjus Damjanus Audwssaius Fl wjus K jus Her kleitus I ljus M rkus Antonjus
-			M rteinus Hadri nus Anastasjus Nauel
+			Aitha Manuel Xrwsaustaumus Xristufaurus Ailaiwtherjus Herakljus Thaiaugnostus Pantailaiema Thaiaudausjus Staifanus Niketas Mixael Kwrillus Dawith Ambrwsjus
+			Hailladjus Aiwlaugjus Aiwdaukimus Ailpidjus Agathaggailus Saulaumo Sokrates Gregaurius Gaiwargius Samuel Dauruthaius Filippus Paurfirjus Thiothius Thaddaius 
+			Elias Staifanus Laiwanidas Demetrjus Maithaudjus Timauthaius Andraias Aiwgainjus Aiwsaibjus Damjanus Audwssaius Flawjus Kajus Herakleitus Iuljus Markus Antonjus
+			Marteinus Hadrianus Anastasjus Nauel
 			# Turkic Loans
-			Arslan Atakan Auzan Aurhan Auguz Gauxan Kagata  Saifila  
+			Arslan Atakan Auzan Aurhan Auguz Gauxan Kagatag Saifila
 		}
 		female_names = {
-			Aileisabai  Airmanalinda Aiuwa Aiwwa Aizaliubo Amalabairga Amalafri a Amalasun a Amalaswin a Anna Ansa Anselbairga Ansia Ansigardi Ansihilma Audafleda Austraguto 
-			A ala A alabairga A alabairhta A alagun i A alahaidus A alahai i A alahildi A alalin i A alamodi A alaruna A alaxeisa A ala ru i A awulfa Bado Brunhilda 
-			Brunihildi Egilona Fri unan a Gairbairga Gaisahildi Gaisa ru i Gaiza r  s Gaujaswin a Geislatruda Glismoda Godaliuva Greimahildi Gudagiba Gun iruna Gun ibairga 
-			Guntruda Gun iruna Hildibairhta Hildigardi Hildigards Hildigun i Hildiko Hildiruna Hildiwara Hildi ru i Hl dahilda Hrogilo Hro aswin a Hunibairhta Ibragardi 
-			Ibragun s Ibrahildi Imma Ingun s Krimhilda Liubaguta Liudibairga Liudigardi Liudiwina Mahtihilds Mahtiswin a Marikreitus Marja Mar a Matasunt a Menia O alareika Ragnahilda 
-			Raibaikka Reikabairga Rodelinda Rosamunda Rotruda Rumetruda Sarra Sigiruna Sigizaruna Sunigilda Sunilda Tilariss Wiljahildi  iudabairga  iudagardi  iudagun i  iudaguta  iudaguto 
-			 iudahildi  iudalinda  iudalin i  iudamodi  iudanan a  iudarada  iudaruna 
+			Aileisabaith Airmanalinda Aiuwa Aiwwa Aizaliubo Amalabairga Amalafritha Amalasuntha Amalaswintha Anna Ansa Anselbairga Ansia Ansigardi Ansihilma Audafleda Austraguto 
+			Athala Athalabairga Athalabairhta Athalagunthi Athalahaidus Athalahai?i Athalahildi Athalalinthi Athalamodi Athalaruna Athalaxeisa Athalathruthi Athawulfa Bado Brunhilda 
+			Brunihildi Egilona Frithunantha Gairbairga Gaisahildi Gaisathruthi Gaizathruths Gaujaswintha Geislatruda Glismoda Godaliuva Greimahildi Gudagiba Gunthiruna Gunthibairga 
+			Guntruda Hildibairhta Hildigardi Hildigards Hildigunthi Hildiko Hildiruna Hildiwara Hildithruthi Hludahilda Hrogilo Hrothaswintha Hunibairhta Ibragardi 
+			Ibragunths Ibrahildi Imma Ingunths Krimhilda Liubaguta Liudibairga Liudigardi Liudiwina Mahtihilds Mahtiswintha Marikreitus Marja Maria Matasuntha Menia Othalareika Ragnahilda 
+			Raibaikka Reikabairga Rodelinda Rosamunda Rotruda Rumetruda Sarra Sigiruna Sigizaruna Sunigilda Sunilda Tilariss Wiljahildi Thiudabairga Thiudagardi Thiudagunthi Thiudaguta Thiudaguto 
+			Thiudahildi Thiudalinda Thiudalinthi Thiudamodi Thiudanantha Thiudarada Thiudaruna 
 			# Greek/Christian imports
-			Fwba Roksana Mailodja Aikatarina Kandaka Eirena Iudi  Maria Wikturja J lia Aleiwia Qainaiwaira Anna A laina Sena Paraskaiwa R xel
+			Fwba Roksana Mailodja Aikatarina Kandaka Eirena Iudith Maria Wikturja Julia Aleiwia Qainaiwaira Anna Ailaina Sena Paraskaiwa Roxel
 			# Turkic Loans
-			Auzlaim A la Sejlan Terxen Saihnaz Jasar Jeildeiz Zaihra Kausaim Sairap Hwma
+			Auzlaim Ayla Sejlan Terxen Saihnaz Jasar Jeildeiz Zaihra Kausaim Sairap Hwma
 		}
 	}
 	markish_culture_new = {
@@ -1425,52 +1425,52 @@ germanic = {
 	gothic_new = {
 		primary = GTH
 		dynasty_names = { 
-			"of Gothia" "Amaling" "A awulfing" "Bal ing" "Ansiling" "Gainobal ing" "Wini aring" "Adalgaring"
-			"Badwiling" "Aiwareiking" " iudawulfing" "Airmanareiking" "Randobal ing" "Wultulfing" " iudabal ing" " rafstiling" " rasamunding" " rasareiking" 
-			"Dagamersing" "Agiling" "Airmanagilding" "Alafunsing" "Alareiking" "Witjareiking" "Albire ing" "Fri ureiking" "Swartsing" "Liuvageising" "Gutawinsing"
-			"Hunireiking" "Swin iling" "Anagasting" "Gaujareiking" "Sigireiking" "Audamunding" "Austrowulfing" "Dagalaifing" "Konigasting" " iudareiking" "Hrabning"
+			"of Gothia" "Amaling" "Athawulfing" "Balthing" "Ansiling" "Gainobalthing" "Winitharing" "Adalgaring"
+			"Badwiling" "Aiwareiking" "Thiudawulfing" "Airmanareiking" "Randobalthing" "Wultulfing" "Thiudabalthing" "Thrafstiling" "Thrasamunding" "Thrasareiking" 
+			"Dagamersing" "Agiling" "Airmanagilding" "Alafunsing" "Alareiking" "Witjareiking" "Albirething" "Frithureiking" "Swartsing" "Liuvageising" "Gutawinsing"
+			"Hunireiking" "Swinthiling" "Anagasting" "Gaujareiking" "Sigireiking" "Audamunding" "Austrowulfing" "Dagalaifing" "Konigasting" "Thiudareiking" "Hrabning"
 			"Gaisareiking"
 			# Gothicized Greek names
-			"Kaumnenus" "Angilus" "Keilikus" " aiaudaurokanus"
+			"Kaumnenus" "Angilus" "Keilikus" "Thaiaudaurokanus"
 			# some Gothicized Turkic names
 			"Saruxaning" "Karamaning" "Zanging"
 		}
 		male_names = {
-			Agibrands Agila Agilmun s Agiwulfs Agi ius Airmanagild Airmanareiks Air aweihs Aiwareiks Aiw areiksAizagais Aizamereis Aizareiks Aizawulfs Ai ika Ai iwulfs Alagais 
-			Alagild Alamanna Alareiks Alaweis Ala ius Albeis Albila Albireiks Albire s Amalareiks Anagasts Ansibairhts Ansihilms Ansila Ansire s Ansiwalds Ansiwins Arbogasts 
-			Argimun s Arugands Arugeisls Arumers Aruswin s Askalks Audagais Audamunds Audawakrs Audawins Audawulfs Auda ius Austrowulfs A alabairhts A alabal s A alabrands 
-			A alafri us A alagais A alagar A alahardusA alaharjis A alahilms A alamanna A alamers A alawins A alawulfs A anagild A anareiks A awulfs Baduharjis Badwila 
-			Bairahardus Bairamo s Baira ius Bairhtafri us Bairika Bairnuhardus Bal abairhts Bal amers  Bal areiks Bal are s Batwins Berimun s Brandawulfs Dagabairhts 
-			Dagaharjis Dagalaifs Dagamers Dagawalds Dagila Dagis ius Egika Egilmers Fafila Frauja Fraujila Fri ugairns Fri ureiks Froia Frumagild Frumareiks Frumare s
-			Fulkabairhts Gailamereis Gaizafri us Gaizahardus Gaizalaifs Gaizalaiks Gaizamers Gaizareiks Gaizawalds Gaizaweig Gaizawins Gaizawulfs Gaujaharjis Gaujareiks 
-			Gauts Geila Genobal s Geislamers Geislamereis Gibareiks Gibawul us GibikaGudagibans Gudahardus Gudareiks Gun ibal s Gun imereis Gutawins Haifstawulfs Harjabrands 
-			Harjafidails Harjafri us Harjawulfs Harjaweig Hildibadus Hildibal s Hildireiks Hl daharjis Hl daweig Hro abairhts Hro ireiks Hunibairhts Hunifri us Hunila 
-			Hunimun s Hunireiks Ibrawulfs Ingild Juggareiks Kin ila Kniwa Konigasts Konimunds Liuba Liubageis Liubagild Liudibairhts Liudibrands Liudigais Liudiwulfs 
-			Liubeis Ludawulfs Maloreiks Naudigais Naur rabairhts Naur ramanna O alabairhts O alafri us O alareiks Randobal s Redagais Reikahardus Reikare s Reikaswin s 
-			Reikawulfs Reikjamereis Sabbas Segga Sigifri us Sigimers Siginan s Sigireiks Kindaswin s Sigiswul us Sunjafri us Sunna Swerila Swin ila Totila Tulga Uftaharjis 
+			Agibrands Agila Agilmunths Agiwulfs Agithius Airmanagild Airmanareiks Airthaweihs Aiwareiks Aiwthareiks Aizagais Aizamereis Aizareiks Aizawulfs Aithika Aithiwulfs Alagais 
+			Alagild Alamanna Alareiks Alaweis Alathius Albeis Albila Albireiks Albireths Amalareiks Anagasts Ansibairhts Ansihilms Ansila Ansireths Ansiwalds Ansiwins Arbogasts 
+			Argimunths Arugands Arugeisls Arumers Aruswinths Askalks Audagais Audamunds Audawakrs Audawins Audawulfs Audathius Austrowulfs Athalabairhts Athalabalths Athalabrands 
+			Athalafri?us Athalagais Athalagar Athalahardus Athalaharjis Athalahilms Athalamanna Athalamers Athalawins Athalawulfs Athanagild Athanareiks Athawulfs Baduharjis Badwila 
+			Bairahardus Bairamoths Bairathius Bairhtafrithus Bairika Bairnuhardus Balthabairhts Balthamers Balthareiks Balthareths Batwins Berimunths Brandawulfs Dagabairhts 
+			Dagaharjis Dagalaifs Dagamers Dagawalds Dagila Dagisthius Egika Egilmers Fafila Frauja Fraujila Frithugairns Frithureiks Froia Frumagild Frumareiks Frumareths
+			Fulkabairhts Gailamereis Gaizafrithus Gaizahardus Gaizalaifs Gaizalaiks Gaizamers Gaizareiks Gaizawalds Gaizaweig Gaizawins Gaizawulfs Gaujaharjis Gaujareiks 
+			Gauts Geila Genobalths Geislamers Geislamereis Gibareiks Gibawulthus Gibika Gudagibans Gudahardus Gudareiks Gunthibalths Gunthimereis Gutawins Haifstawulfs Harjabrands 
+			Harjafidails Harjafrithus Harjawulfs Harjaweig Hildibadus Hildibalths Hildireiks Hludaharjis Hludaweig Hrothabairhts Hrothireiks Hunibairhts Hunifrithus Hunila 
+			Hunimunths Hunireiks Ibrawulfs Ingild Juggareiks Kinthila Kniwa Konigasts Konimunds Liuba Liubageis Liubagild Liudibairhts Liudibrands Liudigais Liudiwulfs 
+			Liubeis Ludawulfs Maloreiks Naudigais Naurthrabairhts Naurthramanna Othalabairhts Othalafrithus Othalareiks Randobalths Redagais Reikahardus Reikareths Reikaswinths 
+			Reikawulfs Reikjamereis Sabbas Segga Sigifrithus Sigimers Siginanths Sigireiks Kindaswinths Sigiswulthus Sunjafrithus Sunna Swerila Swinthila Totila Tulga Uftaharjis 
 			Uftila Wagrila Walahrafns Walamers Walhamereis Wamba Wandila Weitimers Widugauja Wiljahilms Wiljareiks Wingureiks Wisibadus Wisuwalds Witjagais Witjareiks Wulfareiks 
-			Wulfila  aija  aurismo s  iudabal s  iudabrands  iudagais  iudageisls  iudahaifsts  iudaharjis  iudaha us  iudahilms  iudahrabns  iudalaifs  iudamereis  iudamers 
-			 iudareiks  iudawulfs  iudeis   rafstila  rasamunds  rasareiks
+			Wulfila Thaija Thaurismoths Thiudabalths Thiudabrands Thiudagais Thiudageisls Thiudahaifsts Thiudaharjis Thiudahatthus Thiudahilms Thiudahrabns Thiudalaifs Thiudamereis Thiudamers 
+			Thiudareiks Thiudawulfs Thiudeis Thrafstila Thrasamunds Thrasareiks
 			# Greek/Christian imports
-			Ai a Manuel Xrwsaustaumus Xristufaurus Ailaiw erjus Herakljus  aiaugnostus Pantailaiema  aiaudausjus Staifanus Niketas Mixael Kwrillus Dawi  Ambrwsjus
-			Hailladjus Aiwlaugjus Aiwdaukimus Ailpidjus Aga aggailus Saulaumo Sokrates Gregaurius Gaiwargius Samuel Dauru aius Filippus Pa rfirjus  i  ius  addaius 
-			Elias Staifanus Laiwanidas Demetrjus Mai audjus Timau aius Andraias Aiwgainjus Aiwsaibjus Damjanus Audwssaius Fl wjus K jus Her kleitus I ljus M rkus Antonjus
-			M rteinus Hadri nus Anastasjus Nauel
+			Aitha Manuel Xrwsaustaumus Xristufaurus Ailaiwtherjus Herakljus Thaiaugnostus Pantailaiema Thaiaudausjus Staifanus Niketas Mixael Kwrillus Dawith Ambrwsjus
+			Hailladjus Aiwlaugjus Aiwdaukimus Ailpidjus Agathaggailus Saulaumo Sokrates Gregaurius Gaiwargius Samuel Dauruthaius Filippus Paurfirjus Thiothius Thaddaius 
+			Elias Staifanus Laiwanidas Demetrjus Maithaudjus Timauthaius Andraias Aiwgainjus Aiwsaibjus Damjanus Audwssaius Flawjus Kajus Herakleitus Iuljus Markus Antonjus
+			Marteinus Hadrianus Anastasjus Nauel
 			# Turkic Loans
-			Arslan Atakan Auzan Aurhan Auguz Gauxan Kagata  Saifila  
+			Arslan Atakan Auzan Aurhan Auguz Gauxan Kagatag Saifila
 		}
 		female_names = {
-			Aileisabai  Airmanalinda Aiuwa Aiwwa Aizaliubo Amalabairga Amalafri a Amalasun a Amalaswin a Anna Ansa Anselbairga Ansia Ansigardi Ansihilma Audafleda Austraguto 
-			A ala A alabairga A alabairhta A alagun i A alahaidus A alahai i A alahildi A alalin i A alamodi A alaruna A alaxeisa A ala ru i A awulfa Bado Brunhilda 
-			Brunihildi Egilona Fri unan a Gairbairga Gaisahildi Gaisa ru i Gaiza r  s Gaujaswin a Geislatruda Glismoda Godaliuva Greimahildi Gudagiba Gun iruna Gun ibairga 
-			Guntruda Gun iruna Hildibairhta Hildigardi Hildigards Hildigun i Hildiko Hildiruna Hildiwara Hildi ru i Hl dahilda Hrogilo Hro aswin a Hunibairhta Ibragardi 
-			Ibragun s Ibrahildi Imma Ingun s Krimhilda Liubaguta Liudibairga Liudigardi Liudiwina Mahtihilds Mahtiswin a Marikreitus Marja Mar a Matasunt a Menia O alareika Ragnahilda 
-			Raibaikka Reikabairga Rodelinda Rosamunda Rotruda Rumetruda Sarra Sigiruna Sigizaruna Sunigilda Sunilda Tilariss Wiljahildi  iudabairga  iudagardi  iudagun i  iudaguta  iudaguto 
-			 iudahildi  iudalinda  iudalin i  iudamodi  iudanan a  iudarada  iudaruna 
+			Aileisabaith Airmanalinda Aiuwa Aiwwa Aizaliubo Amalabairga Amalafritha Amalasuntha Amalaswintha Anna Ansa Anselbairga Ansia Ansigardi Ansihilma Audafleda Austraguto 
+			Athala Athalabairga Athalabairhta Athalagunthi Athalahaidus Athalahai?i Athalahildi Athalalinthi Athalamodi Athalaruna Athalaxeisa Athalathruthi Athawulfa Bado Brunhilda 
+			Brunihildi Egilona Frithunantha Gairbairga Gaisahildi Gaisathruthi Gaizathruths Gaujaswintha Geislatruda Glismoda Godaliuva Greimahildi Gudagiba Gunthiruna Gunthibairga 
+			Guntruda Hildibairhta Hildigardi Hildigards Hildigunthi Hildiko Hildiruna Hildiwara Hildithruthi Hludahilda Hrogilo Hrothaswintha Hunibairhta Ibragardi 
+			Ibragunths Ibrahildi Imma Ingunths Krimhilda Liubaguta Liudibairga Liudigardi Liudiwina Mahtihilds Mahtiswintha Marikreitus Marja Maria Matasuntha Menia Othalareika Ragnahilda 
+			Raibaikka Reikabairga Rodelinda Rosamunda Rotruda Rumetruda Sarra Sigiruna Sigizaruna Sunigilda Sunilda Tilariss Wiljahildi Thiudabairga Thiudagardi Thiudagunthi Thiudaguta Thiudaguto 
+			Thiudahildi Thiudalinda Thiudalinthi Thiudamodi Thiudanantha Thiudarada Thiudaruna 
 			# Greek/Christian imports
-			Fwba Roksana Mailodja Aikatarina Kandaka Eirena Iudi  Maria Wikturja J lia Aleiwia Qainaiwaira Anna A laina Sena Paraskaiwa R xel
+			Fwba Roksana Mailodja Aikatarina Kandaka Eirena Iudith Maria Wikturja Julia Aleiwia Qainaiwaira Anna Ailaina Sena Paraskaiwa Roxel
 			# Turkic Loans
-			Auzlaim A la Sejlan Terxen Saihnaz Jasar Jeildeiz Zaihra Kausaim Sairap Hwma
+			Auzlaim Ayla Sejlan Terxen Saihnaz Jasar Jeildeiz Zaihra Kausaim Sairap Hwma
 		}
 	}
 	saxon = {
@@ -3685,6 +3685,113 @@ iberian	= {
 			Isabel
 		}
 	}
+	toledan = {
+		primary = TLD
+		province = { local_has_caravel = yes local_has_galleon = yes }
+		dynasty_names = {
+			"de Trastámara" "de Guzmán" "Álvarez de Toledo" "de la Cerda" "de Castilla" "de Valencia"
+			Téllez-Girón "Manrique de Lara" "de Ávalos" Enríquez "Osuna" "Argavieso" Ruspoli "Lasso de la Vega" "de Hoyos" Zayas "de Alcalá"
+			#CK2
+			"de Menezes" "de Mendoza" "de Niebla" "de Silva" "de Alba" "de Borja"
+			"de Medinaceli" "de Castro" "de Haro" "Santcliment" "de Altamira" Osorio
+			Zúniga "de Villahermosa" Vilafermosa Garmendia "de Rocamora" "de Goyeneche"
+		}
+		male_names = {
+			Enrique Fernando Juan Felipe Alfonso Carlos Sancho Ramiro Pedro Alonso Álvaro Baltasar
+			Bernardo Bertrán Hernando
+			Cristobal Diego Domingo Esteban Fadrique Francisco García Gómez Gonzalo Gutierre Hermenegildo
+			Ignacio Laín Lope Miguel Nuno Odón Ramón Rodrigo Tomás Valeriano
+			Alfonso Alphonse Alonso Alphonse Álvar Oliver Álvaro Oliver Bermudo Vermudo Diego Diaco
+			Henry Fadrique Frederick Felipe Philip Fernando Ferdinand Fruela Froila García Garcia Gil
+			Egidius Gómez Gomez Gonzalo Gonzalo Guillén William Guillermo William Gutierre Walter Juan
+			Lope Lupo Luis Louis Manrique Amalric Martín Martin Munio Munio Nuno Nuno Ordono Ordono
+			Obeko Pedro Peter Pelayo Pelagius Ramiro Ramiro Rodrigo Roderick Salvador Sancho Sancho
+			Suero Tello Vela Vela Suero Oveco John Enrique
+		}
+		female_names = {
+			Aldonza Aldonza Anderquina Beatriz Beatrice Berenguela Berengaria Blanca Blanche Constanza
+			Constance Elvira Elvira Estefanía Stephania Fronilda Fronilde Gontroda Gotruda Inés Agnes
+			Elisabeth Jimena Ximena Juana Joan Leonor Eleanor Mafalda Matilda María Maria Marina Marine
+			Mayor Mayor Mencía Mencia Milia Emily Sancha Sancha Teresa Teresa Toda Toda Urraca Urraca
+			Isabel
+		}
+	}
+	Mauritanian = {
+		primary = IBE
+		province = { local_has_caravel = yes local_has_galleon = yes }
+		dynasty_names = {
+			"de Trastámara" "de Guzmán" "Álvarez de Toledo" "de la Cerda" "de Castilla" "de Valencia"
+			Téllez-Girón "Manrique de Lara" "de Ávalos" Enríquez "Osuna" "Argavieso" Ruspoli "Lasso de la Vega" "de Hoyos" Zayas "de Alcalá"
+			#CK2
+			"de Menezes" "de Mendoza" "de Niebla" "de Silva" "de Alba" "de Borja"
+			"de Medinaceli" "de Castro" "de Haro" "Santcliment" "de Altamira" Osorio
+			Zúniga "de Villahermosa" Vilafermosa Garmendia "de Rocamora" "de Goyeneche"
+		}
+		male_names = {
+			Enrique Fernando Juan Felipe Alfonso Carlos Sancho Ramiro Pedro Alonso Álvaro Baltasar
+			Bernardo Bertrán Hernando
+			Cristobal Diego Domingo Esteban Fadrique Francisco García Gómez Gonzalo Gutierre Hermenegildo
+			Ignacio Laín Lope Miguel Nuno Odón Ramón Rodrigo Tomás Valeriano
+			Alfonso Alphonse Alonso Alphonse Álvar Oliver Álvaro Oliver Bermudo Vermudo Diego Diaco
+			Henry Fadrique Frederick Felipe Philip Fernando Ferdinand Fruela Froila García Garcia Gil
+			Egidius Gómez Gomez Gonzalo Gonzalo Guillén William Guillermo William Gutierre Walter Juan
+			Lope Lupo Luis Louis Manrique Amalric Martín Martin Munio Munio Nuno Nuno Ordono Ordono
+			Obeko Pedro Peter Pelayo Pelagius Ramiro Ramiro Rodrigo Roderick Salvador Sancho Sancho
+			Suero Tello Vela Vela Suero Oveco John Enrique
+		}
+		female_names = {
+			Aldonza Aldonza Anderquina Beatriz Beatrice Berenguela Berengaria Blanca Blanche Constanza
+			Constance Elvira Elvira Estefanía Stephania Fronilda Fronilde Gontroda Gotruda Inés Agnes
+			Elisabeth Jimena Ximena Juana Joan Leonor Eleanor Mafalda Matilda María Maria Marina Marine
+			Mayor Mayor Mencía Mencia Milia Emily Sancha Sancha Teresa Teresa Toda Toda Urraca Urraca
+			Isabel
+		}
+	}
+	mozarabic = {
+		primary = TLD
+		province = { local_has_caravel = yes local_has_galleon = yes }
+		dynasty_names = {
+			"Nasrid" "Umayyad" "Zirid" "Hafsid" "Karamanli" "Muradid" "Husainid" "Banu Muhammad" "Al-Muwahhidun" "Al-Murabitun" "Al-Mu'tadid" "bi-Illah" "Al-Judhami" "Banu Tujib" "Sayf al-Dawla" "Ibn Masarra"
+			"Matiyyid" "Dhunnunid" "Ya'isid" "Masarrid"
+			"de Trastámara" "de Guzmán" "Álvarez de Toledo" "de la Cerda" "de Castilla" "de Valencia"
+			Téllez-Girón "Manrique de Lara" "de Ávalos" Enríquez "Osuna" "Argavieso" Ruspoli "Lasso de la Vega" "de Hoyos" Zayas "de Alcalá"
+			#CK2
+			"de Menezes" "de Mendoza" "de Niebla" "de Silva" "de Alba" "de Borja"
+			"de Medinaceli" "de Castro" "de Haro" "Santcliment" "de Altamira" Osorio
+			Zúniga "de Villahermosa" Vilafermosa Garmendia "de Rocamora" "de Goyeneche"
+		}
+		male_names = {
+			Muhammad Yusuf 'Alî Sa'd Isma'îl Nasr 'Abd al-Karim Ayman Barakat Basir Dawud Fahd Faris Faruq
+			Haidar Hashim Husam Iqbal Jabbar Ja'far Jamal Junayd Khaliq Malik Mansur Mustafa Najib Qasim Qusay
+			Rashîd Safi Sakhr Samir Tariq Umar Wahid Zahir Firdaus Fuad Rahim
+			Abbad Abbas Abbas Abdallah Abdullah Abdul-Aziz Abdul-Hakam Abdul-Hasan Hasan Abdul-Hazm
+			Abdul-Rahman Abdul-Razzaq Abdul Abdul Abu Abu-Bakr Abu-Bakr Adfuns Alphonse Ahmad Ahmad Ali Ali Amr
+			Ayyub Balashk Vasco Bilal Fadl Fath Galind Galindo Garsiya Garcia Hakam Hakam Hilal Ibrahim Abraham
+			Isma'il Ismail Jyad Lubb Lupo Ma'n Mubashir Muhammad Muhammad Mundir Musa Moses Muyahid Raf Rashid
+			Rasiq Sa'd Sanyo Sancho Siddray Suleyman Solomon Tariq Tifilwit Umar Umar Utman Wannaqo Inigo
+			Ya'far Yahaff Yahya John Yusuf Joseph
+			Enrique Fernando Juan Felipe Alfonso Carlos Sancho Ramiro Pedro Alonso Álvaro Baltasar
+			Bernardo Bertrán Hernando
+			Cristobal Diego Domingo Esteban Fadrique Francisco García Gómez Gonzalo Gutierre Hermenegildo
+			Ignacio Laín Lope Miguel Nuno Odón Ramón Rodrigo Tomás Valeriano
+			Alfonso Alphonse Alonso Alphonse Álvar Oliver Álvaro Oliver Bermudo Vermudo Diego Diaco
+			Henry Fadrique Frederick Felipe Philip Fernando Ferdinand Fruela Froila García Garcia Gil
+			Egidius Gómez Gomez Gonzalo Gonzalo Guillén William Guillermo William Gutierre Walter Juan
+			Lope Lupo Luis Louis Manrique Amalric Martín Martin Munio Munio Nuno Nuno Ordono Ordono
+			Obeko Pedro Peter Pelayo Pelagius Ramiro Ramiro Rodrigo Roderick Salvador Sancho Sancho
+			Suero Tello Vela Vela Suero Oveco John Enrique
+		}
+		female_names = {
+			Aliya Fahima Haifa Abda Ahu Aiza Aliyah Butayna Daniyah Dima Fahra Fahriya Fatima Gamila Ghada Habiba Huda
+			Ibtisam Isra Karima Kera Khadija Layla Maha Malika Mariam Maria Munya Munia Nadia Naila Nur Rafiqa Rahat
+			Raisa Randa Safiya Salma Shakira Suraya Tahira Tarifa Thashim Umm Wahida Yasmin Zahida Zahra
+			Aldonza Aldonza Anderquina Beatriz Beatrice Berenguela Berengaria Blanca Blanche Constanza
+			Constance Elvira Elvira Estefanía Stephania Fronilda Fronilde Gontroda Gotruda Inés Agnes
+			Elisabeth Jimena Ximena Juana Joan Leonor Eleanor Mafalda Matilda María Maria Marina Marine
+			Mayor Mayor Mencía Mencia Milia Emily Sancha Sancha Teresa Teresa Toda Toda Urraca Urraca
+			Isabel
+		}
+	}
 	mexican = {
 		primary = MEX
 		dynasty_names = {
@@ -3711,6 +3818,36 @@ iberian	= {
 			Aldonza Aldonza Anderquina Beatriz Beatrice Berenguela Berengaria Blanca Blanche Constanza 
 			Constance Elvira Elvira Estefanía Stephania Fronilda Fronilde Gontroda Gotruda Inés Agnes 
 			Elisabeth Jimena Ximena Juana Joan Leonor Eleanor Mafalda Matilda María Maria Marina Marine 
+			Mayor Mayor Mencía Mencia Milia Emily Sancha Sancha Teresa Teresa Toda Toda Urraca Urraca
+			Isabel
+		}
+	}
+	iberian_filipino = {
+		primary = IBE
+		dynasty_names = {
+			"de Trastámara" "de Guzmán" "Álvarez de Toledo" "de la Cerda" "de Castilla" "de Valencia"
+			Téllez-Girón "Manrique de Lara" "de Ávalos" Enríquez "Osuna" "Argavieso" Ruspoli "Lasso de la Vega" "de Hoyos" Zayas "de Alcalá"
+			#CK2
+			"de Menezes" "de Mendoza" "de Niebla" "de Silva" "de Alba" "de Borja"
+			"de Medinaceli" "de Castro" "de Haro" "Santcliment" "de Altamira" Osorio
+			Zúñiga "de Villahermosa" Vilafermosa Garmendia "de Rocamora" "de Goyeneche"
+		}
+		male_names = {
+			Enrique Fernando Juan Felipe Alfonso Carlos Sancho Ramiro Pedro Alonso Álvaro Baltasar
+			Bernardo Bertrán Hernando
+			Cristobal Diego Domingo Esteban Fadrique Francisco García Gómez Gonzalo Gutierre Hermenegildo
+			Ignacio Laín Lope Miguel Nuño Odón Ramón Rodrigo Tomás Valeriano
+			Alfonso Alphonse Alonso Alphonse Álvar Oliver Álvaro Oliver Bermudo Vermudo Diego Diaco
+			Henry Fadrique Frederick Felipe Philip Fernando Ferdinand Fruela Froila García Garcia Gil
+			Egidius Gómez Gomez Gonzalo Gonzalo Guillén William Guillermo William Gutierre Walter Juan
+			Lope Lupo Luis Louis Manrique Amalric Martín Martin Munio Munio Nuño Nuno Ordoño Ordono
+			Obeko Pedro Peter Pelayo Pelagius Ramiro Ramiro Rodrigo Roderick Salvador Sancho Sancho
+			Suero Tello Vela Vela Suero Oveco John Enrique
+		}
+		female_names = {
+			Aldonza Aldonza Anderquina Beatriz Beatrice Berenguela Berengaria Blanca Blanche Constanza
+			Constance Elvira Elvira Estefanía Stephania Fronilda Fronilde Gontroda Gotruda Inés Agnes
+			Elisabeth Jimena Ximena Juana Joan Leonor Eleanor Mafalda Matilda María Maria Marina Marine
 			Mayor Mayor Mencía Mencia Milia Emily Sancha Sancha Teresa Teresa Toda Toda Urraca Urraca
 			Isabel
 		}
@@ -3954,7 +4091,7 @@ iberian	= {
 			Blanche Antía Branca Carme Catarina Dores Iria Lía Margarida María Noela Rosalía Sabela Uxía Xoana
 		}
 	}
-	andalucian = {
+	iberian_andalusian = {
 		primary = ADU
 		dynasty_names = {
 			"Nasrid" "Umayyad" "Zirid" "Hafsid" "Karamanli" "Muradid" "Husainid" "Banu Muhammad" "Al-Muwahhidun" "Al-Murabitun" "Al-Mu'tadid" "bi-Illah" "Al-Judhami" "Banu Tujib" "Sayf al-Dawla" "Ibn Masarra"

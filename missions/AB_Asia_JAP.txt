@@ -12,6 +12,10 @@ ab_japan_first = {
 	has_country_shield = yes
 
 	japan_hokkaido = {
+		ai_weight = {
+			factor = 5000
+		}
+
 	    icon = mission_unite_home_region
 		required_missions = { japan_consolidate }
 		position = 2
@@ -84,18 +88,30 @@ ab_japan_first = {
 		position = 3
 		
 		trigger = {
-		    hokkaido_area = {
-				type = all
-				owned_by = ROOT
-			    NOT = { local_autonomy_above_min = 20 }
-				NOT = { nationalism = 1 }
-			}
-			OR = {
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1460
 				hokkaido_area = {
 					type = all
-					culture_group = japanese_g
+					owned_by = ROOT
 				}
-				accepted_culture = ainu
+			}
+			else = {
+				hokkaido_area = {
+					type = all
+					owned_by = ROOT
+					NOT = { local_autonomy_above_min = 20 }
+					NOT = { nationalism = 1 }
+				}
+				OR = {
+					hokkaido_area = {
+						type = all
+						culture_group = japanese_g
+					}
+					accepted_culture = ainu
+				}
 			}
 		}
 		
@@ -180,27 +196,31 @@ ab_japan_first = {
 		trigger = {
 			mission_completed = strengthen_the_bushido
 			if = {
-				limit = { ai = no }
-				num_of_samurai = 20
-			}
-			else = { num_of_samurai = 10 }
-			if = {
-				limit = { 
-					OR = {
-						has_country_modifier = jap_domineering_naval_focus_modifier
-						has_country_modifier = jap_naval_academy_of_japan_modifier
-					}
+				limit = {
+					ai = yes
 				}
-				navy_size = 150 
-				OR = { 
-					num_of_marines = 20 
-					full_idea_group = naval_ideas 
-					full_idea_group = maritime_ideas 
-				}
+				is_year = 1510
 			}
 			else = {
-				has_completed_idea_group_of_category = { mil_ideas = yes } 
-				army_tradition = 70 
+				num_of_samurai = 20
+				if = {
+					limit = {
+						OR = {
+							has_country_modifier = jap_domineering_naval_focus_modifier
+							has_country_modifier = jap_naval_academy_of_japan_modifier
+						}
+					}
+					navy_size = 150
+					OR = {
+						num_of_marines = 20
+						full_idea_group = naval_ideas
+						full_idea_group = maritime_ideas
+					}
+				}
+				else = {
+					has_completed_idea_group_of_category = { mil_ideas = yes }
+					army_tradition = 70
+				}
 			}
 			reform_level = 5
 		}
@@ -322,70 +342,93 @@ ab_japan_first = {
 					}
 				}
 			}
-			1018 = { 
-				if = {
-					limit = { 
-						OR = { 
-							trade_goods = iron 
-							trade_goods = copper 
-						}
-					}
-					owned_by = ROOT 
-					has_manufactory_trigger = yes num_of_times_improved = 5 
+			if = {
+				limit = {
+					ai = yes
 				}
-				else = { has_manpower_building_trigger = yes owned_by = ROOT }
+				is_year = 1540
+				1018 = {
+					owned_by = ROOT
+				}
+				4184 = {
+					owned_by = ROOT
+				}
+				4186 = {
+					owned_by = ROOT
+				}
+				4189 = {
+					owned_by = ROOT
+				}
+				1012 = {
+					owned_by = ROOT
+				}
 			}
-			4184 = { 
-				if = {
-					limit = { 
-						OR = { 
-							trade_goods = iron 
-							trade_goods = copper 
+			else = {
+				1018 = {
+					if = {
+						limit = {
+							OR = {
+								trade_goods = iron
+								trade_goods = copper
+							}
 						}
+						owned_by = ROOT
+						has_manufactory_trigger = yes num_of_times_improved = 5
 					}
-					owned_by = ROOT 
-					has_manufactory_trigger = yes num_of_times_improved = 5 
+					else = { has_manpower_building_trigger = yes owned_by = ROOT }
 				}
-				else = { has_manpower_building_trigger = yes owned_by = ROOT }
-			}
-			4186 = { 
-				if = {
-					limit = { 
-						OR = { 
-							trade_goods = iron 
-							trade_goods = copper 
+				4184 = {
+					if = {
+						limit = {
+							OR = {
+								trade_goods = iron
+								trade_goods = copper
+							}
 						}
+						owned_by = ROOT
+						has_manufactory_trigger = yes num_of_times_improved = 5
 					}
-					owned_by = ROOT 
-					has_manufactory_trigger = yes num_of_times_improved = 5 
+					else = { has_manpower_building_trigger = yes owned_by = ROOT }
 				}
-				else = { has_manpower_building_trigger = yes owned_by = ROOT }
-			}
-			4189 = { 
-				if = {
-					limit = { 
-						OR = { 
-							trade_goods = iron 
-							trade_goods = copper 
+				4186 = {
+					if = {
+						limit = {
+							OR = {
+								trade_goods = iron
+								trade_goods = copper
+							}
 						}
+						owned_by = ROOT
+						has_manufactory_trigger = yes num_of_times_improved = 5
 					}
-					owned_by = ROOT 
-					has_manufactory_trigger = yes num_of_times_improved = 5 
+					else = { has_manpower_building_trigger = yes owned_by = ROOT }
 				}
-				else = { has_manpower_building_trigger = yes owned_by = ROOT }
-			}
-			1012 = { 
-				if = {
-					limit = { 
-						OR = { 
-							trade_goods = iron 
-							trade_goods = copper 
+				4189 = {
+					if = {
+						limit = {
+							OR = {
+								trade_goods = iron
+								trade_goods = copper
+							}
 						}
+						owned_by = ROOT
+						has_manufactory_trigger = yes num_of_times_improved = 5
 					}
-					owned_by = ROOT 
-					has_manufactory_trigger = yes num_of_times_improved = 5 
+					else = { has_manpower_building_trigger = yes owned_by = ROOT }
 				}
-				else = { has_manpower_building_trigger = yes owned_by = ROOT }
+				1012 = {
+					if = {
+						limit = {
+							OR = {
+								trade_goods = iron
+								trade_goods = copper
+							}
+						}
+						owned_by = ROOT
+						has_manufactory_trigger = yes num_of_times_improved = 5
+					}
+					else = { has_manpower_building_trigger = yes owned_by = ROOT }
+				}
 			}
 		}
 		effect = {
@@ -511,20 +554,37 @@ ab_japan_first = {
 			}
 		}
 		trigger = {
-			1018 = { 
-				has_production_building_trigger = yes 
-				has_manufactory_trigger = yes 
-				base_production = 10
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1625
+				1018 = {
+					owned_by = ROOT
+				}
+				4184 = {
+					owned_by = ROOT
+				}
+				4189 = {
+					owned_by = ROOT
+				}
 			}
-			4184 = { 
-				has_production_building_trigger = yes 
-				has_manufactory_trigger = yes 
-				base_production = 10
-			}
-			4189 = { 
-				has_production_building_trigger = yes 
-				has_manufactory_trigger = yes 
-				base_production = 10
+			else = {
+				1018 = {
+					has_production_building_trigger = yes
+					has_manufactory_trigger = yes
+					base_production = 10
+				}
+				4184 = {
+					has_production_building_trigger = yes
+					has_manufactory_trigger = yes
+					base_production = 10
+				}
+				4189 = {
+					has_production_building_trigger = yes
+					has_manufactory_trigger = yes
+					base_production = 10
+				}
 			}
 		}
 		effect = {
@@ -543,6 +603,10 @@ ab_japan_first = {
 	}
 	
 	establish_footholding_in_manchuria = {
+		ai_weight = {
+			factor = 2000
+		}
+
 		icon = mission_manchu_warrior
 		required_missions = { japan_korean_invasion }
 		position = 7
@@ -730,6 +794,10 @@ ab_japan_first = {
 	}
 	
 	japan_taiwan = {
+		ai_weight = {
+			factor = 3000
+		}
+
 	    icon = mission_invade_island
 		required_missions = { japan_okinawa }
 		position = 15
@@ -798,6 +866,10 @@ ab_japan_first = {
 	}
 	
 	japan_indonesia = {
+		ai_weight = {
+			factor = 1000
+		}
+
 	    icon = mnd_maj_sunda_relations
 		required_missions = { japan_moluccas }
 		position = 19
@@ -1129,12 +1201,24 @@ ab_japan_second = {
 		position = 1
 	
 		trigger = {
-		    stability = 1
-			NOT = { average_autonomy_above_min = 15 }
-			num_of_owned_provinces_with = {
-				is_core = ROOT
-				region = japan_region
-				value = 40
+			if = {
+				limit = {
+					ai = yes
+				}
+				num_of_owned_provinces_with = {
+					is_core = ROOT
+					region = japan_region
+					value = 20
+				}
+			}
+			else = {
+				stability = 1
+				NOT = { average_autonomy_above_min = 15 }
+				num_of_owned_provinces_with = {
+					is_core = ROOT
+					region = japan_region
+					value = 40
+				}
 			}
 		}
 		
@@ -1224,8 +1308,16 @@ ab_japan_second = {
 		position = 4
 	
 		trigger = {
-			army_size_percentage = 0.8
-			num_of_generals = 2
+			if = {
+				limit = {
+					ai = yes
+				}
+				army_size_percentage = 0.5
+			}
+			else = {
+				army_size_percentage = 0.8
+				num_of_generals = 2
+			}
 		}
 		
 		effect = {
@@ -1244,6 +1336,10 @@ ab_japan_second = {
 	}
 	
 	japan_korean_invasion = {
+		ai_weight = {
+			factor = 5000
+		}
+
 	    icon = mission_twokingdoms
 		required_missions = { japan_imperial_army }
 		position = 6
@@ -1487,6 +1583,10 @@ ab_japan_second = {
 	}
 	
 	japan_dominate_china = {
+		ai_weight = {
+			factor = 500
+		}
+
 	    icon = mission_defy_the_dragon
 		required_missions = { japan_push_china }
 		position = 9
@@ -1626,6 +1726,10 @@ ab_japan_second = {
 	}
 	
 	japan_okinawa = {
+		ai_weight = {
+			factor = 5000
+		}
+
 	    icon = mission_open_up_china
 		required_missions = { }
 		position = 14
@@ -1737,6 +1841,10 @@ ab_japan_second = {
 	}
 	
 	japan_new_world = {
+		ai_weight = {
+			factor = 5000
+		}
+
 	    icon = mission_look_west
 		required_missions = { japan_pacific }
 		position = 18
@@ -1777,6 +1885,10 @@ ab_japan_second = {
 	}
 	
 	japan_south = {
+		ai_weight = {
+			factor = 2000
+		}
+
 	    icon = settle_austrialasia
 		required_missions = { japan_indonesia }
 		position = 20
@@ -2878,6 +2990,10 @@ ab_japan_third_second = {
 	}
 	
 	japan_ogasawara = {
+		ai_weight = {
+			factor = 5000
+		}
+
 	    icon = mission_rb_conquer_the_isles
 		required_missions = { japan_okinawa }
 		position = 15
@@ -2911,8 +3027,16 @@ ab_japan_third_second = {
 		position = 16
 		
 		trigger = {
-			stability = 3
-			has_adm_advisor_3 = yes
+			if = {
+				limit = {
+					ai = yes
+				}
+				stability = 1
+			}
+			else = {
+				stability = 3
+				has_adm_advisor_3 = yes
+			}
 			has_institution = enlightenment
 		}
 	
@@ -3300,10 +3424,18 @@ ab_japan_fourth = {
 	the_divine_wind = {
 		icon = mission_junk_boat
 		trigger = {
-			num_of_heavy_ship = 10
-			OR = {
-				navy_size_percentage = 0.9
-				navy_size = 50
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1460
+			}
+			else = {
+				num_of_heavy_ship = 10
+				OR = {
+					navy_size_percentage = 0.9
+					navy_size = 50
+				}
 			}
 		}
 		effect = {
@@ -3325,11 +3457,19 @@ ab_japan_fourth = {
 		}
 		
 		trigger = {
-			num_of_light_ship = 20
-			1376 = {
-				trade_share = {
-					country = ROOT
-					share = 75
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1470
+			}
+			else = {
+				num_of_light_ship = 20
+				1376 = {
+					trade_share = {
+						country = ROOT
+						share = 75
+					}
 				}
 			}
 		}
@@ -3363,19 +3503,27 @@ ab_japan_fourth = {
 		}
 		
 		trigger = {
-			num_of_owned_provinces_with = {
-				OR = {
-					has_building = dock
-					has_building = drydock
+			if = {
+				limit = {
+					ai = yes
 				}
-				value = 20
+				is_year = 1490
 			}
-			num_of_owned_provinces_with = {
-				OR = {
-					has_building = shipyard
-					has_building = grand_shipyard
+			else = {
+				num_of_owned_provinces_with = {
+					OR = {
+						has_building = dock
+						has_building = drydock
+					}
+					value = 20
 				}
-				value = 20
+				num_of_owned_provinces_with = {
+					OR = {
+						has_building = shipyard
+						has_building = grand_shipyard
+					}
+					value = 20
+				}
 			}
 		}
 		
@@ -3427,7 +3575,15 @@ ab_japan_fourth = {
 		
 		trigger = {
 			navy_size = 100
-			navy_tradition = 75
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1520
+			}
+			else = {
+				navy_tradition = 75
+			}
 		}
 		
 		effect = {
@@ -3473,9 +3629,17 @@ ab_japan_fourth = {
 					}
 				}
 			}
-			OR = { 
-				full_idea_group = naval_ideas 
-				full_idea_group = maritime_ideas 
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1600
+			}
+			else = {
+				OR = {
+					full_idea_group = naval_ideas
+					full_idea_group = maritime_ideas
+				}
 			}
 		}
 		effect = {
@@ -3510,19 +3674,27 @@ ab_japan_fourth = {
 			num_free_building_slots = 1 
 		}
 		trigger = {
-			NOT = { corruption = 0.1 } 
-			num_of_owned_provinces_with = {
-				region = japan_region 
-				trade_goods = grain 
-				has_manufactory_trigger = yes 
-				value = 5 
-			}
-			OR = { 
-				has_global_modifier_value = {
-					which = global_tax_modifier 
-					value = 0.2
+			if = {
+				limit = {
+					ai = yes
 				}
-				treasurer = 3 
+				is_year = 1480
+			}
+			else = {
+				NOT = { corruption = 0.1 }
+				num_of_owned_provinces_with = {
+					region = japan_region
+					trade_goods = grain
+					has_manufactory_trigger = yes
+					value = 5
+				}
+				OR = {
+					has_global_modifier_value = {
+						which = global_tax_modifier
+						value = 0.2
+					}
+					treasurer = 3
+				}
 			}
 		}
 		effect = {
@@ -3549,13 +3721,21 @@ ab_japan_fourth = {
 		}
 		
 		trigger = {
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 10
-				OR = {
-					trade_goods = grain
-					trade_goods = livestock
+			if = {
+				limit = {
+					ai = yes
 				}
-				development = 10
+				is_year = 1510
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 10
+					OR = {
+						trade_goods = grain
+						trade_goods = livestock
+					}
+					development = 10
+				}
 			}
 		}
 		effect = {
@@ -3582,9 +3762,17 @@ ab_japan_fourth = {
 		position = 10
 		
 		trigger = {
-			num_of_owned_provinces_with = {
-				value = 20
-				has_tax_building_trigger = yes
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1540
+			}
+			else = {
+				num_of_owned_provinces_with = {
+					value = 20
+					has_tax_building_trigger = yes
+				}
 			}
 		}
 		
@@ -3712,9 +3900,17 @@ ab_japan_fourth = {
 		position = 13
 		
 		trigger = {
-			num_of_owned_provinces_with = {
-				value = 10
-				development = 25
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1600
+			}
+			else = {
+				num_of_owned_provinces_with = {
+					value = 10
+					development = 25
+				}
 			}
 		}
 		
@@ -3751,8 +3947,16 @@ ab_japan_fourth = {
 		trigger = {
 			total_development = 1000
 			is_revolutionary = no
-			absolutism = 50
-			crown_land_share = 75
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1650
+			}
+			else = {
+				absolutism = 50
+				crown_land_share = 75
+			}
 		}
 		
 		effect = {
@@ -3766,7 +3970,15 @@ ab_japan_fourth = {
 		position = 16
 		
 		trigger = {
-			university = 20
+			if = {
+				limit = {
+					ai = yes
+				}
+				university = 3
+			}
+			else = {
+				university = 20
+			}
 		}
 		
 		provinces_to_highlight = {
@@ -3791,7 +4003,15 @@ ab_japan_fourth = {
 		position = 17
 		
 		trigger = {
-			absolutism = 75
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1700
+			}
+			else = {
+				absolutism = 75
+			}
 			is_revolutionary = no
 			total_development = 1500
 		}
@@ -4190,15 +4410,27 @@ ab_japan_fifth = {
 				}
 				NOT = { is_incident_active = incident_nanban }
 			}
-			num_of_owned_provinces_with = {
-				has_trade_building_trigger = yes 
-				value = 8 
+			if = {
+				limit = {
+					ai = yes
+				}
+				num_of_owned_provinces_with = {
+					has_trade_building_trigger = yes
+					value = 4
+				}
+				monthly_dip = 8
 			}
-			OR = {
-				dip = 5 
-				ruler_has_personality = entrepreneur_personality 
-				full_idea_group = trade_ideas 
-				monthly_dip = 12 
+			else = {
+				num_of_owned_provinces_with = {
+					has_trade_building_trigger = yes
+					value = 8
+				}
+				OR = {
+					dip = 5
+					ruler_has_personality = entrepreneur_personality
+					full_idea_group = trade_ideas
+					monthly_dip = 12
+				}
 			}
 		}
 		effect = {
@@ -4355,19 +4587,39 @@ ab_japan_fifth = {
 		}
 		trigger = {
 			reform_level = 8
-			1020 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
-			1835 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
-			4188 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
-			1843 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
-			1028 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
-			4359 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
-			1030 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
-			4360 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
-			1839 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
-			4189 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
-			1029 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
-			1026 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
-			4191 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
+			if = {
+				limit = {
+					ai = yes
+				}
+				1020 = { owned_by = ROOT }
+				1835 = { owned_by = ROOT }
+				4188 = { owned_by = ROOT }
+				1843 = { owned_by = ROOT }
+				1028 = { owned_by = ROOT }
+				4359 = { owned_by = ROOT }
+				1030 = { owned_by = ROOT }
+				4360 = { owned_by = ROOT }
+				1839 = { owned_by = ROOT }
+				4189 = { owned_by = ROOT }
+				1029 = { owned_by = ROOT }
+				1026 = { owned_by = ROOT }
+				4191 = { owned_by = ROOT }
+			}
+			else = {
+				1020 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
+				1835 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
+				4188 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
+				1843 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
+				1028 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
+				4359 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
+				1030 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
+				4360 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
+				1839 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
+				4189 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
+				1029 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
+				1026 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
+				4191 = { num_of_times_improved = 5 num_of_buildings_in_province = 3 }
+			}
 		}
 		effect = {
 			if = { 
@@ -4401,9 +4653,17 @@ ab_japan_fifth = {
 		}
 		
 		trigger = {
-			num_of_owned_provinces_with = {
-				value = 15
-				has_road_building_trigger = yes
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1460
+			}
+			else = {
+				num_of_owned_provinces_with = {
+					value = 15
+					has_road_building_trigger = yes
+				}
 			}
 		}
 		
@@ -4421,18 +4681,26 @@ ab_japan_fifth = {
 		position = 8
 		
 		trigger = {
-			share_of_starting_income = 2.0
-			is_in_deficit = no
 			if = {
-				limit = { ai = no }
-				OR = {
-					economic_ideas = 1
-					monthly_adm = 10 
-					national_focus = ADM 
-				}
+				limit = { ai = yes }
+					share_of_starting_income = 1.5
+					OR = {
+						is_in_deficit = no
+						NOT = { num_of_loans = 1 }
+					}
+				owns_core_province = 1024
 			}
-			NOT = { num_of_loans = 1 } 
-			owns_core_province = 1024
+			else = {
+				share_of_starting_income = 2.0
+				is_in_deficit = no
+					OR = {
+						economic_ideas = 1
+						monthly_adm = 10
+						national_focus = ADM
+					}
+				NOT = { num_of_loans = 1 }
+				owns_core_province = 1024
+			}
 		}
 		effect = {
 			add_corruption = -2
@@ -4474,22 +4742,30 @@ ab_japan_fifth = {
 		position = 9
 		
 		trigger = {
-			NOT = { inflation = 0.1 } 
-			years_of_income = 2 
-			OR = { 
-				full_idea_group = economic_ideas 
-				monthly_adm = 12 
-				AND = {
-					estate_influence = {
-						estate = estate_burghers 
-						influence = 75 
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1550
+			}
+			else = {
+				NOT = { inflation = 0.1 }
+				years_of_income = 2
+				OR = {
+					full_idea_group = economic_ideas
+					monthly_adm = 12
+					AND = {
+						estate_influence = {
+							estate = estate_burghers
+							influence = 75
+						}
+						num_of_estate_agendas_completed = {
+							estate = estate_burghers
+							value = 4
+						}
+						has_estate_privilege = estate_burghers_indebted_to_burghers
+						is_in_deficit = no
 					}
-					num_of_estate_agendas_completed = {
-						estate = estate_burghers 
-						value = 4
-					}
-					has_estate_privilege = estate_burghers_indebted_to_burghers
-					is_in_deficit = no 
 				}
 			}
 		}
@@ -4532,14 +4808,22 @@ ab_japan_fifth = {
 		required_missions = { japan_agriculture }
 		position = 10
 		trigger = {
-			OR = { 
-				estate_loyalty = {
-					estate = estate_burghers 
-					loyalty = 70 
+			if = {
+				limit = {
+					ai = yes
 				}
-				adm = 5 
+				is_year = 1540
 			}
-			total_base_tax = 350
+			else = {
+				OR = {
+					estate_loyalty = {
+						estate = estate_burghers
+						loyalty = 70
+					}
+					adm = 5
+				}
+				total_base_tax = 350
+			}
 		}
 		effect = {
 			custom_tooltip = JAP_TWICE_ADM_DEV_AND_BURGHER_LOYALTY_FOR_20_YEARS
@@ -4566,9 +4850,20 @@ ab_japan_fifth = {
 		}
 		
 		trigger = {
-			num_of_owned_provinces_with = {
-				value = 25
-				has_production_building_trigger = yes
+			if = {
+				limit = {
+					ai = yes
+				}
+				num_of_owned_provinces_with = {
+					value = 10
+					has_production_building_trigger = yes
+				}
+			}
+			else = {
+				num_of_owned_provinces_with = {
+					value = 25
+					has_production_building_trigger = yes
+				}
 			}
 		}
 		effect = {
@@ -4626,9 +4921,20 @@ ab_japan_fifth = {
 		}
 		
 		trigger = {
-			num_of_owned_provinces_with = {
-				value = 20
-				has_manufactory_trigger = yes 
+			if = {
+				limit = {
+					ai = yes
+				}
+				num_of_owned_provinces_with = {
+					value = 5
+					has_manufactory_trigger = yes
+				}
+			}
+			else = {
+				num_of_owned_provinces_with = {
+					value = 20
+					has_manufactory_trigger = yes
+				}
 			}
 		}
 		
@@ -4843,6 +5149,10 @@ ab_japan_fifth = {
 	}
 	
 	japan_west_coast = {
+		ai_weight = {
+			factor = 3000
+		}
+
 		icon = mission_colonize_california
 		required_missions = { japan_colonial_empire }
 		position = 20

@@ -339,6 +339,7 @@ estate_burghers = {
 		estate_burghers_monopoly_of_coffee
 		estate_burghers_ARB_oasis_development
 		estate_burghers_GER_customs_union
+		estate_burghers_GER_turn_towards_mercantilism
 		estate_burghers_black_devils
 		estate_burghers_maximize_cargo_space
 		estate_burghers_diversify_fluyts
@@ -351,6 +352,7 @@ estate_burghers = {
 		estate_burghers_lit_deforestation
 		estate_burghers_per_mountain_expansion
 		AB_estate_burghers_urbanization
+		AB_estate_burghers_mita_system
 		estate_burghers_panslavism
 		estate_burghers_cultivate_the_drylands
 		estate_burghers_hlv_mountain_expansion
@@ -358,6 +360,14 @@ estate_burghers = {
 		estate_burghers_italo_balkan_unity
 		estate_burghers_saxon_woods_expansion
 		estate_burghers_german_woods_expansion
+		ab_direct_overseas_rule
+		ab_estate_burghers_qarmatian_missions
+		estate_burghers_QRM_cotton_mills
+		AB_estate_burghers_ARB_dates
+		AB_estate_burghers_ARB_pastoral_nomads
+		AB_estate_burghers_BHW_berber_repatriation_effort
+		AB_estate_burghers_BHW_fortress_maghreb
+		estate_burghers_iberian_chinese_enterprise_privilege
 		# ]]]
 		### ABF [[[
 		#---PLN/Catholic--#

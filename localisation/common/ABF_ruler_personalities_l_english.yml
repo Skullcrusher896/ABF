@@ -10,13 +10,25 @@ abf_mieszko_descendant_personality: "Descendant of Mieszko" #PLN, POL, PLC/Catho
 abf_mieszko_descendant_personality_desc: "Our bloodline traces back to Mieszko I, the first ruler of Poland. His legacy of uniting diverse tribes and establishing a strong foundation for our nation inspires us to continue his work. We are determined to uphold the values of unity, resilience, and cultural pride that Mieszko championed. As his descendant, we feel a profound responsibility to lead our people with the same vision and dedication that defined his reign."
 abf_heir_of_rus_personality: "Heir of Rus'" #LUD/LCT/Orthodox Poland
 abf_heir_of_rus_personality_desc: "We are the heirs of the great Rus' legacy, carrying forward the traditions and values of our ancestors. Our lineage is steeped in the rich history of the Kievan Rus', and we are committed to preserving and enhancing this heritage. As rulers, we strive to embody the strength, wisdom, and cultural depth that defined our forebears. We are dedicated to fostering unity among our people and promoting the prosperity of our nation, honoring the legacy of Rus' in all our endeavors."
-ABF_HEIRS_OF_RUS_PERK_TT: "Every future ruler will gain the trait §YHeir of Rus'§!, giving §G-5.0%§! Core Creation Cost, §G+5.0§! Yearly Patriarch Authority, and §G-10.0%§! Warscore Cost vs Other Religions."
+ABF_HEIRS_OF_RUS_PERK_TT: "Every future ruler will gain the §YHeir of Rus'§!  Ruler Personality, giving §G-5.0%§! Core Creation Cost, §G+5.0§! Yearly Patriarch Authority, and §G-10.0%§! Warscore Cost vs Other Religions."
 #--------------------------------------------------------------------------------------------------------------------#
 
 ###---Livonia + Formables---####
 abf_lva_vanquisher_of_slavs: "Vanquisher Of The Slavs"
 abf_lva_vanquisher_of_slavs_desc: "We have done what many thought impossible: conquer the East. We fought the wiley Cossacks of the Wild Fields, the wealthy merchants of Novgorod, the Patriarch of Kiev, and the bickering princes of the interior. We have proven ourselves to be the true rulers of Krievzeme, and no one can take our new birthright away from us. For just as we vanquished the Slavs, so too shall we vanquish all those who challenge our rule."
-ABF_LVA_RULER_TRAIT_TT: "Every future ruler will gain the trait §YVanquisher of the Slavs§!, giving §G+10.0%§! Governing Capacity Modifier and §G+15.0%§! Manpower in Primary Culture Group Provinces"
+ABF_LVA_RULER_TRAIT_TT: "Every future ruler will gain the §YVanquisher of the Slavs§! Ruler Personality, giving §G+10.0%§! Governing Capacity Modifier and §G+15.0%§! Manpower in Primary Culture Group Provinces."
+#--------------------------------------------------------------------------------------------------------------------#
+
+###---Lithuania + All Paths---####
+abf_lit_catholic_crusader_king: "Crusader King"
+abf_lit_catholic_crusader_king_desc: "We have done what many thought impossible: conquer the East. We fought the wiley Cossacks of the Wild Fields, the wealthy merchants of Novgorod, the Patriarch of Kiev, and the bickering princes of the interior. We have proven ourselves to be the true rulers of Krievzeme, and no one can take our new birthright away from us. For just as we vanquished the Slavs, so too shall we vanquish all those who challenge our rule."
+ABF_LIT_CATHOLIC_RULER_TRAIT_TT: "Every future ruler will gain the §YCrusader King§! Ruler Personality, giving §G+0.5%§! Yearly Army Professionalism and §G-10.0%§! Warscore Cost Against Other Religions."
+abf_lit_orthodox_descendant_litvin: "Descendant of the First Litvin"
+abf_lit_orthodox_descendant_litvin_desc: "We have carried forward the traditions and customs of those that came before us, the first of the Litvins, ensuring this rich and blossoming culture will never be forgotten. Fusing Baltic mysticism, Orthodox traditions, and our shared desire for unity and sovereignty, the First Litvin, our forefathers, started the journey of our people toward their destiny: the unification of Rus'. Their lessons and teachings have provided us with the tools necessary to guide our people and secure our place in history."
+ABF_LIT_ORTHODOX_RULER_TRAIT_TT: "Every future ruler will gain the §YDescendant of the First Litvin§! Ruler Personality, giving §G+1§! Missionaries and §G-5.0%§! Fire Damage Received."
+abf_lit_pagan_champion_perkunas: "Champion of Perkunas"
+abf_lit_pagan_champion_perkunas_desc: "We are the central axis that uphold's the cosmic order laid out by Perkunas. We have punished those that sought to destroy us and our way of life, and carried our the punishments he put forth. For he has chosen us as his champions in the mortal realm, and in defense of the faith we will carry out his will!"
+ABF_LIT_PAGAN_RULER_TRAIT_TT: "Every future ruler will gain the §YChampion of Perkunas§! Ruler Personality, giving §G+0.15§! Infantry Shock and §G-0.05§! Yearly Corruption."
 #--------------------------------------------------------------------------------------------------------------------#
 
 ###---Tatar/Euro-GLH---####

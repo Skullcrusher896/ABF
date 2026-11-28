@@ -107,6 +107,8 @@
   ABF_LVA_KRIEVI_EXPANDED_SPREAD_TT: "§YKrievi§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YManchuria§! region."
   ABF_LVA_33_DEV_YES: "£yes£ If we have complete the mission while §Y[33.GetName]§! has higher development than §Y[310.GetName]§!, we will also receive:"
   ABF_LVA_33_DEV_NO: "£no£ If we have complete the mission while §Y[33.GetName]§! has higher development than §Y[310.GetName]§!, we will also receive:"
+  ABF_LVA_TAX_DEV_TT: "Ten randomly owned provinces in the §YBaltic§! culture group will receive §G1§! bonus £adm£ development."
+  ABF_LVA_CULTURE_CONVERT_TT: "§YCulture Converting§! provinces to any §YBaltic§! culture now gives the converted province §G1§! bonus Tax, Production, and Manpower development.\n\n§RThis can only happen once per province.§!"
 ################################## ]]]
 
 ######## LVA Estates ####### [[[

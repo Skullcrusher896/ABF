@@ -8,8 +8,16 @@ spriteTypes = {
 
 	# Reforms
     spriteType = {
-		name = "government_reform_abagoldentsardom"
+		name = "government_reform_abfgoldentsardom"
 		texturefile = "gfx/interface/government_reform_icons/abf_glh_golden_tsardom_reform.dds"
+	}
+
+	# Disasters
+	spriteType = {
+		name = "GFX_disaster_abf_lit_war_three_dukes_disaster"
+		texturefile = "gfx//interface//disasters//heptarch_wars.dds"
+		noOfFrames = 3
+		loadType = "INGAME"
 	}
 }
 	

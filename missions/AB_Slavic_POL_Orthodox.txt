@@ -142,6 +142,12 @@ abf_slavic_pol_orthodox_first = {
 		}
 		
 		effect = { 
+			define_advisor = {
+				type = natural_scientist
+				skill = 2
+				cost_multiplier = 0.33
+			}
+			custom_tooltip = AB_EMPTY
 			custom_tooltip = pol_every_grain_province_tt
 			tooltip = {
 				add_province_modifier = {
@@ -149,28 +155,6 @@ abf_slavic_pol_orthodox_first = {
 					duration = 7300
 				}
 			}
-			custom_tooltip = RHL_TEN_FOOD_PROVINCE
-			tooltip = {
-				upgrade_production_building = yes
-			}
-			hidden_effect = {		
-                for = {
-                    amount = 10
-                    effect = "
-                        random_owned_province = {
-							limit = {
-								OR = {
-									trade_goods = grain
-									trade_goods = livestock
-								}
-								has_production_building_trigger = yes
-							}
-							upgrade_production_building = yes
-                        }
-                    "
-                }
-			}
-			custom_tooltip = AB_EMPTY
 			change_price = {
 				trade_goods = grain
 				key = polish_grain
@@ -206,35 +190,26 @@ abf_slavic_pol_orthodox_first = {
 			owns_core_province = 280
 			280 = {
 				development = 25
-			}
-			280 = {
 				has_tax_building_trigger = yes
-			}
-			280 = {
 				has_trade_building_trigger = yes
-			}
-			280 = {
 				has_production_building_trigger = yes
+				owned_by = ROOT
 			}
-			ab_not_in_mission_preview_mode = { key = AB_LIT }
 		}
 		
 		effect = {
-			set_country_flag = pol_moved_capital
-			custom_tooltip = POL_CAPITAL_KIEV
-			custom_tooltip = AB_EMPTY
 			280 = {
 				add_province_modifier = {
 					name = abf_pol_catholic_mother_of_cities
 					duration = -1
 				}
-			}
-			280 = {
 				add_great_project_tier = {
 					type = kiev_pechersk_lavra
 					tier = 1
 				}
 			}
+			set_country_flag = pol_moved_capital
+			custom_tooltip = POL_CAPITAL_KIEV
 		}
 	}
 
@@ -244,20 +219,18 @@ abf_slavic_pol_orthodox_first = {
 		required_missions = {
 			pol_orthodox_unite_ruthenia
 		}
+
 		provinces_to_highlight = {
 			province_id = 310
 		}
 		
 		trigger = {
-			owns_core_province = 310
 			310 = {
 				development = 25
-			}
-			310 = {
+				owned_by = ROOT
 				has_tax_building_trigger = yes
-			}
-			310 = {
 				has_trade_building_trigger = yes
+
 			}
 			310 = {
 				trade_share = {
@@ -268,6 +241,8 @@ abf_slavic_pol_orthodox_first = {
 		}
 		
 		effect = {
+			add_mercantilism = 3
+			custom_tooltip = AB_EMPTY
 			add_years_of_trade_income = {
 				years = 1
 				custom_tooltip = eng_trade_income
@@ -277,21 +252,6 @@ abf_slavic_pol_orthodox_first = {
 				name = rus_seize_wealth
 				duration = 5475
 			}
-			310 = {
-				if = {
-					limit = {
-						NOT = { province_has_center_of_trade_of_level = 1 }
-					}
-					center_of_trade = 1
-				}
-				else_if = {
-					limit = {
-						NOT = { province_has_center_of_trade_of_level = 3 }
-					}
-					add_center_of_trade_level = 1
-				}
-			}
-			custom_tooltip = AB_EMPTY
 			finland_area = {
 				limit = {
 					NOT = { is_core = ROOT }
@@ -323,11 +283,9 @@ abf_slavic_pol_orthodox_first = {
 			pol_orthodox_novgorod_the_great
 		}
 		trigger = {
-			owns = 5176
 			5176 = {
+				owned_by = ROOT
 				base_production = 8
-			}
-			5176 = {
 				has_production_building_trigger = yes
 			}
 		}
@@ -430,15 +388,6 @@ abf_slavic_pol_orthodox_first = {
 			}
 		}
 		effect = {
-			central_asia_region = {
-				limit = {
-					owned_by = ROOT
-				}
-				add_province_modifier = {
-					name = rus_integrating_central_asia
-					duration = 7300
-				}
-			}
 			custom_tooltip = RUS_CENTRAL_ASIA
 			hidden_effect = {
 				every_owned_province = {
@@ -448,11 +397,20 @@ abf_slavic_pol_orthodox_first = {
 					add_local_autonomy = -25
 				}
 			}
+			custom_tooltip = AB_EMPTY
+			central_asia_region = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = rus_integrating_central_asia
+					duration = 7300
+				}
+			}
 			if = {
 				limit = {
-					has_country_flag = ABF_pol_orthodox_rus_culture_spread
+					has_country_flag = abf_pol_orthodox_embraced_east
 				}
-				custom_tooltip = AB_EMPTY
 				set_country_flag = abf_nagaybak_culture_spread
 				custom_tooltip = ABF_NAGAYBAK_CULTURE_SPREAD_TT
 			}
@@ -1050,9 +1008,11 @@ abf_slavic_pol_orthodox_second = {
 		required_missions = {
 			pol_orthodox_purge_pagan_heathens
 		}
+
 		provinces_to_highlight = { 
           region = poland_region
 		}
+
 		trigger = { 
 			num_of_owned_provinces_with = {
 				value = 15
@@ -1070,8 +1030,9 @@ abf_slavic_pol_orthodox_second = {
 				loyalty = 70
 			}
 		}
+
 		effect = { 
-         	create_general = { tradition = 75 }
+         	add_army_tradition = 15
 			custom_tooltip = AB_EMPTY
          	add_country_modifier = {
 					name = abf_pol_integrate_tribal_leaders
@@ -1156,16 +1117,12 @@ abf_slavic_pol_orthodox_second = {
 				limit = {
 					has_country_flag = ABF_pol_orthodox_rus_culture_spread
 				}
+				custom_tooltip = ABF_UKR_COSSACK_CULTURE_SPREAD_TT
 				set_country_flag = abf_htm_don_cossack_culture_spread
-				custom_tooltip = ABF_HTM_DON_COSSACK_CULTURE_SPREAD_TT
-				custom_tooltip = AB_EMPTY
 				set_country_flag = abf_htm_chernomoriya_cossack_culture_spread
-				custom_tooltip = ABF_HTM_CHERNOMORIYA_COSSACK_CULTURE_SPREAD_TT
-				custom_tooltip = AB_EMPTY
 				set_country_flag = abf_htm_povolzyhe_cossack_culture_spread
-				custom_tooltip = ABF_HTM_POVOLZYHE_COSSACK_SPREAD_TT	
+				custom_tooltip = AB_EMPTY
 			}
-			custom_tooltip = AB_EMPTY
 			if = {
 				limit = {
 					NOT = { exists = GLH }
@@ -1329,19 +1286,26 @@ abf_slavic_pol_orthodox_second = {
 		}
 		effect = {
 			2106 = {
+				rename_capital = "Wladywostok"
+				change_province_name = "Wladywostok"
+				if = {
+					limit = {
+						owner = {
+							has_country_flag = abf_pol_orthodox_embraced_east
+						}
+					}
+					change_culture = abf_kharbinskiye_cossack_culture
+				}
+				else = {
+					change_culture = ROOT
+				}
+				change_religion = ROOT
+				custom_tooltip = AB_EMPTY
 				add_province_modifier = {
 					name = "russian_pacific_port"
 					duration = -1
 				}
-				rename_capital = "Wladywostok"
-				change_province_name = "Wladywostok"
-				change_religion = ROOT
-				change_culture = ROOT
-				add_base_tax = 1
-				add_base_production = 1
-				add_base_manpower = 1
 			}
-			custom_tooltip = AB_EMPTY
 			if = {
 				limit = {
 					has_country_flag = ABF_pol_orthodox_rus_culture_spread
@@ -1364,10 +1328,6 @@ abf_slavic_pol_orthodox_second = {
 				}
 				add_permanent_claim = ROOT
 			}
-			custom_tooltip = AB_EMPTY
-			add_mercantilism_or_monarch_power = {
-				amount = 3
-			}
 		}
 	}
 
@@ -1377,6 +1337,7 @@ abf_slavic_pol_orthodox_second = {
 		required_missions = {
 			pol_orthodox_manchurian_gambit pol_orthodox_dominate_central_asia
 		}
+
 		provinces_to_highlight = {
 			colonial_region = colonial_alaska
 			NOT = {
@@ -1384,10 +1345,14 @@ abf_slavic_pol_orthodox_second = {
 			}
 			has_discovered = ROOT
 		}
+
 		trigger = {
-			colonial_alaska = {
-				type = all
+			2613 = {
 				country_or_non_sovereign_subject_holds = ROOT
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				colonial_region = colonial_alaska
 			}
 		}
 		effect = {
@@ -1398,9 +1363,8 @@ abf_slavic_pol_orthodox_second = {
 			2613 = {
 				change_province_name = "Bogurodzica"
 				rename_capital = "Bogurodzica"
-				add_base_tax = 1
-				add_base_production = 1
-				add_base_manpower = 1
+				custom_tooltip = AB_EMPTY
+				center_of_trade = 1
 			}
 			custom_tooltip = AB_EMPTY
 			set_country_flag = pap_new_world_missions
@@ -1838,7 +1802,8 @@ abf_slavic_pol_orthodox_third = {
 		}
 		
 		effect = {
-			add_dip_power = 100
+			add_prestige = 15
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = "pol_polish_throne_claim"
 				duration = 3650
@@ -1892,7 +1857,11 @@ abf_slavic_pol_orthodox_third = {
 		}
 		
 		effect = {
-			add_adm_power = 100
+			add_power_projection = {
+				type = mission_rewards_power_projection
+				amount = 10
+			}
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = "pol_united_sons"
 				duration = 5475
@@ -2376,10 +2345,8 @@ abf_slavic_pol_orthodox_third = {
 			}
 		}
 		effect = { 
-			add_country_modifier = {
-				name = "abf_pol_orthodox_lublin_marketplace_country"
-				duration = 7300
-			}
+			change_innovativeness = 3
+			custom_tooltip = AB_EMPTY
 			260 = {
 				add_province_modifier = {
 					name = "abf_pol_orthodox_lublin_marketplace"
@@ -2581,9 +2548,9 @@ abf_slavic_pol_orthodox_third = {
 		provinces_to_highlight = { 
 			region = ural_region
 			OR = {
-			trade_goods = iron
-			trade_goods = copper
-			NOT = { base_production = 8 }
+				trade_goods = iron
+				trade_goods = copper
+				NOT = { base_production = 8 }
 			}
 		}
 
@@ -2653,6 +2620,7 @@ abf_slavic_pol_orthodox_third = {
 		required_missions = {
 			pol_orthodox_dual_capitals_of_rus pol_orthodox_field_preists pol_orthodox_uralic_mines
 		}
+
 		trigger = { 
 			army_professionalism = 1
 			army_tradition = 100
@@ -2663,18 +2631,20 @@ abf_slavic_pol_orthodox_third = {
 				full_idea_group = professional_ideas
 			}
 		}
+
 		effect = { 
 			hidden_effect = {
 				unlock_estate = {
 					estate = estate_cossacks
 				}
 			}
+			change_technology_group = western
+			change_unit_type = western
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = abf_pol_westernized_army
 				duration = -1	
 		  	}
-			change_technology_group = western
-			change_unit_type = western
 		}
 	}
 }

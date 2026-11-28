@@ -15,9 +15,10 @@
 				local_development_cost = -0.10
 			}
 
-			abf_pol_catholic_integrated_tartars = {
-				movement_speed = 0.05
-				land_attrition = -0.10
+			abf_pol_catholic_33_mod = {
+				trade_value = 10
+				trade_goods_size = 3
+				allowed_num_of_buildings = 2
 			}
 
 			abf_pol_union_of_many_peoples = {
@@ -41,20 +42,125 @@
 				colonist_placement_chance = 0.20
 				trade_steering = 0.20
 			}
+
+			abf_pol_1955_mod = {
+				local_development_cost = -0.20
+                province_trade_power_value = 10
+                allowed_num_of_buildings = 1
+			}
 		#------------------------------#
 
 		#----Economic Branch----#
-			abf_new_polish_city = {
-				allowed_num_of_buildings = 1
-				allowed_num_of_manufactories = 1
-				local_build_cost = -0.25
-				local_governing_cost = -0.10
-			}
-
 			abf_pol_harness_the_industry = {
 				production_efficiency = 0.10
 				global_allowed_num_of_manufactories = 1
 			}
+
+			abf_pol_catholic_com_bohemian_industry_mod = {
+				local_development_cost_modifier = -0.10
+				local_production_efficiency = 0.15
+				trade_goods_size = 0.5
+			}
+
+			abf_pol_catholic_com_czech_industry_prod_buff_mod = {
+				trade_goods_size_modifier = 0.10
+			}
+
+			abf_pol_catholic_com_crown_moravia_modifier = {
+				local_development_cost = -0.10
+				local_autonomy = -0.075
+			}
+
+			abf_pol_catholic_257_capital_mod = {
+				prestige = 1
+				local_development_cost_modifier = -0.10
+				local_prosperity_growth = 0.25
+				allowed_num_of_buildings = 2
+			}
+
+			abf_pol_catholic_262_capital_mod = {
+				local_development_cost_modifier = -0.10
+				local_production_efficiency = 0.10
+				allowed_num_of_manufactories = 1
+				allowed_num_of_buildings = 1
+			}
+
+			abf_pol_catholic_260_capital_mod = {
+				local_development_cost_modifier = -0.10
+				province_trade_power_modifier = 0.25
+				trade_goods_size_modifier = 0.10
+				allowed_num_of_buildings = 1
+			}
+
+			abf_pol_catholic_280_capital_mod = {
+				local_development_cost_modifier = -0.10
+				local_prosperity_growth = 0.25
+				local_manpower_modifier = 0.25
+				allowed_num_of_buildings = 1
+			}
+
+			abf_pol_catholic_266_capital_mod = {
+				local_development_cost_modifier = -0.10
+				trade_goods_size = 1
+				local_tax_modifier = 0.33
+				allowed_num_of_buildings = 1
+			}
+
+			abf_pol_catholic_4726_capital_mod = {
+				local_development_cost_modifier = -0.10
+				local_defender_dice_roll_bonus = 1
+				local_defensiveness = 0.15
+				allowed_num_of_buildings = 1
+			}
+
+			abf_pol_catholic_com_west_slavic_unity_mod = {
+				prestige_decay = -0.01
+				governing_capacity_modifier = 0.10
+				no_stability_loss_on_monarch_death = yes
+			}
+
+			abf_pol_catholic_com_4776_mod = {
+				local_tax_modifier = 0.15
+				local_institution_spread = 0.15
+				local_governing_cost = -0.25
+			}
+
+			abf_catholic_com_1864_mod = {
+				province_trade_power_modifier = 0.25
+				local_build_cost = -0.25
+				local_build_time = -0.25
+			}
+
+			abf_pol_catholic_com_pannonian_mod = {
+				local_governing_cost = -0.10
+				local_production_efficiency = 0.10
+				local_prosperity_growth = 0.10
+			}
+
+			abf_pol_catholic_com_silesia_mod = {
+				local_development_cost = -0.05
+				local_production_efficiency = 0.15
+				trade_goods_size_modifier = 0.25
+			}
+
+			abf_pol_catholic_com_wendish_tribes_mod = {
+				local_unrest = -2
+				local_prosperity_growth = 0.25
+				local_autonomy = -0.05
+			}
+
+			abf_pol_catholic_com_wendish_commonwealth_mod = {
+				local_governing_cost = -0.10
+				local_development_cost_modifier = -0.10
+				local_manpower_modifier = 0.15
+			}
+
+			abf_pol_catholic_com_ruthenia_mod = {
+				local_governing_cost = -0.10
+				local_manpower_modifier = 0.10
+				local_autonomy = -0.05
+			}
+
 		#------------------------------#
 
 		#----Political Branch----#
@@ -69,12 +175,12 @@
 			}
 
 			abf_duchy_of_lithuania_modifier = {
-				trade_value_modifier = 0.15
+				province_trade_power_modifier = 0.15
 				local_autonomy = -0.10
 			}
 
 			abf_grand_duchy_of_litvinia_modifier = {
-				trade_value_modifier = 0.20
+				province_trade_power_modifier = 0.20
 				local_institution_spread = 0.10
 				local_autonomy = -0.10
 			}
@@ -90,19 +196,6 @@
 				cavalry_cost = -0.10
 			}
 
-			ABF_pol_cossack_szlachta_drill = {
-				is_cossack_modifier = yes
-				drill_gain_modifier = 0.10
-				drill_decay_modifier = -0.10
-			}
-
-			ABF_pol_cossack_battle = {
-				is_cossack_modifier = yes
-				movement_speed = 0.10
-				land_attrition = -0.10
-				shock_damage = 0.10
-			}
-
 			abf_pol_patronage_of_the_west = {
 				global_institution_spread = 0.10
 				idea_cost = -0.10
@@ -113,6 +206,21 @@
 				local_autonomy = 0.05
 				local_unrest = -1
 				local_tax_modifier = 0.20
+			}
+
+			abf_pol_catholic_crown_tataria_mod = {
+				local_friendly_movement_speed = 0.25
+				regiment_recruit_speed = -0.15
+				local_autonomy = -0.05
+			}
+
+			abf_pol_catholic_vladivostok_mod = {
+				local_development_cost = -0.15
+				province_trade_power_modifier = 1
+				local_sailors_modifier = 1
+				local_ship_cost = -0.25
+				ship_recruit_speed = -0.15
+				local_ship_repair = 0.33
 			}
 		#------------------------------#
 
@@ -132,13 +240,11 @@
 				war_taxes_cost_modifier = -0.25
 				land_maintenance_modifier = -0.10
 				global_regiment_cost = -0.10
-				recover_army_morale_speed = 0.10
 			}
 
 			abf_pol_wojsko_kwarciane = {
 				drill_decay_modifier = -0.15
 				drill_gain_modifier = 0.15
-				reinforce_speed = 0.25
 				global_regiment_recruit_speed = -0.10  
 			}
 
@@ -152,6 +258,27 @@
 				infantry_power = 0.05
 				cavalry_power = 0.05
 				artillery_power = 0.05
+			}
+
+			abf_pol_catholic_offensive_doc_mod = {
+				land_morale = 0.10
+				movement_speed = 0.10
+				manpower_recovery_speed = 0.15
+				province_warscore_cost = -0.15
+			}
+
+			abf_pol_catholic_mixed_doc_mod = {
+				land_morale = 0.05
+				shock_damage_received = -0.05
+				defensiveness = 0.15
+				land_maintenance_modifier = -0.20
+			}
+
+			abf_pol_catholic_defensive_doc_mod = {
+				morale_damage_received = -0.10
+				land_attrition = -0.20
+				defensiveness = 0.15
+				global_defender_dice_roll_bonus = 1
 			}
 		#--------------------#
 
@@ -184,19 +311,6 @@
 		## ]]
 
 		## Polinization? [[
-			abf_pol_catholic_embraced_polonization = {
-				development_cost_in_primary_culture = -0.15
-				same_culture_advisor_cost = -0.2
-				culture_conversion_time = -0.25
-				culture_conversion_cost = -0.25
-			}
-
-			abf_pol_catholic_embraced_diversity = {
-				num_accepted_cultures = 3
-				promote_culture_cost = -0.25
-				development_cost_modifier = -0.10
-				years_of_nationalism = -5
-			}
 
 			abf_pol_culture_modifier = {
 				local_unrest = -1
@@ -270,6 +384,42 @@
 				unjustified_demands = -0.15
 				stability_cost_modifier = -0.33
 			}
+
+			abf_pol_catholic_com_czech_chancellor_default_mod = {
+				country_admin_power = 1
+				core_creation = -0.05
+				province_warscore_cost = -0.05
+				technology_cost = -0.025
+			}
+
+			abf_pol_catholic_com_czech_chancellor_buffed_mod = {
+				country_admin_power = 1
+				core_creation = -0.10
+				province_warscore_cost = -0.15
+				technology_cost = -0.025
+			}
+
+			abf_pol_catholic_com_pnn_chancellor_default_mod = {
+				country_admin_power = 1
+				global_trade_goods_size_modifier = 0.10
+				global_prov_trade_power_modifier = 0.10
+			}
+
+			abf_pol_catholic_com_wee_chancellor_default_mod = {
+				country_admin_power = 1
+				missionaries = 1
+				global_unrest = -1
+				fort_maintenance_modifier = -0.25
+			}
+
+			abf_pol_catholic_com_wee_chancellor_buffed_mod = {
+				country_admin_power = 1
+				missionaries = 1
+				global_missionary_strength = 0.02
+				global_unrest = -2
+				fort_maintenance_modifier = -0.25
+			}
+
 		###------------------###
 
 		###---Magnates---###
@@ -374,6 +524,29 @@
 				culture_conversion_time = -0.15
 				culture_conversion_cost = -0.15
 			}
+
+			abf_pol_catholic_com_lobkowicz_magnates_mod = {
+				country_diplomatic_power  = 1
+				diplomatic_reputation = 2
+				development_cost_modifier = -0.05
+				state_governing_cost = -0.10
+			}
+
+			abf_pol_catholic_com_liechtenstien_magnates_mod = {
+				country_diplomatic_power = 1
+				prestige_decay = -0.01
+				liberty_desire_from_subject_development = -0.10
+				great_project_upgrade_cost = -0.25
+				great_project_upgrade_time = -0.25
+
+			}
+
+			abf_pol_catholic_com_valdstejnove_magnates_mod = {
+				country_diplomatic_power = 1
+				governing_capacity = 150
+				yearly_corruption = -0.05
+				production_efficiency = 0.10
+			}
 		###------------------###
 
 		###---Grand Hetman---###
@@ -390,6 +563,19 @@
 				country_military_power = 1
 			}
 
+			abf_pol_ruthenian_hetman_buffed = {
+				country_military_power = 1
+				allowed_cossack_fraction = 0.15
+			}
+
+			abf_pol_catholic_com_moravian_hetman_mod = {
+				country_military_power = 1
+				defensiveness = 0.10
+				fire_damage = 0.05
+				fire_damage_received = -0.05
+				manpower_recovery_speed = 0.10
+			}
+
 			abf_pol_ruthenian_hetman_cossacks = {
 				is_cossack_modifier = yes
 				movement_speed = 0.05
@@ -397,6 +583,7 @@
 				morale_damage = 0.05
 				shock_damage = 0.10
 			}
+			
 
 			abf_pol_litvin_hetman = {
 				country_military_power = 1
@@ -422,6 +609,13 @@
 				can_bypass_forts = yes
 			}
 
+			abf_pol_catholic_com_pnn_hetman_default_mod = {
+				country_military_power = 1
+				defensiveness = 0.15
+				morale_damage_received = -0.05
+				global_defender_dice_roll_bonus = 1
+			}
+
 			##--Hetman Ability Advisor Buffs Modifier--##
 				abf_pol_commonwealth_hetman_advisor_1 = { morale_damage = 0.025 }
 				abf_pol_commonwealth_hetman_advisor_2 = { global_manpower_modifier = 0.10 }
@@ -433,13 +627,27 @@
 			##----------------##
 		###----------------------------###
 
+		###-------Commonwealth Culture Mechanic---###	
+			abf_pol_catholic_commonwealth_positive_modifier = {
+				local_unrest = -2
+				local_tax_modifier = 0.10
+				local_manpower_modifier = 0.10
+				local_production_efficiency = 0.10
+				local_governing_cost = -0.15
+			}
+
+			abf_pol_catholic_commonwealth_negative_modifier = {
+				local_unrest = 2
+				local_governing_cost = 0.25
+				min_local_autonomy = 33
+			}
+		###----------------------------###
 	####------------------------------####
 
 	####----POL Catholic Estate Privileges----####
 
 			###---Freedom of Religion---###
 				estate_burghers_abf_pol_freedom_of_religion_mod = {
-					religion = yes
 					local_religious_unity_contribution = -1
 					local_missionary_strength = -1
 					local_tax_modifier = 0.10
@@ -500,20 +708,14 @@
 
 			abf_pol_orthodox_lublin_marketplace = {
 				local_institution_spread = 0.25
-				institution_growth = 4
-				local_prosperity_growth = 0.2
-				local_development_cost = -0.15
-			}
-
-			abf_pol_orthodox_lublin_marketplace_country = {
-				trade_efficiency = 0.10
-				merchants = 1
+				local_prosperity_growth = 0.25
+				local_development_cost_modifier = -0.10
 			}
 
 			abf_pol_orthodox_tsaritysn = {
 				allowed_num_of_buildings = 2
-				local_development_cost = -0.15
-				local_prosperity_growth = 0.1
+				local_development_cost_modifier = -0.15
+				local_production_efficiency = 0.10
 			}
 
 			abf_pol_orthodox_moscow_executive = {
@@ -524,15 +726,19 @@
 
 			abf_pol_orthodox_moscow_kremlin = {
 				allowed_num_of_buildings = 2
-				local_development_cost = -0.15
+				local_development_cost_modifier = -0.10
 				local_prosperity_growth = 0.1
 				local_unrest = -2
 			}
 
 			abf_pol_orthodox_ural_mines = {
 				local_production_efficiency = 0.25
-				trade_goods_size = 1.0
 				trade_goods_size_modifier = 0.25
+			}
+
+			abf_lit_pagan_seized_novgorodian_wealth_mod = {
+				province_trade_power_value = 10
+				local_development_cost_modifier = -0.10
 			}
 		#------------------------------#
 
@@ -639,9 +845,9 @@
 		## New Capital (Orthodox) [[
 			abf_pol_orthodox_new_capital_modifier = {
 				allowed_num_of_buildings = 2
-				allowed_num_of_manufactories = 1
-				local_development_cost = -0.10
-				local_prosperity_growth = 0.1
+				province_trade_power_modifier = 0.10
+				trade_goods_size_modifier = 0.10
+				local_development_cost_modifier = -0.10
 			}
 		## ]]
 		###-----------------------####
@@ -689,7 +895,7 @@
 			}
 
 			abf_htm_rostov = {
-				trade_value = 10
+				province_trade_power_value = 10
 				local_institution_spread = 0.25
 				local_development_cost = -0.10
 				local_prosperity_growth = 0.1
@@ -766,9 +972,9 @@
 
 		#----Political Branch----#
 			abf_htm_expand_military_council = {
-			same_culture_advisor_cost = -0.25
-			same_religion_advisor_cost = -0.25
-			advisor_pool = 1
+				same_culture_advisor_cost = -0.25
+				same_religion_advisor_cost = -0.25
+				advisor_pool = 1
 			}
 
 			abf_htm_empowered_hosts_mod = {
@@ -898,7 +1104,7 @@
 			}
 
 			abf_lva_riches_ruthenia_mod = {
-				production_efficiency = 0.15
+				local_production_efficiency = 0.15
 				local_development_cost_modifier = -0.10
 			}
 
@@ -922,9 +1128,8 @@
 			}
 
 			abf_lva_1955_mod = {
-				local_development_cost = -0.35
+				local_development_cost = -0.20
 				province_trade_power_value = 10
-				province_trade_power_modifier = 0.15
 				allowed_num_of_buildings = 1
 			}
 
@@ -940,6 +1145,272 @@
 	###----------Events--------------####
 
 	###-----------------------####
+
+	####--------####
+
+	######################### ]]]
+
+	#### ABF Livonia (LVA/KRZ)  [[[
+
+	###-------Mission Tree---------####
+
+		#----Expansion Branch----#
+			abf_lit_41_mod = {
+				trade_goods_size = 0.5
+				province_trade_power_modifier = 0.10
+			}
+
+			abf_lit_growing_central_authority_mod = {
+				global_autonomy = -0.05
+				core_creation = -0.10
+			}
+
+			abf_lit_punish_rebellious_dukes_mod = {
+				harsh_treatment_cost = -0.25
+				global_rebel_suppression_efficiency = 0.33
+			}
+
+			abf_lit_german_battle_debuff_mod = {
+				morale_damage_received = 0.05
+				recover_army_morale_speed = -0.05
+			}
+
+			abf_lit_german_acceptance_mod = {
+				local_unrest = -2
+				local_tax_modifier = 0.48
+				local_production_efficiency = 0.15
+				local_missionary_strength = 0.02
+				local_manpower_modifier = 0.33
+				local_sailors_modifier = 0.20
+			}
+
+			abf_lit_33_mod = {
+				province_trade_power_modifier = 0.25
+				allowed_num_of_buildings = 1
+				local_development_cost_modifier = -0.10
+			}
+
+			abf_lit_bounty_eursia_mod = {
+				local_development_cost_modifier = -0.10
+				allowed_num_of_manufactories = 1
+				local_production_efficiency = 0.15
+			}
+
+			abf_lit_1955_mod = {
+				local_development_cost = -0.20
+				trade_goods_size = 2
+				province_trade_power_value = 10
+			}
+
+			abf_lit_bogdanoff_chapter_mod = {
+				province_trade_power_modifier = 0.10
+				local_production_efficiency = 0.10
+				local_development_cost_modifier = -0.05
+			}
+
+			abf_lit_bogdanoff_build_mod = {
+				province_trade_power_value = 3
+			}
+
+			abf_lit_2106_mod = {
+				local_ship_cost = -0.20
+				ship_recruit_speed = -0.20
+				local_sailors_modifier = 0.25
+			}
+
+			abf_lit_reorganize_militas_mod = {
+				land_forcelimit_modifier = 0.10
+				land_maintenance_modifier = -0.15
+			}
+
+			abf_kariaunous_mod = {
+				army_tradition_decay = -0.01
+				drill_decay_modifier = -0.15
+				drill_gain_modifier = 0.15
+			}
+
+			abf_lit_professional_army_mod = {
+				free_leader_pool = 2
+				fire_damage = 0.10
+				morale_damage_received = -0.05
+				global_supply_limit_modifier = 0.15
+			}
+
+			abf_lit_defense_depth_mod = {
+				shock_damage_received = -0.05
+				land_attrition = -0.20
+				recover_army_morale_speed = 0.10
+				global_supply_limit_modifier = 0.15
+			}
+
+			abf_lit_cath_vystian_spirit_mod = {
+				discipline = 0.025
+				yearly_innovativeness = 0.25
+			}
+
+			abf_lit_paladins_mod = {
+				has_musketeer = yes 
+				amount_of_musketeers = 20
+			}
+
+
+			abf_lit_catholic_baltic_spirit_mod = {
+				max_general_shock = 1
+				shock_damage_received = -0.10
+			}
+
+			abf_lit_build_trade_tax_mod = {
+				local_tax_modifier = 0.15
+			}
+
+			abf_lit_madeburg_rights_mod = {
+				province_trade_power_modifier = 0.10
+				local_production_efficiency = 0.15
+			}
+
+			abf_lit_multiethnic_mod = {
+				same_religion_advisor_cost = -0.25
+				advisor_cost = -0.25
+				manpower_in_accepted_culture_provinces = 0.15
+			}
+
+			abf_lit_orthodox_embrace_cossacks_mod = {
+				land_morale = 0.05
+				discipline = 0.025
+				is_streltsy_modifier = yes
+			}
+
+			abf_voivodes_mod = {
+				state_governing_cost = -0.15
+				land_forcelimit_modifier = 0.10
+				years_of_nationalism = -5
+			}
+
+			abf_lit_provinces_mod = {
+				governing_capacity_modifier = 0.10
+				development_cost = -0.05
+				global_autonomy = -0.05
+			}
+
+			abf_lit_wartime_authority_mod = {
+				global_unrest = -1
+				monthly_reform_progress_modifier = 0.20
+				manpower_recovery_speed = 0.10
+			}
+
+			abf_lit_court_language = {
+				legitimacy = 0.5
+				national_focus_years = -5
+				stability_cost_modifier = -0.33
+			}
+			
+			abf_lit_cath_integrate_rus_buff_prov_mod = {
+				local_unrest = -1
+				local_years_of_nationalism = -5
+				local_governing_cost = -0.05
+				local_prosperity_growth = 0.10
+			}
+
+			abf_lit_calm_mod = {
+				global_autonomy = -0.025
+				global_prosperity_growth = 0.10
+			}
+
+			abf_lit_pagan_1955_mod = {
+				allowed_num_of_buildings = 2
+				local_development_cost = -0.05
+				province_trade_power_modifier = 0.25
+			}
+
+			abf_lit_pagan_northern_traders_mod = {
+				merchants = 1
+				global_trade_power = 0.1
+				trade_range_modifier = 0.25
+			}
+
+			abf_lit_return_to_tradition_mod = {
+				local_unrest = -2
+				local_autonomy = -0.10
+				local_years_of_nationalism = -5
+			}
+
+			abf_lit_pagan_dan_mod = {
+				navy_tradition = 0.5
+				naval_morale = 0.10
+				own_coast_naval_combat_bonus = 1
+			}
+
+			abf_lit_paganization_mod = {
+				global_heathen_missionary_strength = 0.01
+				prestige_per_development_from_conversion = 0.25
+			}
+
+			abf_lit_pagan_baltoscandian_british_prov_mod = {
+				local_governing_cost = -0.15
+			}
+
+			abf_lit_pagan_evolving_idea_mod = {
+				fire_damage = 0.10
+			}
+
+			abf_lit_pagan_12_mod = {
+				province_trade_power_value = 10
+				local_institution_spread = 0.15
+				local_development_cost_modifier = -0.10
+			}
+
+			abf_lit_pagan_evolving_idea_2_mod = {
+				global_unrest = -1
+			}
+
+			abf_lit_pagan_kalevalia_unity_mod = {
+				technology_cost = -0.05
+				years_of_nationalism = -5
+			}
+
+			abf_lit_pagan_370_mod = {
+				may_explore = yes
+				auto_explore_adjacent_to_colony = yes
+				range = 0.25
+			}
+
+			abf_lit_pagan_great_fisheries_of_north_mod = {
+				local_production_efficiency = 0.25
+				trade_goods_size = 0.25
+			}
+
+			abf_lit_pagan_spirit_of_perkunas_mod = {
+				infantry_shock = 0.25
+				land_morale = 0.05
+				shock_damage_received = -0.075
+			}
+
+			abf_lit_pagan_way_of_life_mod = {
+				same_culture_advisor_cost = -0.25
+				same_religion_advisor_cost = -0.25
+				advisor_pool = 1
+			}
+
+			abf_lit_pagan_warlord_dukes_age_ability_perm_mod = {
+				leader_land_shock = 2
+			}
+
+			abf_lit_pagan_hiring_advisors_mod = {
+				idea_cost = -0.025
+			}
+
+			abf_lit_pagan_household_courthouse_buff_mod = {
+				allowed_num_of_buildings = 1
+			}
+
+			abf_lit_pagan_household_rule_mod = {
+				land_forcelimit_modifier = 0.10
+				governing_cost = -0.15
+				global_unrest = -2
+			}
+		#------------------------------#
+
+	###------------------------------####
 
 	####--------####
 
@@ -975,6 +1446,11 @@
 				local_production_efficiency = 0.10
 				local_development_cost = -0.1
 				trade_goods_size = 0.5
+			}
+
+			abf_negate_arid_mod = {
+				local_development_cost = 0.10
+				supply_limit_modifier = 0.20
 			}
 
 			abf_zun_great_conversion = {
@@ -1028,9 +1504,8 @@
 			}
 
 			abf_znn_greater_gandhara = {
-				local_institution_spread = 0.10
-				province_trade_power_modifier = 0.10
 				local_prosperity_growth = 0.1
+				local_tax_modifier = 0.15
 			}
 
 			abf_znn_nepal_war_machine = {
@@ -1050,10 +1525,9 @@
 			}
 
 			abf_znn_zamindawar = {
-				allowed_num_of_buildings = 1
+				allowed_num_of_manufactories = 1
 				trade_goods_size = 0.5
-				supply_limit_modifier = 0.10
-				local_prosperity_growth = 0.10
+				local_development_cost = -0.25
 			}
 
 			abf_znn_bactrian_script = {
@@ -1245,7 +1719,7 @@
 			abf_tcr_china_2106_mod = {
 				range = 0.25
 				allowed_num_of_buildings = 2
-				local_development_cost = -0.15
+				local_development_cost_modifier = -0.15
 				province_trade_power_modifier = 0.25
 			}
 
@@ -1264,30 +1738,27 @@
 			}
 
 			abf_tcr_purushapura = {
-				allowed_num_of_manufactories = 1
-				allowed_num_of_buildings = 1
-				local_development_cost = -0.15
-				local_prosperity_growth = 0.25
+				allowed_num_of_buildings = 2
+				local_development_cost_modifier = -0.10
+				province_trade_power_modifier = 0.15
 			}
 
 			abf_tcr_west_indian_ports = {
-				local_institution_spread = 0.1
-				trade_goods_size_modifier = 0.25
-				local_center_of_trade_upgrade_cost = -0.33
-				province_trade_power_modifier = 0.1
+				trade_goods_size_modifier = 0.10
+				province_trade_power_modifier = 0.15
 			}
 
 			abf_tcr_rebuild_parsa = {
-				max_absolutism_effect = 0.10
+				local_governing_cost = -0.25
+				allowed_num_of_manufactories = 1
 				allowed_num_of_buildings = 2
-				local_development_cost_modifier = -0.15
-				local_prosperity_growth = 0.25
+				local_development_cost_modifier = -0.10
 			}
 
 			abf_tcr_yanjing_mod = {
 				administrative_efficiency = 0.025
-				local_development_cost = -0.10
-				local_production_efficiency = 0.15
+				local_development_cost_modifier = -0.10
+				local_production_efficiency = 0.10
 				allowed_num_of_buildings = 2
 			}
 
@@ -1316,12 +1787,11 @@
 				local_unrest = -2
 				local_tax_modifier = 0.15
 				local_manpower_modifier = 0.15
-				min_autonomy = 10
+				min_local_autonomy = 10
 			}
 
 			abf_tcr_china_manchu_banner_buff_mod = {
 				land_morale = 0.05
-
 				is_banner_modifier = yes
 			}
 
@@ -1348,17 +1818,15 @@
 			}
 
 			abf_tcr_hellenic_levant_cities_mod = {
-				local_institution_spread = 0.15
-				allowed_num_of_buildings = 2
-				local_development_cost = -0.10
-				local_build_time = -0.25
+				local_institution_spread = 0.10
+				allowed_num_of_buildings = 1
+				local_development_cost_modifier = -0.10
 			}
 
 			abf_tcr_rebuild_khotan = {
-				allowed_num_of_manufactories = 1
-				trade_goods_size = 0.5
-				local_production_efficiency = 0.25
-				local_development_cost = -0.10
+				trade_goods_size = 0.25
+				local_production_efficiency = 0.15
+				local_development_cost_modifier = -0.10
 			}
 
 			abf_tcr_trade_building_power_buff_mod = {
@@ -1456,13 +1924,12 @@
 				local_defensiveness = 0.25
 				local_manpower_modifier = 0.50
 				local_development_cost_modifier = -0.15
-				allowed_num_of_buildings = 1
 			}
 
 			estate_jains_abf_tcr_tamil_trade_guilds_mod = {
 				province_trade_power_modifier = 0.15
 				trade_goods_size_modifier = 0.15
-				local_tax_modifier = -0.15
+				local_tax_modifier = -0.10
 			}
 
 			ABF_tcr_kushan_confederacy_modifier = {
@@ -1545,31 +2012,30 @@
 
 			#Province Modifier 
 			abf_tcr_mathura = {
-				allowed_num_of_manufactories = 2
+				allowed_num_of_manufactories = 1
 				allowed_num_of_buildings = 2
-				development_cost = -0.15
-				local_prosperity_growth = 0.25
+				local_development_cost = -0.10
+				local_governing_cost = -0.25
 			}
 
 			#Province Modifier 
 			abf_tcr_sri_lanka = {
-				local_production_efficiency = 0.25
-				trade_value_modifier = 0.25
-				local_tax_modifier = 0.20
+				local_production_efficiency = 0.15
+				trade_value_modifier = 0.20
+				local_tax_modifier = 0.10
 			}
 
 			abf_tcr_kapisa_bagram_mod = {
 				local_gold_depletion_chance_modifier = -0.33
-				trade_value_modifier = 0.25
+				province_trade_power_modifier = 0.25
 				prestige_decay = -0.01
-				allowed_num_of_buildings = 2
 			}
 
 			abf_tcr_pataliputra_mod = {
 				all_power_cost = -0.01
-				trade_value_modifier = 0.25
 				local_prosperity_growth = 0.15
-				allowed_num_of_buildings = 0.25
+				local_development_cost_modifier = -0.10
+				local_governing_cost = -0.25
 			}
 
 			abf_tcr_babricum_mod = {
@@ -1584,7 +2050,6 @@
 				religious_unity = 0.25
 				tolerance_heretic = 2
 				tolerance_heathen = 2
-
 			}
 
 			abf_tcr_strict_religious_policy = {
@@ -1603,9 +2068,9 @@
 
 			#Province Modifier 
 			abf_tcr_rebuild_bactra = {
-				local_prosperity_growth = 0.25
-				development_cost = -0.10
-				allowed_num_of_manufactories = 2
+				local_prosperity_growth = 0.15
+				local_development_cost_modifier = -0.10
+				allowed_num_of_manufactories = 1
 				allowed_num_of_buildings = 2
 			}
 
@@ -1633,7 +2098,7 @@
 
 			abf_tcr_pax_china = {
 				local_prosperity_growth = 0.10
-				years_of_nationalism = -5
+				local_years_of_nationalism = -5
 				local_unrest = -1
 				local_autonomy = -0.05
 			}

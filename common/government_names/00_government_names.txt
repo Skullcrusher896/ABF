@@ -385,28 +385,16 @@ caliphate = {
 		religion_group = muslim
 		
 		OR = {
-			tag = ADU
+			tag = ABS
 			tag = TCL
 			mission_completed = jlr_cage
-			AND = {
-				tag = SEL
-				mission_completed = seljuk_caliphate
-			}
-			AND = {
-				tag = NAZ
-				mission_completed = naz_caliphate
-			}
-			AND = {
-				tag = ABS
-				mission_completed = jlr_cage
-			}
-			AND = {
-				tag = RUM
-				mission_completed = rum_muslim_caliphate
-				NOT = {
-					religion_group = christian
-				}
-			}
+			mission_completed = seljuk_caliphate
+			mission_completed = naz_caliphate
+			mission_completed = rum_muslim_caliphate
+			has_reform = sicromancaliphate
+			has_reform = islamic_caliphate
+			has_reform = fatimid_caliphate
+			has_country_modifier = hsn_ayyubid_caliphate
 		}
 	}
 }
@@ -789,10 +777,13 @@ tochariam = {
 	}
 
 	trigger = {
+		### ABF Trigger [[[
+		# TCR
 		OR = {
 			primary_culture = abf_sino_tocharian_culture
 			primary_culture = Tocharian
 		}
+		### ]]]
 	}
 }
 

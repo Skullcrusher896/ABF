@@ -1197,11 +1197,10 @@ ab_novgorod_third = {
 			country_event = { id = ab_novgorod.6 }
 			### ABF - new culture spread reward [[[
 			custom_tooltip = AB_EMPTY
-			set_country_flag = abf_htm_povolzyhe_cossack_culture_spread
-			custom_tooltip = ABF_HTM_POVOLZYHE_COSSACK_SPREAD_TT
-			custom_tooltip = AB_EMPTY
 			set_country_flag = abf_htm_don_cossack_culture_spread
 			custom_tooltip = ABF_HTM_DON_COSSACK_CULTURE_SPREAD_TT
+			set_country_flag = abf_htm_povolzyhe_cossack_culture_spread
+			custom_tooltip = ABF_HTM_POVOLZYHE_COSSACK_SPREAD_TT
 			### ]]]
 		}
 	}

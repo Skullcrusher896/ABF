@@ -1,4 +1,5 @@
-Even though I have been revamping content and attempting to standardize ABF, this update is complete rebuild of the mod from the ground up, from localization to the backend code. I felt it would be easier this way to create a sense of unity in style and consistency of quality when it comes content among many other things across the board. Sadly previous save games will most likely not be compatible, but now the mod itself will generally have less bugs, find itself more compatible/easier to patch with other submods, and more performance efficient. In addition to that I've added lots of new content and redunancies for existing content, to allow for a variety of playstyles and further replayability. 
+
+1.) ########## TOTAL REBUILD - October 2nd, 2026 (10/02/2026) ##############
 
 ###### ---ABF Missions/Country/Culture Updates--- ######
 
@@ -27,7 +28,7 @@ Even though I have been revamping content and attempting to standardize ABF, thi
         # ---Bug Fixes--- #
           - Fixed broken trigger for "Harness Industry" mission 
           - Westernization now preserves Cossack Estate
-          - Fixed misplaced and unsued mission reward code for gaining CB/Claims on Wallachia/Moldavia 
+          - Fixed misplaced and unused mission reward code for gaining CB/Claims on Wallachia/Moldavia 
     - # ------------------------- #
 
     - # ---Hetmanate/ZAZ--- #
@@ -37,7 +38,7 @@ Even though I have been revamping content and attempting to standardize ABF, thi
           - Nerfed, Buffed, or modified some mission rewards 
          # ---Bug Fixes--- #
           - Fixed buffed building modifiers upgrades not being applied to previously existing buildings upon mission completion
-          - Fixed buffed reward modiifers for military buildings not being removed after they are destroyed 
+          - Fixed buffed reward modifiers for military buildings not being removed after they are destroyed 
     - # ------------------------- #
 
     - # ---General--- #
@@ -52,7 +53,7 @@ Even though I have been revamping content and attempting to standardize ABF, thi
     - # ---Tocharia/SHL/KUC, etc. ---#
       - Massive mission tree remake/expansion, unique economic, military, political, and expansion paths for all
         - Unified start of all branches (economic, conquest, military) into three base paths with unlockable unique missions based off branch selected to preserve unity of tree and gameplay
-        - Many new missions, none removed except if they were redunant, too similar to other missions, or could be consolidated 
+        - Many new missions, none removed except if they were redundant, too similar to other missions, or could be consolidated 
       - Additional rewards added to all paths 
         - * On action, estate privileges, modifiers, events, cultures, government reforms, new great projects, Unlockable Great Project Buff Rewards,  etc.
         - * Structure of conquest across Branches goes 
@@ -67,8 +68,8 @@ Even though I have been revamping content and attempting to standardize ABF, thi
           - Highlights
             - * Greater use and new privileges for Indian Estates
           - Rebalancing
-            - * Reworked modifiers for Kushan Confederarcy gov reform 
-                - Heathen Royal marriages and access to Indian Great Projects via reforms without Brahmin adminstration gov reform or estate privilege 
+            - * Reworked modifiers for Kushan Confederacy gov reform 
+                - Heathen Royal marriages and access to Indian Great Projects via reforms without Brahmin administration gov reform or estate privilege 
           - Multiple Bug Fixes
             - * Fixed bugged Conditional Reward for the "Modern Conscription" mission
             - * Fixed improper reward for "Legacy of the Kushans" mission
@@ -78,7 +79,7 @@ Even though I have been revamping content and attempting to standardize ABF, thi
           - Highlights
             - * Many new gov reforms, on_actions, etc.
             - * Great project upgrades and development after conquest focus
-            - * Estate names now become Persian upon chosing Path
+            - * Estate names now become Persian upon choosing Path
           - Rebalancing
             - * Reworked modifiers and custom attributes for Persianate Empire Gov Reform 
           - Multiple Bug Fixes 
@@ -229,7 +230,7 @@ Even though I have been revamping content and attempting to standardize ABF, thi
        - Replaced tooltip for potential for the Cossack Sich Great Project to simply displayed a combined tooltip for the two versions of the Hetmanate Gov type, rather than displaying the "Cossack Hetmanate" gov reform as a requirement  twice
        - Replaced Lavra accessibility trigger for Poland with country flag and custom tooltip so it may be shared with other nations in future updates to Eastern Europe   
        - Redone triggers/tooltips for all ABF custom Great Projects 
-          * - If built by AI or other players, ABF Great Projects will now available to all naitons to use if earned as a reward or as makes sense in the lore/AB history's.
+          * - If built by AI or other players, ABF Great Projects will now available to all nations to use if earned as a reward or as makes sense in the lore/AB history's.
        - Redone GFX assets for all ABF custom Great Projects 
     # ---Mercenary Companies--- #
       - ABF unlockable mercenary companies now with changed trigger requirements so they may be shared between nations via rewards
@@ -260,7 +261,7 @@ Even though I have been revamping content and attempting to standardize ABF, thi
 
 #### ---REMOVED/RETIRED CONTENT--- ####
 # ---Bulgaria--- #
-  - Removed all content relating to Bulgaria, as it is recieving a new mini-update in Vanilla/Main AB in the coming months
+  - Removed all content relating to Bulgaria, as it is receiving a new mini-update in Vanilla/Main AB in the coming months
     * - Depending on the content available within the new mini-update, some content may be restored to Bulgaria, such as new cultures, but its mission tree will not be 
 # ---Afghan Nations--- #
   - Retired extra content that was added for Shahi and Ghurids except for government reforms and rajput estate access (both unlocked via event)
@@ -274,7 +275,7 @@ Even though I have been revamping content and attempting to standardize ABF, thi
  # ---Tatar Culture Group--- #
  - Removed Golden Tsardom government reform in lieu of major Tataria update for ABF coming soon 
 # ---Chinese Culture Group--- #
- - Removed redundant Sino-Korean spread, as sincization is unlockable via decision for that culture 
+ - Removed redundant Sino-Korean spread, as Sinicization is unlockable via decision for that culture 
 # ---Other/General--- #
   - Removed Danubian Federation Gov Reform for Hungary 
     * - Hungary will receive a proper and full-fledged update in the future 
@@ -287,7 +288,144 @@ Even though I have been revamping content and attempting to standardize ABF, thi
 - Fixed all nobles appearing as Boyars 
 - Removed Marathas from Kushans 
 
-#### Hotfix # 2 ####
-- Fixed road buff granting global dev cost modifier
-- Added A.I weight to Yuezhi crisis, less likely to surrender based on strength
-- Removed production building requirement from gold related missions/triggers
+### Hot Fix 2 ### 
+- Removed production building trigger relating to gold reqs and rewards
+- Added A.I weight modified to surrender for Yuezhi Crisis
+- Fixed tcr road building buff misapplication of modifier (will break save if playing as TCR)
+
+
+2.) ###### ABF Build 14: Claimants of Rus' PT.1 - November 28th, 2026 (11/28/2026) #######
+
+##### COMPATIBLE WITH 1.10 #####
+
+###### ---ABF Missions/Country/Culture Updates--- ######
+  
+- ### ---Baltic Region--- ###
+  - # ------Lithuania-------- #
+      # ---General/Reworks--- #
+        - Complete rebuild/rework of the Lithuanian Tree (50 Missions per Path)
+          - * New trees for Pagan, Orthodox, and Catholic
+            - * Preserved Mission Preview mechanics, allowing you to view your path before sealing your fate
+            - * Shared Christain missions across all paths, but unique missions and conditional rewards for Orthodox and Catholic paths respectively
+          - * New Government Reforms and Flavor based on chosen paths
+          - * New "War of the Three Dukes" civil war disaster, helping to determine the future of your nation, fight for the future you want
+          - * New Country names 
+          - * Dynamic mission names with customizable localization
+          - * Evolving National Ideas
+          - * Ruler Personalities/Traits
+          - * New Cultures
+          - * Estate privileges, on_action rewards, etc.
+      # ---Catholic Lithuania--- #
+         - Unique West Slavic/Latin influenced Culture and Russian integration mechanic for Catholic Lithuania 
+          - * Ability to spread polonized/latinized West Slavic cultures as reward, or preserve harmony with your Ruthenian subjects 
+         - Harness the power of the Crusader Nobility, employing a retinue of Paladins at your command!
+           - * Access the ability to use Crusader orders!
+         - Custom "Holy Tsardom of Lithuania-Rus'" T1 reform upon unifying Rus' and cosmetic name!
+      # ---Litvinia (Orthodox Lithuania)--- #
+        - Birth East Slavic settler and fusion cultures available to all East Slavic Heirs of Rus'
+        - Support the free-spirited and militant Cossacks, integrating them as a core part of your army under the Warlord-Dukes and Hetmans
+          - * New reforms and mechanics
+        - Empower the Orthodox Church and spread piety across the East!
+        - Custom "Litvinian Tsardom" and T1 reform upon unifying Rus' and cosmetic name!
+      # ---Baltoscandia (Pagan Lithuania)--- #
+        - New Baltoscandian culture for Pagan Lithuania 
+          - * Create a Pan-Baltoscandian identity and unify the Pagans of the North, combining aspects of Finnic, Nordic, and Baltic culture
+        - Become the Pagan King of the North, extending claims from the edges of the White Sea to the British Isles
+        - The warriors of the North are diverse in the martial talents, pick and choose your champions wisely
+        - Unique T1 Government Reforms 
+      # ---Other--- #
+        - Reworked all triggers for gov reforms, events, etc. to be more performance forgiving  
+        - Reformatted display of Mission and Event Rewards 
+        - Nerfed, Buffed, or modified some mission rewards 
+    - # ------------------------- #
+
+- ### -------------------------- ###
+
+- ### ---Poland Region--- ###
+  - # ------Catholic Poland-------- #
+      # ---General--- #
+        - Complete rebuild/rework of the previous ABF Catholic Poland Tree combing the three to four seperated mission trees into two distinct trees while retaining its character
+          - * New Formables - West Slavic Commonwealth (Zapadoslavia, focusing on tall gameplay rather than expansion but options remain open) vs. ABF's modiifed Intermarium 
+            - * Some shared missions but with modifications to rewards and the like depending on path
+            - * Implementation of Mission Preview mechanic to view branches before committing to a path
+          - * New Government Reforms, Mechanics, and Flavor based on chosen paths
+            - * Popular Sovereignity government mechanic for both paths, but differing buffs and options available based on chosen path
+          - * Evolving National Ideas
+          - * New Cultures 
+          - * Estate privileges, on_action rewards, etc.
+        - Integration of 1.10 Polish bug fixes 
+      # ---Intermarium (ABF Modiifed Version)--- #
+         - Play wide, and forge a empire whose strength is found in unity and an unparalleled level of liberty and representation seen in the known world
+         - Improved flow and narrative through missions
+      # ---Zapadoslavia/West Slavic Commonwealth (New Branch/Entire Tree)--- #
+        - Play tall, and build an industrial giant out of the rich ore deposits and fertile fields inhabitated by the West Slavic People
+        - Spin on the Intermarium's "Popular Sovereignty" Government Mechanic, unlocking new cultures to appoint, cooperate, or foster stronger ties with
+        - Unique government mechanics in addition to "Popular Sovereignty" Government Mechanic encouraging a unique style of gameplay.
+      # ---Other--- #
+        - Reworked all triggers for gov reforms, events, etc. to be more performance forgiving  
+        - Reformatted display of Mission and Event Rewards 
+        - Nerfed, Buffed, or modified some mission rewards 
+    - # ------------------------- #
+
+- ### -------------------------- ###
+
+  - ### General/Other ###
+    # ---General/Reworks--- #
+       - Added "normal_or_historical_nations = yes" line to all ABF event files 
+       - Added Mission Preview Mechanic to all ABF nations (but Zun) with branching missions, allowing you to preview your paths
+       - Rebalanced all trigger requirements across mission trees to be more realistic/completable - I.E make gameplay smoother/more enjoyable
+       - Rebalanced many rewards/modifiers 
+         - * Removed "useless"/filler rewards, streamlining tree and easing power creep
+       - Further modified triggers and potentials for added Great Projects to allow for more sandbox gameplay
+         - * Also done for readability sake 
+    # ---Livonia--- #
+       - Can now access "Vokietien" culture spread through their "Blood and Iron" mission
+    # ---Tocharia--- #
+       - Added Mongol culture shift reward for Yuezhi Path 
+       - Added Gorkha Merc company as reward for Kushan Tibet mission
+       - Added option to chose Zunist as a faith for Kushan Tocharia (Gain access to Zoroastrian Mathura Temple)
+       - Rebalanced rewards, triggers, etc.
+      # ---Zun--- #
+       - Rebalanced rewards, triggers, etc.
+       - Modernized triggers and scripts to improve performance 
+       
+  - ### -------------------------- ### 
+
+  - ### Bug Fixes and Adjusments ###
+    # ---Tocharia--- #
+       - Removed Muduken palace as a requirement for the Muduken Palace mission, and fixed mission flag that unlocks its use 
+       - Fixed bug with one of the Korean Sciences mission reward 
+       - Fixed broken requirement for foreign concessions
+       - Adjustment for the Silk Road Trading Cities mission trigger
+       - Fixed 'Devastate Georgia' and "Push Onto Bulgaria" mission requirements for Persian Path
+       - Fixed Immortals not being accesssible 
+       - Fixed Macedon not becoming name after forming the cosmetic tag 
+       - Fixed Silk Road Trading Cities resetting you back to Tocharian Ideas
+       - Fixed broken government reforms
+       - Added redundancy for War of the Tree Kingdoms mission
+       - Resorted localization file to clearly organize mission branches 
+       - Fixed missing description for "Legend of Fusau" mission
+       - Added mission reward for Tocharian Indian "Center of World" mission
+       - Changed "Industrial Ambition" mission to be more generic, no longer focuses on or requires Khorasan region
+       - Choosing faith now sets faith for ruler and heir 
+       - Fixed Primacy of Rajput's Estate Privilege Buff not working 
+     # ---Livonia--- #
+       - Fixed requirements, rewards, and tooltips for all missions relating to having "Latvian" culture, now they refer to your Root culture regardless of what it is 
+       - Fixed missing variable/battle counter for awaken the thunderer/perkunas mission
+       - Reduced requirement from 5 to 3 swamps from the Drain the Marshes mission 
+       - Added missing bonus development effect to Central Asian Conquest Mission
+       - Fixed mission Temple building construction mechanic unlock not granting it to previously owned provinces 
+       #---Hetmanate--- #
+       - Changed "Cossack Registry" reform to grant Cossack Force Limit Fraction instead of special units cap modifier 
+        #---Zun/Rob--- #
+       - Fixed Immortals not being accesssible 
+        #---General---#
+        - Fixed many tooltips
+        - Fixed many modifiers which targeted the wrong scope
+        - Fixed broken on_action reward where building military buildings granted Army Tradition
+        - Fixed Temples negating local unrest building construction on_action
+  - ### -------------------------- ### 
+
+##### -------------------------------- #####
+##### ---------------------------------------------------- #####
+

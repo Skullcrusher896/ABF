@@ -2046,14 +2046,8 @@ new_world_port = {
 
 		#what effects happen when this tier is achieved
 		on_upgraded = {
-			owner = {
-				define_advisor = {
-					type = navigator
-					skill = 1
-					culture = andalucian
-					religion = ROOT
-					cost_multiplier = 0.5
-				}
+			227 = {
+				add_base_production = 1
 			}
 		}
 	}
@@ -2086,14 +2080,8 @@ new_world_port = {
 
 		#what effects happen when this tier is achieved
 		on_upgraded = {
-			owner = {
-				define_advisor = {
-					type = navigator
-					skill = 2
-					culture = andalucian
-					religion = ROOT
-					cost_multiplier = 0.5
-				}
+			227 = {
+				add_base_production = 3
 			}
 		}
 	}
@@ -2126,16 +2114,42 @@ new_world_port = {
 
 		#what effects happen when this tier is achieved
 		on_upgraded = {
-			owner = {
-				define_advisor = {
-					type = navigator
-					skill = 3
-					culture = andalucian
-					religion = ROOT
-					cost_multiplier = 0.35
-				}
+			227 = {
+				add_base_production = 5
 			}
 		}
+
+		conditional_modifier = {
+			trigger = {
+				OR = {
+					mission_completed = adu_new_world_port
+					mission_completed = ibe_the_new_world_port
+				}
+			}
+
+			modifier = {
+				global_trade_power = 0.1
+			}
+		}
+
+		conditional_modifier = {
+            tooltip_potential = {
+                owner = {
+                    has_country_flag = mrn_colonial_port_buff_gp
+                }
+            }
+            trigger = {
+                custom_trigger_tooltip = {
+                    tooltip = MRN_PORT_GP_UNLOCK_TT
+                    has_country_flag = mrn_colonial_port_buff_gp
+                }
+            }
+            modifier = {
+                colonist_placement_chance = 0.10
+				colony_development_boost = 1
+				colony_cost_modifier = -0.25
+            }
+        }
 	}
 }
 
@@ -2382,20 +2396,32 @@ shrine_ukko = {
 	#can our country use it?
 	can_use_modifiers_trigger = {
 		owner = {
+			### ABF Modified trigger [[[
 			OR = {
 				religion = suomi_pagan
 				religion = reformed_suomi
+				custom_trigger_tooltip = {
+					tooltip = enable_korean_palace_tt
+					has_country_flag = abf_unlock_ukko_gp_tt
+				}
 			}
+			### ]]]
 		}
 	}
 
 	#can our country upgrade it?
 	can_upgrade_trigger = {
 		owner = {
+			### ABF Modified trigger [[[
 			OR = {
 				religion = suomi_pagan
 				religion = reformed_suomi
+				custom_trigger_tooltip = {
+					tooltip = enable_korean_palace_tt
+					has_country_flag = abf_unlock_ukko_gp_tt
+				}
 			}
+			### ]]]
 		}
 	}
 
@@ -2846,6 +2872,10 @@ sich = {
 						has_reform = abf_hetmanate_buffed
 					}
 				}
+				custom_trigger_tooltip = {
+					tooltip = enable_korean_palace_tt
+					has_country_flag = abf_unlock_sich_gp_flag
+				}
 				### ]]]
 				# has_reform = hetmanate # Modified by ABF
 			}
@@ -2873,6 +2903,10 @@ sich = {
 						has_reform = abf_hetmanate_buffed
 					}
 				}
+				custom_trigger_tooltip = {
+					tooltip = enable_korean_palace_tt
+					has_country_flag = abf_unlock_sich_gp_flag
+				}
 				### ]]]
 				# has_reform = hetmanate # Modified by ABF
 			}
@@ -2891,6 +2925,10 @@ sich = {
 						has_reform = hetmanate
 						has_reform = abf_hetmanate_buffed
 					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = enable_korean_palace_tt
+					has_country_flag = abf_unlock_sich_gp_flag
 				}
 				### ]]]
 				# has_reform = hetmanate # Modified by ABF

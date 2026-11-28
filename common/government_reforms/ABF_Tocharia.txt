@@ -469,8 +469,7 @@ ABF_tcr_celestial_empire = {
 		governing_capacity = 500 
 	}
 
-	custom_attributes = { 
-		# TODO 
+	custom_attributes = {
 		locked_government_type = yes
 		claim_states = yes
 	}
@@ -819,7 +818,6 @@ abf_tcr_kushan_maratha_confederacy_reform = {
 		has_unlocked_government_reform = {
 			government_reform = abf_tcr_kushan_maratha_confederacy_reform
 		}
-		has_estate = estate_maratha
 	}
 
 	modifiers = {

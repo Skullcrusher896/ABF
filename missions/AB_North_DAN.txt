@@ -144,6 +144,7 @@ ab_danish_first = {
 			}
 			add_accepted_culture_or_dip_power = {
 				culture = anglodanish
+				dip_reward =  yes
 			}
 			custom_tooltip = AB_EMPTY
 			custom_tooltip = DAN_CULTURE

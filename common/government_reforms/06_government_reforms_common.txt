@@ -3664,6 +3664,18 @@ cossacks_registry_reform = {
 			primary_culture = polish
 			primary_culture = lithuanian
 		}
+		### ABF Modified Trigger [[[
+		NOT = {
+			OR  = {
+				has_unlocked_government_reform = {
+					government_reform = abf_lit_cossacks_hosts_reform
+				}
+				has_unlocked_government_reform = {
+					government_reform = abf_htm_cossacks_registry_reform
+				}
+			}
+		}
+		### ]]]
 	}
 	trigger = {
 		if = {
@@ -5570,6 +5582,13 @@ vozove_hradby_reform = {
 			was_tag = BOH
 		}
 		has_dlc = "Winds of Change"
+		### ABF Do not show if you have custom/buffed version potential modification [[[
+		NOT = {
+			has_unlocked_government_reform = {
+				government_reform = abf_pol_catholic_com_vozove_hradby_reform
+			}
+		}
+		### ]]]
 	}
 	custom_attributes = {
 		battles_on_own_territory_bonus_tradition = yes

@@ -274,6 +274,13 @@ rustsar = {
 	potential = {
 		is_revolutionary = no
 		government = monarchy
+		#### ABF Modified Trigger [[[
+		NOT = {
+			has_unlocked_government_reform = {
+				government_reform = abf_lit_orthodox_tsar_east_reform
+			}
+		}
+		#### ]]]
 		OR = {
 			culture_group = east_slavic
 			AND = {

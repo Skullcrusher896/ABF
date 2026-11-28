@@ -1645,7 +1645,7 @@ boh_third_hussite_unlocked = {
 				266 = {
 					province_event = {
 						id = flavor_boh.13
-						days = 36500
+						days = 9125
 					}
 				}
 				every_neighbor_country = {

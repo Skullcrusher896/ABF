@@ -93,6 +93,18 @@ ab_building_trade_effect = {
 			duration = -1
 		}
 	}
+	#MRN
+		if = {
+		limit = {
+			FROM = {
+				has_country_flag = mrn_trade_building_buff_tt
+			}
+		}
+		add_province_modifier = {
+			name = mrn_trade_building_slot_buff
+			duration = -1
+		}
+	}
 	### ABF Trade Building Applied Effect [[[
 	## TCR [[
 	if = { # 1.) Trade buildings give additional provinical trade power
@@ -103,6 +115,33 @@ ab_building_trade_effect = {
 		}
 		add_province_modifier = {
 			name = abf_tcr_trade_building_power_buff_mod
+			duration = -1
+		}
+	}
+	## ]]
+	## Lithuania (LIT/LTV) [[
+	if = { # 1.) Trade buildings give additional provinical trade power
+		limit = { 
+			NOT = {
+				has_province_modifier = abf_lit_bogdanoff_build_mod
+			}
+			FROM = {
+				has_country_flag = abf_lit_bogdanoff_building_trade_and_prod_buff_flag
+			}
+		}
+		add_province_modifier = {
+			name = abf_lit_bogdanoff_build_mod
+			duration = -1
+		}
+	}
+	if = { # 1.) Trade buildings give additional tax
+		limit = { 
+			FROM = {
+				has_country_flag = abf_lit_build_trade_tax_mod_flag
+			}
+		}
+		add_province_modifier = {
+			name = abf_lit_build_trade_tax_mod
 			duration = -1
 		}
 	}
@@ -125,13 +164,37 @@ ab_removing_trade_effect = {
 		}
 		remove_province_modifier = arb_trade_grant_production
 	}
+	#MRN
+	if = {
+		limit = {
+			has_province_modifier = mrn_trade_building_slot_buff
+		}
+		remove_province_modifier = mrn_trade_building_slot_buff
+	}
 	### ABF Trade Building Removed Effect [[[
 	## TCR [[
-	if = {# 1.) Remove Trade buildings give additional provinical trade power
+	if = { # 1.) Remove Trade buildings give additional provinical trade power
 		limit = {
 			has_province_modifier = abf_tcr_trade_building_power_buff_mod
 		}
 		remove_province_modifier = abf_tcr_trade_building_power_buff_mod
+	}
+	## ]]
+	## Lithuania (LIT/LTV) [[
+	if = { # 1.) Remove Trade buildings give additional provinical trade power
+		limit = {
+			has_province_modifier = abf_lit_bogdanoff_build_mod
+			NOT = {
+				has_production_building_trigger = yes
+			}
+		}
+		remove_province_modifier = abf_lit_bogdanoff_build_mod
+	}
+	if = { # 2.) Remove Trade buildings give additional tax
+		limit = {
+			has_province_modifier = abf_lit_build_trade_tax_mod
+		}
+		remove_province_modifier = abf_lit_build_trade_tax_mod
 	}
 	## ]]
 	### ]]]
@@ -176,14 +239,64 @@ ab_building_tax_effect = {
 			duration = -1
 		}
 	}
+	#BHW
 	if = {
 		limit = {
 			FROM = {
-				has_country_flag = ab_fra_church_upgrade
+				has_country_flag = bhw_mysticism_building_mosques_mechanic_buff
 			}
 		}
-		add_base_tax = 1
-		add_base_manpower = 1
+		owner = {
+			add_piety = -0.25
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				has_country_flag = bhw_legalism_building_mosques_mechanic_buff
+			}
+		}
+		owner = {
+			add_piety = 0.25
+		}
+	}
+	#HMD
+	if = {
+		limit = {
+			FROM = {
+				has_country_flag = hmd_building_tax_autonomy
+			}
+		}
+		add_province_modifier = {
+			name = hmd_tax_autonomy
+			duration = -1
+		}
+	}
+	#MRN
+	if = {
+		limit = {
+			FROM = {
+				has_country_flag = mrn_zakat_tax_buff
+			}
+			religion = owner
+		}
+		add_province_modifier = {
+			name = mrn_zakat_equality_mod
+			duration = -1
+		}
+	}
+	# AMH
+	if = {
+		limit = {
+			FROM = {
+				has_country_flag = amh_tax_build_institution_spread_buff_flag
+			}
+			religion = owner
+		}
+		add_province_modifier = {
+			name = amh_tax_institution_spread_mod
+			duration = -1
+		}
 	}
 	### ABF Tax Building Applied Effect [[[
 	## TCR [[
@@ -192,7 +305,7 @@ ab_building_tax_effect = {
 			FROM = {
 				has_country_flag = abf_temple_unrest_buff_flag
 			}
-			religion = ROOT
+			religion = FROM
 		}
 		add_province_modifier = {
 			name = ABF_tcr_temple_unrest_mod
@@ -255,14 +368,47 @@ ab_removing_tax_effect = {
 		}
 		remove_province_modifier = sel_mosque_renovation
 	}
+	#BHW
 	if = {
 		limit = {
 			FROM = {
-				has_country_flag = ab_fra_church_upgrade
+				has_country_flag = bhw_mysticism_building_mosques_mechanic_buff
 			}
 		}
-		add_base_tax = -1
-		add_base_manpower = -1
+		owner = {
+			add_piety = 0.25
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				has_country_flag = bhw_legalism_building_mosques_mechanic_buff
+			}
+		}
+		owner = {
+			add_piety = -0.25
+		}
+	}
+	#HMD
+	if = {
+		limit  = {
+			has_province_modifier = hmd_tax_autonomy
+		}
+		remove_province_modifier = hmd_tax_autonomy
+	}
+	#MRN
+	if = {
+		limit = {
+			has_province_modifier = mrn_zakat_equality_mod
+		}
+		remove_province_modifier = mrn_zakat_equality_mod
+	}
+	# AMH
+	if = {
+		limit = {
+			has_province_modifier = amh_tax_institution_spread_mod
+		}
+		remove_province_modifier = amh_tax_institution_spread_mod
 	}
 	### ABF Tax Building Removed Effect [[[
 	## TCR [[
@@ -331,6 +477,18 @@ ab_building_production_effect = {
 	}
 	if = {
 		limit = {
+			region = maghreb_region
+			FROM = {
+				has_country_flag = amh_building_production
+			}
+		}
+		add_province_modifier = {
+			name = nnv_building_prod_mod
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
 			FROM = {
 				has_country_flag = arb_ybr_building_production
 			}
@@ -340,6 +498,73 @@ ab_building_production_effect = {
 			duration = -1
 		}
 	}
+	if = {
+		limit = {
+			FROM = {
+				has_country_flag = hmd_mamluk_workshop_slave_manpower_buff
+			}
+		}
+		add_province_modifier = {
+			name = hmd_subsaharan_slave
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			AND = {
+				FROM = {
+					has_country_flag = mrn_colonial_nation_prod_buff_flag
+				}
+				OR = {
+					owner = {
+						is_colonial_nation_of = FROM
+					}
+					owner = {
+						tag = FROM
+					}
+				}
+			}
+			OR = {
+				continent = south_america
+				continent = north_america
+			}
+		}
+		add_province_modifier = {
+			name = mrn_col_sub_prod_build_mod
+			duration = -1
+		}
+	}
+	### ABF Production Building Add [[[
+	## Lithuania (LIT/LTV) [[
+	if = { # 1.) Prod Buildings buildings give additional provinical trade power
+		limit = { 
+			NOT = {
+				has_province_modifier = abf_lit_bogdanoff_build_mod
+			}
+			FROM = {
+				has_country_flag = abf_lit_bogdanoff_building_trade_and_prod_buff_flag
+			}
+		}
+		add_province_modifier = {
+			name = abf_lit_bogdanoff_build_mod
+			duration = -1
+		}
+	}
+	## ]]
+	## Catholic Poland (PLN/PLC) [[
+	if = { # 1.) Prod Buildings buildings give additional provinical trade power
+		limit = { 
+			FROM = {
+				has_country_flag = abf_pol_catholic_com_czech_industry_prod_build_buff_flag
+			}
+		}
+		add_province_modifier = {
+			name = abf_pol_catholic_com_czech_industry_prod_buff_mod
+			duration = -1
+		}
+	}
+	## ]]
+	### ]]]
 }
 
 ab_removing_production_effect = {
@@ -372,6 +597,39 @@ ab_removing_production_effect = {
 		}
 		remove_province_modifier = arb_ybr_prod_mod
 	}
+	if = {
+		limit = {
+			has_province_modifier = hmd_subsaharan_slave
+		}
+		remove_province_modifier = hmd_subsaharan_slave
+	}
+	if = {
+		limit = {
+			has_province_modifier = mrn_col_sub_prod_build_mod
+		}
+		remove_province_modifier = mrn_col_sub_prod_build_mod
+	}
+	### ABF Production Building Remove [[[
+	## Lithuania (LIT/LTV) [[
+    if = {# 1.) Remove Trade buildings give additional provinical trade power
+        limit = {
+            has_province_modifier = abf_lit_bogdanoff_build_mod
+            NOT = {
+                has_trade_building_trigger = yes
+            }
+        }
+        remove_province_modifier = abf_lit_bogdanoff_build_mod
+    }
+    ## ]]
+	## Catholic Poland (PLN/PLC) [[
+	if = { # 1.) Prod Buildings buildings give additional provinical trade power
+		limit = { 
+			has_province_modifier = abf_pol_catholic_com_czech_industry_prod_buff_mod
+		}
+		remove_province_modifier = abf_pol_catholic_com_czech_industry_prod_buff_mod
+	}
+	## ]]
+    ### ]]]
 }
 
 ab_building_courthouse_effect = {
@@ -421,6 +679,21 @@ ab_building_courthouse_effect = {
         }
         add_absolutism = 0.2
     }
+	### ABF Courthouse Effects [[[
+	## Lithuania (LIT/LTV/BLT) [[
+	if = { # 1.) Building Manpower buildings now grants -10% dev cost, remove mod   
+		limit = {
+			FROM = {
+				has_country_flag = abf_lit_pagan_household_courthouse_buff_flag
+			}
+		}
+		add_province_modifier = {
+			name = abf_lit_pagan_household_courthouse_buff_mod
+			duration = -1
+		}
+	}
+	## ]]
+	### ]]]
 }
 
 ab_removing_courthouse_effect = {
@@ -463,6 +736,16 @@ ab_removing_courthouse_effect = {
         }
         add_absolutism = -0.2
     }
+	### ABF Courthouse Effects [[[
+	## Lithuania (LIT/LTV/BLT) [[
+	if = { # 1.) Building Manpower buildings now grants -10% dev cost, remove mod   
+		limit = {
+			has_province_modifier = abf_lit_pagan_household_courthouse_buff_mod
+		}
+		remove_province_modifier = abf_lit_pagan_household_courthouse_buff_mod
+	}
+	## ]]
+	### ]]]
 }
 
 ab_building_manpower_effect = {
@@ -472,7 +755,9 @@ ab_building_manpower_effect = {
 				has_country_flag = jap_building_manpower
 			}
 		}
-		add_army_professionalism = 0.001
+		FROM = {
+			add_army_professionalism = 0.001
+		}
 	}
 	if = {
 		limit = {
@@ -506,7 +791,19 @@ ab_building_manpower_effect = {
 				has_country_flag = abf_tcr_tradition_from_manpower_buildings
 			}
 		}
-		add_army_tradition = 0.25
+		FROM = {
+			add_army_tradition = 0.25
+		}
+	}
+	## ]]
+	## General [[
+	if = { # 1.) Building Forcelimit buildings grants +1 mil dev
+		limit = {
+			FROM = {
+				has_country_flag = abf_building_mil_grant_dev_flag
+			}
+		}
+		add_base_manpower = 1
 	}
 	## ]]
 	### ]]]
@@ -519,7 +816,9 @@ ab_removing_manpower_effect = {
 				has_country_flag = jap_building_manpower
 			}
 		}
-		add_army_professionalism = -0.001
+		FROM = {
+			add_army_professionalism = -0.001
+		}
 	}
 	if = {
 		limit = {
@@ -543,7 +842,19 @@ ab_removing_manpower_effect = {
 				has_country_flag = abf_tcr_tradition_from_manpower_buildings
 			}
 		}
-		add_army_tradition = -0.25
+		FROM = {
+			add_army_tradition = -0.25
+		}
+	}
+	## ]]
+	## General [[
+	if = { # 1.) Building Forcelimit buildings grants +1 mil dev
+		limit = {
+			FROM = {
+				has_country_flag = abf_building_mil_grant_dev_flag
+			}
+		}
+		add_base_manpower = -1
 	}
 	## ]]
 	### ]]]
@@ -556,7 +867,9 @@ ab_building_forcelimit_effect = {
 				has_country_flag = jap_building_manpower
 			}
 		}
-		add_army_professionalism = 0.001
+		FROM = {
+			add_army_professionalism = 0.001
+		}
 	}
 	### ABF Forcelimit Buildings Effects [[[
 	## Hetmanate (ZAZ/HTM) [[
@@ -579,7 +892,19 @@ ab_building_forcelimit_effect = {
 				has_country_flag = abf_tcr_tradition_from_manpower_buildings
 			}
 		}
-		add_army_tradition = 0.25
+		FROM = {
+			add_army_tradition = 0.25
+		}
+	}
+	## ]]
+	## General [[
+	if = { # 1.) Building Forcelimit buildings grants +1 mil dev
+		limit = {
+			FROM = {
+				has_country_flag = abf_building_mil_grant_dev_flag
+			}
+		}
+		add_base_manpower = 1
 	}
 	## ]]
 	### ]]]
@@ -592,7 +917,9 @@ ab_removing_forcelimit_effect = {
 				has_country_flag = jap_building_manpower
 			}
 		}
-		add_army_professionalism = -0.001
+		FROM = {
+			add_army_professionalism = -0.001
+		}
 	}
 	### ABF Forcelimit Buildings Effects [[[
 	## Hetmanate (ZAZ/HTM) [[
@@ -610,7 +937,19 @@ ab_removing_forcelimit_effect = {
 				has_country_flag = abf_tcr_tradition_from_manpower_buildings
 			}
 		}
-		add_army_tradition = -0.25
+		FROM = {
+			add_army_tradition = -0.25
+		}
+	}
+	## ]]
+	## General [[
+	if = { # 1.) Building Forcelimit buildings grants +1 mil dev
+		limit = {
+			FROM = {
+				has_country_flag = abf_building_mil_grant_dev_flag
+			}
+		}
+		add_base_manpower = -1
 	}
 	## ]]
 	### ]]]
@@ -742,9 +1081,7 @@ ab_removing_fort_effect = {
 	}
 	if = {
 		limit = {
-			FROM = {
-				has_province_modifier = ger_great_wall_fort_grant_slot
-			}
+			has_province_modifier = ger_great_wall_fort_grant_slot
 		}
 		remove_province_modifier = ger_great_wall_fort_grant_slot
 	}
@@ -817,6 +1154,17 @@ ab_building_university_effect = {
 			duration = -1
 		}
 	}
+	if = {
+		limit = {
+			FROM = {
+				has_country_flag = adu_university_buff
+			}
+		}
+		add_province_modifier = {
+			name = adu_university_buff
+			duration = -1
+		}
+	}
 }
 
 ab_removing_university_effect = {
@@ -844,6 +1192,12 @@ ab_removing_university_effect = {
 		}
 		remove_province_modifier = nnv_higher_education
 	}
+	if = {
+		limit = {
+			has_province_modifier = adu_university_buff
+		}
+		remove_province_modifier = adu_university_buff
+	}
 }
 
 ab_building_road_effect = {
@@ -866,6 +1220,30 @@ ab_building_road_effect = {
 		}
 		add_province_modifier = {
 			name = nnv_assimilating_population
+			duration = -1
+		}
+	}
+	#MRN
+	if = {
+		limit = {
+			FROM = {
+				has_country_flag = mrn_road_buff
+			}
+		}
+		add_province_modifier = {
+			name = mrn_linking_road_mod
+			duration = -1
+		}
+	}
+	#BHW
+	if = {
+		limit = {
+			FROM = {
+				has_country_flag = bhw_road_speed_attrition_buff_flag
+			}
+		}
+		add_province_modifier = {
+			name = bhw_guerilla_road_buff_mod
 			duration = -1
 		}
 	}
@@ -927,6 +1305,20 @@ ab_removing_road_effect = {
 			has_province_modifier = nnv_assimilating_population
 		}
 		remove_province_modifier = nnv_assimilating_population
+	}
+	#MRN
+	if = {
+		limit = {
+			has_province_modifier = mrn_linking_road_mod
+		}
+		remove_province_modifier = mrn_linking_road_mod
+	}
+	#BHW
+	if = {
+		limit = {
+			has_province_modifier = bhw_guerilla_road_buff_mod
+		}
+		remove_province_modifier = bhw_guerilla_road_buff_mod
 	}
 	### ABF Road Buildings Effects [[[
 	## Hetmanate (ZAZ/HTM) [[

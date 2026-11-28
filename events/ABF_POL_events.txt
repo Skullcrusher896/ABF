@@ -1,156 +1,223 @@
 namespace = abf_pol_events
+namespace = abf_pol_flavor_events
+normal_or_historical_nations = yes
 
-#Krakow University Event
+#BranchingMissions
 country_event = {
-	id = abf_pol_events.99
-	title = abf_pol_events.99.t
-	desc = abf_pol_events.99.d
-	picture = CITY_DEVELOPMENT_eventPicture
+	id = abf_pol_events.0
+	title = abf_pol_events.0.t
+	desc = abf_pol_events.0.d
+	picture = AB_SELJUK_eventPicture
+	
 	is_triggered_only = yes
+	
 	option = {
-		name = abf_pol_events.99.a
-		if = {
-			limit = { has_dlc = "Rule Britannia" } 
-			change_innovativeness = 3 
-			custom_tooltip = AB_EMPTY
-		}
-		else = { 
-			add_adm_power = 25 
-			add_dip_power = 25
-			custom_tooltip = AB_EMPTY
-		}
-		if = { 
-			limit = { 
-				262 = { 
-					NOT = { has_building = university } 
+		name = abf_pol_events.0.a
+		set_country_flag = abf_catholic_poland_intermarium_enabled_flag
+		east_prussia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
 				}
 			}
-			262 = { add_building = university } 
-			custom_tooltip = AB_EMPTY
+			add_permanent_claim = ROOT
 		}
-		else_if = {
-			limit = { has_dlc = "Rights of Man" } 
-			add_ruler_personality = scholar_personality
-		}
-		else = { 
-			262 = { add_base_tax = 1 } 
-		}
-		custom_tooltip = AB_EMPTY
-		custom_tooltip = ABF_POL_262_INSTITUTION_GROW_TT
-		hidden_effect = {
-			262 = { 
-				add_province_modifier = { 
-					name = abf_pol_krakow_university_modifier 
-					duration = -1
-					hidden = yes 
+		west_prussia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
 				}
 			}
+			add_permanent_claim = ROOT
 		}
+		podlasie_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		volhynia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		red_ruthenia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		swap_non_generic_missions = yes
+	}
+	
+	option = {
+		name = abf_pol_events.0.b
+		set_country_flag = abf_catholic_poland_commonwealth_enabled_flag
+		east_prussia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		west_prussia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		moravia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		slovakia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		eastslovakia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		swap_non_generic_missions = yes
 	}
 }
 
-#Foreign Legion Volunteers
+#Legacy of Mieszko
 country_event = {
-	id = abf_pol_events.2
-	title = abf_pol_events.2.t
-	desc = abf_pol_events.2.d
-	picture = BATTLE_eventPicture
+	id = abf_pol_events.1
+	title = abf_pol_events.1.t
+	desc = abf_pol_events.1.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	
+	major = yes
 	
 	is_triggered_only = yes
-
-	trigger = {
-		has_country_flag = abf_pol_foreign_legion_flag
-	}
 	
 	option = {
-		name = abf_pol_events.2.a
-		custom_tooltip = ABF_POL_FOREIGN_LEGION_TT
-		hidden_effect = {
-			capital_scope = {
-				for = {
-					amount = 2
-					effect = "
-						hussars_cavalry = ROOT
-					"
-				}
-			}
-			capital_scope = {
-				for = {
-					amount = 3
-					effect = "
-						streltsy_infantry = ROOT
-					"
-				}
-			}			
-			country_event = {
-				id = abf_pol_events.2
-				days = 3650
-			}
+		name = abf_pol_events.1.a
+		set_country_flag = pol_unlocked_polonia_rename
+		custom_tooltip = POL_UNLOCK_POLONIA
+		custom_tooltip = AB_EMPTY
+		poland_region = {
+			add_nationalism = -20
 		}
+		custom_tooltip = AB_EMPTY
+		add_ruler_modifier = {
+			name = "pol_father_of_poland"
+			duration = -1
+		}
+		unify_polish_cultures_effect = yes
 	}
 }
 
 #Fate of The Steppe
 country_event = {
-	id = abf_pol_events.3
-	title = abf_pol_events.3.t
-	desc = abf_pol_events.3.d
+	id = abf_pol_events.2
+	title = abf_pol_events.2.t
+	desc = abf_pol_events.2.d
 	picture = ORTHODOX_ICON_FLAG_eventPicture
 	
 	major = yes
 	
 	is_triggered_only = yes
 
-	after = {
-		every_province = {
-			limit = {
-				has_province_flag = was_golden_horde_core
-			}
-			clr_province_flag = was_golden_horde_core
-		}
-	}
-	
 	option = {
-		name = abf_pol_events.3.a
-		add_army_tradition = 25
-		custom_tooltip = AB_EMPTY
-		466 = {
-			change_religion = ROOT
-			change_culture = ROOT
-			add_devastation = 100
-		}
-		custom_tooltip = AB_EMPTY
-		custom_tooltip = RUS_RELCLAIMING_STEPPE
-		tooltip = {
-			add_province_modifier = {
-				name = rus_reclaiming
-				duration = 9125
+		name = abf_pol_events.2.a
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ABF_POL_POLONIZED_COMMONWEALTH
+				has_country_flag = abf_pol_polonize_rus
+			}
+			NOT = {
+				custom_trigger_tooltip = {
+					tooltip = ABF_POL_CATHOLIC_INTERMARIUM_PATH_TRIGGER_TT
+					has_country_flag = abf_catholic_poland_intermarium_enabled_flag
+				}
 			}
 		}
+
+		set_country_flag = nci_speed_up_cultures
+		custom_tooltip = NCI_SPEED_UP
+		custom_tooltip = AB_EMPTY
+		set_country_flag = abf_pol_catholic_polonized_ni_evolving_idea_2_flag
+		custom_tooltip = ABF_POL_CATHOLIC_POLONIZED_NI_EVOLVING_IDEA_2_TT
 		hidden_effect = {
-			every_owned_province = {
-				limit = {
-					OR = {
-						is_core = GLH
-						has_province_flag = was_golden_horde_core
-					}
-				}
-				add_province_modifier = {
-					name = rus_reclaiming
-					duration = 9125
-				}
-			}
+			swap_free_idea_group = yes
 		}
 	}
 	
 	option = {
-		name = abf_pol_events.3.b
-		add_stability_or_adm_power = yes
-		custom_tooltip = AB_EMPTY
-		add_country_modifier = {
-			name = rus_bloodshed
-			duration = 9125
+		name = abf_pol_events.2.b
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ABF_POL_CATHOLIC_INTERMARIUM_PATH_TRIGGER_TT
+				has_country_flag = abf_catholic_poland_intermarium_enabled_flag
+			}
+			NOT = {
+				custom_trigger_tooltip = {
+					tooltip = ABF_POL_POLONIZED_COMMONWEALTH
+					has_country_flag = abf_pol_polonize_rus
+				}
+			}
 		}
+
+		set_country_flag = abf_pol_commonwealth_tartar_access
+		custom_tooltip = ABF_POL_TARTAR_COMMMONWEALTH_INTERACTION_BUFF_TT
+		custom_tooltip = AB_EMPTY
 		custom_tooltip = ABF_POL_INTEGRATE_TATAR_TT
 		hidden_effect = {
 			if = {
@@ -247,36 +314,27 @@ country_event = {
 
 #Fusion of East and West
 country_event = {
-	id = abf_pol_events.4
-	title = abf_pol_events.4.t
-	desc = abf_pol_events.4.d
+	id = abf_pol_events.3
+	title = abf_pol_events.3.t
+	desc = abf_pol_events.3.d
 	picture = PRINCE_AND_BOYARS_eventPicture
 	
 	is_triggered_only = yes
 
-	#Merge Cultures
+	#Merge Cultures - Polonize
 	option = {
-		name = abf_pol_events.4.a
-		add_country_modifier = {
-			name = abf_pol_catholic_embraced_polonization
-			duration = -1
-		}
-		set_country_flag = est_unlocked_winterplace_project
-		custom_tooltip = EST_UNLOCK_GP
-		custom_tooltip = AB_EMPTY
+		name = abf_pol_events.3.a
+
 		set_country_flag = abf_pol_polonize_rus
-		custom_tooltip = ABF_POL_POLONIZE_RUS_SPREAD_TT
+		custom_tooltip = ABF_POL_POLONIZE_RUTHENIA_SPREAD_TT
 	}
 
-	#Embrace Diversity 
+	#Embrace Diversity - Unity through Diversity 
 	option = {
-		name = abf_pol_events.4.b
-		add_country_modifier = {
-			name = abf_pol_catholic_embraced_diversity
-			duration = -1
-		}
+		name = abf_pol_events.3.b
+
 		set_country_flag = abf_pol_embrace_diversity_culture_halved_malus_flag
-		custom_tooltip = ABF_POL_EMBRACE_DIVERSITY
+		custom_tooltip = ABF_POL_EMBRACE_DIVERSITY_TT
 		hidden_effect = {
 			every_owned_province = {
 				limit = {
@@ -292,18 +350,671 @@ country_event = {
 	}
 }
 
-#Golden Liberty
+#Union of Many Peoples
+country_event = {
+	id = abf_pol_events.4
+	title = abf_pol_events.4.t
+	desc = abf_pol_events.4.d
+	picture = LIBERUM_VETO_eventPicture
+	
+	is_triggered_only = yes
+
+	option = {
+		name = abf_pol_events.4.a
+		unlock_government_reform = {
+			government_reform = abf_pol_catholic_commonwealth_of_crowns
+		}
+		hidden_effect = {
+			add_government_reform = abf_pol_catholic_commonwealth_of_crowns
+		}
+		custom_tooltip = AB_EMPTY
+		set_country_flag = abf_pol_interaction_cost_buff_flag
+		custom_tooltip = ABF_POL_REDUCE_COM_INTERACTIONS_COST_TT
+	}
+}
+
+
+#ABF - An Empire Between the Seas
 country_event = {
 	id = abf_pol_events.5
 	title = abf_pol_events.5.t
 	desc = abf_pol_events.5.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = abf_pol_events.5.a
+		custom_tooltip = LOM_PP
+		hidden_effect = {
+			add_power_projection = {
+				type = ABF_POL_CATHOLIC_PERM_PP1
+				amount = 25
+			}
+		}
+		custom_tooltip = AB_EMPTY
+		custom_tooltip = ABF_POL_COMMONWEALTH_AUTONOMY_BUFF_UNLOCK_TT
+		custom_tooltip = AB_EMPTY
+		russia_region = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		crimea_region = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		ural_region = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		lower_yik_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		custom_tooltip = AB_EMPTY
+		if = {
+			limit = {
+				has_country_flag = abf_pol_embrace_diversity_culture_halved_malus_flag
+				NOT = {
+					has_country_flag = abf_pol_polonize_rus
+				}
+			}
+			custom_tooltip = ABF_POL_CATHOLIC_DIVERSITY_YES
+			custom_tooltip = PLC_EVOLVING_IDEA_1
+			hidden_effect = {
+				set_country_flag = plc_evolved_ideas1
+				swap_free_idea_group = yes
+			}
+		}
+		else = {
+			custom_tooltip = ABF_POL_CATHOLIC_DIVERSITY_NO
+			custom_tooltip = PLC_EVOLVING_IDEA_1
+		}
+		custom_tooltip = AB_EMPTY
+		if = {
+			limit = {
+				has_country_flag = abf_pol_polonize_rus
+				NOT = {
+					has_country_flag = abf_pol_embrace_diversity_culture_halved_malus_flag
+				}
+			}
+			custom_tooltip = ABF_POL_CATHOLIC_POLONIZE_ALTAIC_YES
+			set_country_flag = abf_pol_catholic_polonized_ni_evolving_idea_1_flag
+			custom_tooltip = ABF_POL_CATHOLIC_POLONIZED_NI_EVOLVING_IDEA_1_TT 
+			hidden_effect = {
+				swap_free_idea_group = yes
+			}
+		}
+		else = {
+			custom_tooltip = ABF_POL_CATHOLIC_POLONIZE_ALTAIC_NO
+			custom_tooltip = ABF_POL_CATHOLIC_POLONIZED_NI_EVOLVING_IDEA_1_TT
+		}
+	}
+}
+
+#Promethieism
+country_event = {
+	id = abf_pol_events.6
+	title = abf_pol_events.6.t
+	desc = abf_pol_events.6.d
+	picture = SEJM_eventPicture
+	
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = abf_pol_events.6.a
+		unlock_government_reform = {
+			government_reform = abf_pol_catholic_republic_of_three_nations_reform
+		}
+		hidden_effect = {
+			add_government_reform = abf_pol_catholic_republic_of_three_nations_reform
+		}
+		custom_tooltip = AB_EMPTY
+		set_country_flag = abf_domination_ideas_unlocked_flag
+		custom_tooltip = ABF_UNLOCK_DOMINATION_IDEAS_TT
+		set_country_flag = ab_unlocked_imperialism
+		custom_tooltip = AB_UNLOCK_IMPERIALISM
+	}
+}
+
+#### Commonwealth Events ####
+
+# West Slavic Commonwealth
+country_event = {
+	id = abf_pol_events.7
+	title = abf_pol_events.7.t
+	desc = abf_pol_events.7.d
+	picture = GERMAN_UNIFICATION_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = abf_pol_events.7.a
+		custom_tooltip = LOM_PP
+		hidden_effect = {
+			add_power_projection = {
+				type = ABF_POL_CATHOLIC_PERM_PP1
+				amount = 25
+			}
+		}
+		custom_tooltip = AB_EMPTY
+		add_country_modifier = {
+			name = "boh_commonwealth"
+			duration = -1
+		}
+		custom_tooltip = ABF_POL_COMMONWEALTH_AUTONOMY_BUFF_UNLOCK_TT
+		custom_tooltip = AB_EMPTY
+		134 = {
+			if = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_permanent_claim = ROOT
+					}
+				}
+				add_permanent_claim = ROOT}
+			}
+		silesia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		neumark_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		hinter_pommern_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		carpathia_region = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+	}
+}
+
+# Burning of Arkona or Rennovation
+country_event = {
+	id = abf_pol_events.8
+	title = abf_pol_events.8.t
+	desc = abf_pol_events.8.d
+	picture = VILLAGE_BURNING_eventPicture
+	
+	is_triggered_only = yes
+	
+	major = yes
+	
+	# Burn it!
+	option = {
+		name = abf_pol_events.8.a
+		add_prestige = 25
+		4745 = {
+			add_devastation = 100
+			change_religion = ROOT
+		}
+		destroy_great_project = {
+			type = temple_of_arkona
+		}
+	}
+
+	# Convert it!
+	option = {
+		name = abf_pol_events.8.b
+		custom_tooltip = ABF_UNLOCK_CHRISTIAN_ARKONA_TT
+		hidden_effect = {
+			set_country_flag = abf_christian_arkona_unlock_flag
+			destroy_great_project = {
+				type = temple_of_arkona
+			}
+			4745 = {
+				change_culture = owner
+				change_religion = owner
+			}
+			4745 = {
+				add_great_project = {
+					type = abf_temple_of_arkona_christian
+					instant = yes
+				}
+				add_great_project_tier = {
+					type = abf_temple_of_arkona_christian
+					tier = 1
+				}
+			}
+		} 
+	}
+}
+
+#Dawn of Zapadoslavia
+country_event = {
+	id = abf_pol_events.9
+	title = abf_pol_events.9.t
+	desc = abf_pol_events.9.d
+	picture = LIBERUM_VETO_eventPicture
+	
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = abf_pol_events.9.a
+		unlock_government_reform = {
+			government_reform = abf_pol_catholic_com_zapadoslavian_commonwealth_reform
+		}
+		hidden_effect = {
+			add_government_reform = abf_pol_catholic_com_zapadoslavian_commonwealth_reform
+		}
+		custom_tooltip = AB_EMPTY
+		set_country_flag = abf_pol_interaction_cost_buff_flag
+		custom_tooltip = ABF_POL_REDUCE_COM_INTERACTIONS_COST_TT
+	}
+}
+
+#Pan-Slavism
+country_event = {
+	id = abf_pol_events.10
+	title = abf_pol_events.10.t
+	desc = abf_pol_events.10.d
+	picture = STREET_SPEECH_eventPicture
+	
+	major = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = abf_pol_events.10.a
+		add_country_modifier = {
+			name = mva_blood_faith
+			duration = -1
+		}
+		unlock_estate_privilege = {
+			estate_privilege = estate_burghers_panslavism
+		}
+		set_country_flag = ab_unlocked_imperialism
+		custom_tooltip = AB_UNLOCK_IMPERIALISM
+		russia_region = {
+			limit = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		ruthenia_region = {
+			limit = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		balkan_region = {
+			limit = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+	}
+}
+
+
+### Flavor/Misc Events #### 
+
+#Krakow University Event - Catholic
+country_event = {
+	id = abf_pol_flavor_events.1
+	title = abf_pol_flavor_events.1.t
+	desc = abf_pol_flavor_events.1.d
+	picture = CITY_DEVELOPMENT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = abf_pol_flavor_events.1.a
+		if = {
+			limit = { has_dlc = "Rule Britannia" } 
+			change_innovativeness = 3 
+			custom_tooltip = AB_EMPTY
+		}
+		else = { 
+			add_adm_power = 25 
+			add_dip_power = 25
+			custom_tooltip = AB_EMPTY
+		}
+		if = { 
+			limit = { 
+				262 = { 
+					NOT = { has_building = university } 
+				}
+			}
+			262 = { add_building = university } 
+			custom_tooltip = AB_EMPTY
+		}
+		else_if = {
+			limit = { has_dlc = "Rights of Man" } 
+			add_ruler_personality = scholar_personality
+		}
+		else = { 
+			262 = { add_base_tax = 1 } 
+		}
+		custom_tooltip = AB_EMPTY
+		custom_tooltip = ABF_POL_262_INSTITUTION_GROW_TT
+		hidden_effect = {
+			262 = { 
+				add_province_modifier = { 
+					name = abf_pol_krakow_university_modifier 
+					duration = -1
+					hidden = yes 
+				}
+			}
+		}
+	}
+}
+
+#Foreign Legion Volunteers - Catholic
+country_event = {
+	id = abf_pol_flavor_events.2
+	title = abf_pol_flavor_events.2.t
+	desc = abf_pol_flavor_events.2.d
+	picture = BATTLE_eventPicture
+	
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = abf_pol_foreign_legion_flag
+	}
+	
+	option = {
+		name = abf_pol_flavor_events.2.a
+		custom_tooltip = ABF_POL_FOREIGN_LEGION_TT
+		hidden_effect = {
+			capital_scope = {
+				for = {
+					amount = 2
+					effect = "
+						hussars_cavalry = ROOT
+					"
+				}
+			}
+			capital_scope = {
+				for = {
+					amount = 3
+					effect = "
+						streltsy_infantry = ROOT
+					"
+				}
+			}			
+			country_event = {
+				id = abf_pol_flavor_events.2
+				days = 3650
+			}
+		}
+	}
+}
+
+# Capital Event 
+country_event = {
+	id = abf_pol_flavor_events.3
+	title = abf_pol_flavor_events.3.t
+	desc = abf_pol_flavor_events.3.d
+	picture = CITY_DEVELOPMENT_eventPicture
+	is_triggered_only = yes
+	
+	option = { #Keep Capital
+		name = abf_pol_flavor_events.3.a
+		capital_scope = {
+			add_province_modifier = {
+				name = abf_pol_orthodox_new_capital_modifier
+				duration = -1
+			}
+		}	
+	}
+
+	option = { #warsaw
+		name = abf_pol_flavor_events.3.b
+
+		trigger = {
+			257 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		set_capital = 257
+		custom_tooltip = AB_EMPTY
+		257 = {
+			add_province_modifier = {
+				name = abf_pol_catholic_257_capital_mod
+				duration = -1
+			}
+		}
+	}
+
+	option = { #Krakow
+		name = abf_pol_flavor_events.3.c
+
+		trigger = {
+			262 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		set_capital = 262
+		custom_tooltip = AB_EMPTY
+		262 = {
+			add_province_modifier = {
+				name = abf_pol_catholic_262_capital_mod
+				duration = -1
+			}
+		}
+	}
+
+	option = { #Lublin
+		name = abf_pol_flavor_events.3.de
+
+		trigger = {
+			260 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		set_capital = 260
+		custom_tooltip = AB_EMPTY
+		260 = {
+			add_province_modifier = {
+				name = abf_pol_catholic_260_capital_mod
+				duration = -1
+			}
+		}
+	}
+
+	option = { #Kyiv
+		name = abf_pol_flavor_events.3.f
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ABF_POL_CATHOLIC_INTERMARIUM_PATH_TRIGGER_TT
+				has_country_flag = abf_catholic_poland_intermarium_enabled_flag
+			}
+			280 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		set_capital = 280
+		custom_tooltip = AB_EMPTY
+		280 = {
+			add_province_modifier = {
+				name = abf_pol_catholic_280_capital_mod
+				duration = -1
+			}
+		}
+	}
+
+	option = { #Prague
+		name = abf_pol_flavor_events.3.g
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ABF_POL_CATHOLIC_COMMONWEALTH_PATH_TRIGGER_TT
+				has_country_flag = abf_catholic_poland_commonwealth_enabled_flag
+			}
+			266 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		set_capital = 266
+		custom_tooltip = AB_EMPTY
+		266 = {
+			add_province_modifier = {
+				name = abf_pol_catholic_266_capital_mod
+				duration = -1
+			}
+		}
+	}
+
+	option = { #Veligrad
+		name = abf_pol_flavor_events.3.h
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ABF_POL_CATHOLIC_COMMONWEALTH_PATH_TRIGGER_TT
+				has_country_flag = abf_catholic_poland_commonwealth_enabled_flag
+			}
+			4726 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		set_capital = 4726
+		custom_tooltip = AB_EMPTY
+		4726 = {
+			add_province_modifier = {
+				name = abf_pol_catholic_4726_capital_mod
+				duration = -1
+			}
+		}
+	}
+}
+
+#Military School - War Studies Academy 
+country_event = {
+	id = abf_pol_flavor_events.4
+	title = abf_pol_flavor_events.4.t
+	desc = abf_pol_flavor_events.4.d
+	picture = MILITARISTICALLY_TALENTED_RULER_eventPicture
+	
+	
+	is_triggered_only = yes
+	
+	# Offensive 
+	option = {
+		name = abf_pol_flavor_events.4.a
+		add_ruler_modifier = {
+			name = abf_pol_catholic_offensive_doc_mod
+			duration = 7300
+		}
+		country_event = {
+			id = abf_pol_flavor_events.4
+			days = 7300
+		}
+	}
+
+	# Balanced
+	option = {
+		name = abf_pol_flavor_events.4.b
+		add_ruler_modifier = {
+			name = abf_pol_catholic_mixed_doc_mod
+			duration = 7300
+		}
+		country_event = {
+			id = abf_pol_flavor_events.4
+			days = 7300
+		}
+	}
+
+	# Defensive Doctrine 
+	option = {
+		name = abf_pol_flavor_events.4.c
+		add_ruler_modifier = {
+			name = abf_pol_catholic_defensive_doc_mod
+			duration = 7300
+		}
+		country_event = {
+			id = abf_pol_flavor_events.4
+			days = 7300
+		}
+	}
+}
+
+#Golden Liberty
+country_event = {
+	id = abf_pol_flavor_events.5
+	title = abf_pol_flavor_events.5.t
+	desc = abf_pol_flavor_events.5.d
 	picture = SEJM_eventPicture
 	
 	is_triggered_only = yes
 
 	#Accept
 	option = {
-		name = abf_pol_events.5.a
+		name = abf_pol_flavor_events.5.a
 		add_legitimacy = 25
 		custom_tooltip = AB_EMPTY
 		add_ruler_modifier = {
@@ -334,7 +1045,7 @@ country_event = {
 
 	#Reject
 	option = {
-		name = abf_pol_events.5.b
+		name = abf_pol_flavor_events.5.b
 		add_legitimacy = -50
 		custom_tooltip = AB_EMPTY
 		add_ruler_modifier = {
@@ -344,26 +1055,76 @@ country_event = {
 	}
 }
 
-#Union of Many Peoples
-country_event = {
-	id = abf_pol_events.6
-	title = abf_pol_events.6.t
-	desc = abf_pol_events.6.d
-	picture = LIBERUM_VETO_eventPicture
+country_event = { #Baltic Gold & the Gates of Kings 
+	id = abf_pol_flavor_events.6
+	title = abf_pol_flavor_events.6.t 
+	desc = abf_pol_flavor_events.6.d 
+	picture = CITY_DEVELOPMENT_eventPicture
+	is_triggered_only = yes 
 	
-	is_triggered_only = yes
-
 	option = {
-		name = abf_pol_events.6.a
-		unlock_government_reform = {
-			government_reform = abf_pol_catholic_commonwealth_of_crowns
-		}
-		hidden_effect = {
-			add_government_reform = abf_pol_catholic_commonwealth_of_crowns
+		name = abf_pol_flavor_events.6.a 
+		43 = {
+			change_culture = litvin_westslavic
+			change_religion = ROOT
+			custom_tooltip = AB_EMPTY
+			add_province_modifier = {
+				name = pol_thriving_center_of_gdansk_modifier
+				duration = -1 
+			}
+			add_base_production = 1 
+			if = { 
+				limit = { has_dlc = "Mandate of Heaven" }
+				add_prosperity = 100 
+			}
+			else = { add_base_tax = 1 }
 		}
 	}
 }
 
+country_event = { #Neva foundation
+	id = abf_pol_flavor_events.7
+	title = abf_pol_flavor_events.7.t 
+	desc = abf_pol_flavor_events.7.d 
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	trigger = {
+		has_country_flag = abf_pol_33_event_unlock_flag
+		33 = {
+			development = 25
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+	}
+
+	is_triggered_only = yes 
+	
+	option = {
+		name = abf_pol_flavor_events.7.a 
+		33 = {
+			change_province_name = "Newa"
+			rename_capital = "Nowgorod Nadlewski"
+			if = {
+				limit =  {
+					owner = {
+						has_country_flag = abf_pol_polonize_rus
+					}
+				}
+				change_culture = abf_polish_west_rosyjski
+			}
+			else = {
+				change_culture = novgorodian
+			}
+			change_religion = ROOT
+			custom_tooltip = AB_EMPTY
+			add_province_modifier = {
+				name = abf_pol_catholic_33_mod
+				duration = -1 
+			}
+		}
+		set_country_flag = est_unlocked_winterplace_project
+		custom_tooltip = EST_UNLOCK_GP
+	}
+}
 
 
 

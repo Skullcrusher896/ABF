@@ -1,0 +1,197 @@
+#### ABF Lithuania [[[
+
+## Pagan [[
+# Just Perkunas Thunder buff 
+LIT2_ideas = {
+	start = {
+		land_maintenance_modifier = -0.15
+		leader_land_manuever = 1
+	}
+	
+	bonus = {
+		leader_land_shock = 1
+	}	
+
+	trigger = {
+		OR = {
+			tag = LIT
+			tag = SMG
+			tag = YOT
+			tag = CUR
+		}
+		has_country_flag = abf_lit_pagan_evolving_idea_1_flag
+		NOT = {
+			has_country_flag = abf_lit_pagan_evolving_idea_2_flag
+		}
+	}
+	free = yes
+	
+	lit_first = {
+		shock_damage_received = -0.1
+	}
+	lit_second = {
+		fort_maintenance_modifier = -0.2
+	}
+	lit_third = {
+		prestige = 1
+	}
+	lit_fourth = {
+		same_culture_advisor_cost = -0.15
+		relation_with_same_culture_group = 10
+	}
+	lit_fifth = {
+		global_unrest = -1
+	}
+	lit_sixth2  = {
+		shock_damage = 0.1
+		fire_damage = 0.10
+	}
+	lit_seventh = {
+		trade_efficiency = 0.1
+		global_prosperity_growth = 0.1
+	}
+}
+
+# Just Tribal Union buff 
+LIT3_ideas = {
+	start = {
+		land_maintenance_modifier = -0.15
+		leader_land_manuever = 1
+	}
+	
+	bonus = {
+		leader_land_shock = 1
+	}	
+
+	trigger = {
+		OR = {
+			tag = LIT
+			tag = SMG
+			tag = YOT
+			tag = CUR
+		}
+		has_country_flag = abf_lit_pagan_evolving_idea_2_flag
+		NOT = {
+			has_country_flag = abf_lit_pagan_evolving_idea_1_flag
+		}
+	}
+	free = yes
+	
+	lit_first = {
+		shock_damage_received = -0.1
+	}
+	lit_second = {
+		fort_maintenance_modifier = -0.2
+	}
+	lit_third = {
+		prestige = 1
+	}
+	lit_fourth = {
+		same_culture_advisor_cost = -0.15
+		relation_with_same_culture_group = 10
+	}
+	lit_fifth2 = {
+		global_unrest = -2
+	}
+	lit_sixth  = {
+		shock_damage = 0.1
+	}
+	lit_seventh = {
+		trade_efficiency = 0.1
+		global_prosperity_growth = 0.1
+	}
+}
+
+# Both base Lithunian Buffs 
+LIT4_ideas = {
+	start = {
+		land_maintenance_modifier = -0.15
+		leader_land_manuever = 1
+	}
+	
+	bonus = {
+		leader_land_shock = 1
+	}	
+
+	trigger = {
+		OR = {
+			tag = LIT
+			tag = SMG
+			tag = YOT
+			tag = CUR
+		}
+		has_country_flag = abf_lit_pagan_evolving_idea_2_flag
+		has_country_flag = abf_lit_pagan_evolving_idea_1_flag
+	}
+	free = yes
+	
+	lit_first = {
+		shock_damage_received = -0.1
+	}
+	lit_second = {
+		fort_maintenance_modifier = -0.2
+	}
+	lit_third = {
+		prestige = 1
+	}
+	lit_fourth = {
+		same_culture_advisor_cost = -0.15
+		relation_with_same_culture_group = 10
+	}
+	lit_fifth2 = {
+		global_unrest = -2
+	}
+	lit_sixth2  = {
+		shock_damage = 0.1
+		fire_damage = 0.10
+	}
+	lit_seventh = {
+		trade_efficiency = 0.1
+		global_prosperity_growth = 0.1
+	}
+}
+
+# Baltia Buff
+BLT2_ideas = {
+	start = {
+		land_morale = 0.15
+		war_exhaustion = -0.05
+	}
+	
+	bonus = {
+		global_manpower_modifier = 0.2
+	}
+	
+	trigger = {
+		tag = BLT
+		has_country_flag = abf_lit_pagan_baltia_evolving_idea_1
+	}
+	free = yes		
+	
+	blt_first = {
+		leader_land_shock = 1
+	}
+	blt_second = {
+		global_prov_trade_power_modifier = 0.2
+	}
+	blt_third2 = {
+		global_missionary_strength = 0.02
+		extra_manpower_at_religious_war = yes
+	}
+	blt_fourth = {
+		galley_power = 0.15
+	}
+	blt_fifth = {
+		merchants = 1
+		trade_efficiency = 0.15
+	}
+	blt_sixth = {
+		global_unrest = -2
+	}
+	blt_seventh = {
+		shock_damage = 0.15
+	}
+}
+## ]]
+
+#### ]]]]

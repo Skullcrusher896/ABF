@@ -36,7 +36,7 @@
 ### EASTERN EUROPE ###
 
 #----Ruthenian/Russian Generic---#
- ABF_UKR_COSSACK_CULTURE_SPREAD_TT: "§YRuthenian Cossack§! cultures will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YPontic Steppe§! and §YUral§! regions."
+ ABF_UKR_COSSACK_CULTURE_SPREAD_TT: "The §YChernomoriya§!, §YDontsi§!, and §YPovolzyhe§! cultures will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YPontic Steppe§! and §YUral§! regions."
  ABF_KHARBINSKIYE_COSSACK_CULTURE_TT: "§YKharbinskiye§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YManchuria§! region."
  ABF_NAGAYBAK_CULTURE_SPREAD_TT: "§YNagaybak§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces of  §YKazakh§! and §YKyrgzy§! culture."
  ABF_MALORUSSIAN_COSSACK_CULTURE_SPREAD_TT: "§YMalorossian§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YBaltic§! region."
@@ -63,8 +63,13 @@
 ### WESTERN SLAVS ###
 
 #----Poland/Catholic---#
- ABF_POL_POLONIZE_RUS_SPREAD_TT: "New §YPolonized§! cultures will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! §YEast Slavic§!, §YTartar§!, §YAltatic§!, and §YEvenki§! provinces."
+ ABF_POL_POLONIZE_RUTHENIA_SPREAD_TT: "§YKresy§!, §YGente Ruthenus§!, and §YRosyjski§! cultures will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! or §Yfreely religious§! provinces in the §YRuthenia§!, §YRussia§!, and §YPontic Steppe§! regions.\n\nNew §Yconditional§! rewards will be §Grevealed§! for certain missions that allow the @POL §RPolonization§! of specific newly conquered culture groups."
+ ABF_POL_POLONIZE_RUS_SPREAD_TT: "New §YPolonized§! cultures will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! §YEast Slavic§!, §YTartar§!, §YAltaic§!, and §YEvenki§! provinces."
+ ABF_POL_WEST_LIPKOWIE_SPREAD_TT: "§YLipkowie§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces of the §YTatar§! culture group."
+ ABF_WEST_SLAVIC_NAGAIBAK_CULTURE_SPREAD_TT: "§YNagaibak§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces of the §YAltaic§! culture group."
+ ABF_WEST_SLAVIC_HABRINER_SPREAD_TT: "§YHabriner§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YManchuria§! region."
  ABF_LITVIN_CULTURE_SPREAD_TT: "§YLitvin§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YBaltic§! region."
+ ABF_UNITE_WEST_SLAVIC_CG_TT: "Every province in the §YWest Slavic§! culture group will §Gadopt§! the new §YZapadoslavian§! culture."
 #--------------------------------------------------------------------------------------------------------------------#
 
 #----Wendia---#
@@ -76,6 +81,8 @@
  ABF_BALTIC_MILOGRAD_CULTURE_SPREAD_TT: "§YMilograd§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YRuthenia§! region."
  ABF_BALTIC_DNEPRDVINA_CULTURE_SPREAD_TT: "§YDnepr-Dvina§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YRussia§! region."
  ABF_BALTIC_KRIEVZEME_CULTURE_SPREAD_TT: "All provinces in the §YBaltic§! culture group within the §YBaltic§! region will be shifted to §YKrievi§!.\n\n§YKrievi§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YPontic Steppe§! and §YUral§! regions."
+ ABF_BALTIC_ZUVEDAI_CULTURE_SPREAD_TT: "§YZuvedai§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YBritish Isles§! region."
+ ABF_BALTIC_BALTOSCANDIANS_CULTURE_SPREAD_TT: "§YBaltoscandian§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! or §YReconciliated Pagan§! provinces in the §YBaltic§! and §YScandinavian§! regions.\n\n§YBaltoscandian§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YFinnic§! culture group."
 #--------------------------------------------------------------------------------------------------------------------#
 
 ### SOUTHERN SLAVS ###
@@ -89,7 +96,7 @@
  ABF_GER_WEICHSELDEUTSCHE_SPREAD_TT: "§YWeichseldeutsche§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YPoland§! region."
  ABF_GER_JUGOSLAWIENSCHWABEN_SPREAD_TT: "§YJugoslawienschwaben§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YBalkan§! region."
  ABF_GER_GEN_RUTHENIAN_CULTURES_SPREAD_TT: "§YWolhynian§! and §YRusslanddeutsch§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YRuthenia§! and §YRussia§! regions respectively." 
- ABF_GER_GEN_STEPPE_CULTURES_SPREAD_TT: "§YSchwarzmeerdeutsch§! and §YWolgadeutsch§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YPontic Steppe§! and §YUral§! regions respectively.""
+ ABF_GER_GEN_STEPPE_CULTURES_SPREAD_TT: "§YSchwarzmeerdeutsch§! and §YWolgadeutsch§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YPontic Steppe§! and §YUral§! regions respectively."
  ABF_GER_CARPATHIAN_COMBINED_SPREAD_TT: "§YDonauschwaben§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YTransdanubia§!, §YCentral Hungary§!, and §YAföld§! areas.\n\nAdditionally, §YMantaken§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YNorth Transylvania§! and §YSouth Transylvania§! areas."
  ABF_GER_OSTSIEDLUNG: "§YMarkish§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YWendia§! region.\n\n§YPrussian§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in §YPomerelia§! and §YPruthenia§! areas."
  ABF_GERMANIZE_SLAVS_CULTURE_SPREAD_TT: "§YEast Germanic§! settler cultures will will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces in the §YCarpathia§!, §YBalkan§!, §YPoland§!, §YRuthenia§!, §YRussia§!, §YPontic Steppe§!, and §YUral§! regions."
@@ -121,13 +128,13 @@
 ### EASTERN EUROPE ###
 
 #----Ruthenian/Russian---#
- ABF_ACCESS_MAG_STABLES_TT: "§GAllows§! us use to and upgrade the §YGreat Stables of Szeged§! Great Project"
- ABF_10_COSSACKS_TT: "10 §OCossack§! regiments will spawn in our capital!"
- ABF_COSSACK_GENERAL_LOYALTY_TT: "Recruiting a §YGeneral§! now grants §G+2.50%§! §Y[Root.GetCossacksName]§! loyalty."
+ ABF_ACCESS_MAG_STABLES_TT: "§GAllows§! us use to and upgrade the §YGreat Stables of Szeged§! Great Project."
+ ABF_10_COSSACKS_TT: "Ten §OCossack§! regiments will spawn in §Y[Root.Capital.GetName]§!."
+ ABF_COSSACK_GENERAL_LOYALTY_TT: "Recruiting a §YGeneral§! now grants §G+2.50%§! §Y[Root.GetCossacksName]§! Loyalty."
 #--------------------------------------------------------------------------------------------------------------------#
 
 #----Poles---#
- ABF_POL_UNIFY_POLISH_EAST_SLAVIC_TT: "Unifies §YPolan§!, §YLendian§!, §YVistulan§!, and §YMazovian§! into the §YEast Slavic Lendish§! culture\n"
+ ABF_POL_UNIFY_POLISH_EAST_SLAVIC_TT: "Unifies §YPolan§!, §YLendian§!, §YVistulan§!, and §YMazovian§! into the §YEast Slavic Lendish§! culture"
 #--------------------------------------------------------------------------------------------------------------------#
 
 #----Moravia---#
@@ -141,16 +148,17 @@
 #--------------------------------------------------------------------------------------------------------------------#
 
 #----Lithuania/Litvinia---#
- ABF_EAST_SLAV_PRIMARY_YES: "£yes£ If we complete this mission while our Primary Culture is part of the §YEast Slavic§! culture group, we will receive:"
- ABF_EAST_SLAV_PRIMARY_NO: "£no£ If we complete this mission while our Primary Culture is part of the §YEast Slavic§! culture group, we will receive:"
- ABF_OTHER_THAN_EAST_SLAV_PRIMARY_YES: "£yes£ If we complete this mission while our Primary Culture is §RNOT§! part of the §YEast Slavic§! culture group, we will receive:"
- ABF_OTHER_THAN_EAST_SLAV_PRIMARY_NO: "£no£ If we complete this mission while our Primary Culture is §RNOT§! part of the §YEast Slavic§! culture group, we will receive:"
+ ABF_VYTSIAN_CULTURES_SHIFT_TT: "We will join the §YWest Slavic§! Culture Group.\n\n§YVystian§! will §Gnaturally spread§! throughout our §Y[Root.Religion.GetName]§! provinces of §YBaltic§! culture."
+#  ABF_EAST_SLAV_PRIMARY_YES: "£yes£ If we complete this mission while our Primary Culture is part of the §YEast Slavic§! culture group, we will receive:"
+#  ABF_EAST_SLAV_PRIMARY_NO: "£no£ If we complete this mission while our Primary Culture is part of the §YEast Slavic§! culture group, we will receive:"
+#  ABF_OTHER_THAN_EAST_SLAV_PRIMARY_YES: "£yes£ If we complete this mission while our Primary Culture is §RNOT§! part of the §YEast Slavic§! culture group, we will receive:"
+#  ABF_OTHER_THAN_EAST_SLAV_PRIMARY_NO: "£no£ If we complete this mission while our Primary Culture is §RNOT§! part of the §YEast Slavic§! culture group, we will receive:"
 #--------------------------------------------------------------------------------------------------------------------#
 
 ### Western Europe ###
 
 #----Scand/Nordic---#
- ABF_SWE_PALADINS_TT: "§GAllows§! the recruitment of §TPaladin§! regiments.\nYou can have up to §Y10§! §TPaladins§! at the same time."
+ ABF_SWE_PALADINS_TT: "§GAllows§! the recruitment of §TPaladin§! regiments.\nYou can have up to 10 §TPaladins§! at the same time."
  ABF_SWE_FIN_MERC_COMPANY_TRIGGER: "Owns at least §Y5§! provinces of §YFinnish§! culture with a §YManpower§! or §YForcelimit§! building"
 #--------------------------------------------------------------------------------------------------------------------#
 
@@ -206,43 +214,58 @@
 #####--TOOLTIPS--##### [[[
 
 #----GENERIC---#
-ABF_GRANTED_CLERGY_LAND_RIGHTS_REWARD_YES: "£yes£ If we have granted the '§Y[Root.GetClergyName] Land Rights§!' Estate Privilege, we will gain:"
-ABF_GRANTED_CLERGY_LAND_RIGHTS_REWARD_NO: "£no£ If we have granted the '§Y[Root.GetClergyName] Land Rights§!' Estate Privilege, we will gain:"
-ABF_5_COSSACKS: "Five §OCossack Regiments§! will spawn in §Y[Root.Capital.GetName]§!."
-ABF_FROM_LIVESTOCK: "from §YLivestock§! provinces"
-ABF_IRON_PROVINCES: "Every owned and conquered province producing §YIron§! will receive:"
-ABF_COPPER_PROVINCES: "Every owned and conquered province producing §YCopper§! will receive:"
-ABF_CLOTH_PROVINCES: "Every owned and conquered province producing §YCloth§! will receive:"
-ABF_SALT_PROVINCES: "Every owned and conquered province producing §YSalt§! will receive:"
-ABF_WOOL_PROVINCES: "Every owned and conquered province producing §YWool§! will receive:"
-ABF_HAS_150_REFORM_PROGRESS_YES: "£yes£ If we complete this mission while having §Y150§! Reform Progress, we will receive:"
-ABF_HAS_150_REFORM_PROGRESS_NO: "£no£ If we complete this mission while having §Y150§! Reform Progress, we will receive:"
-ABF_INCOME_FROM_LIVESTOCK_PRODUCTION: "from Tax and Production buildings in provinces producing §YLivestock§!."
-ABF_CHRISTIAN_YES: "£yes£ If we complete this mission while we are in the §YChristian§! Religious Group, we will also receive:"
-ABF_CHRISTIAN_NO: "£no£ If we complete this mission while we are in the §YChristian§! Religious Group, we will also receive:"
-ABF_SCALING_ADM_ADVISOR_BUFF_TT: "§YAdministrative§! advisors gain the following scaling modifier: §G-2.0%§! Development Cost"
-ABF_PATRAONGE_ARTS_SPLENDOR_BUFF_TT: "The §YPatronage of the Arts§! [Root.GetBurghersName] Estate Privilege no longer grants §R-5.0%§! National Tax Modifier and now also grants us an additional §G+1.0§! Monthly Splendor."
+ABF_GRANTED_CLERGY_LAND_RIGHTS_REWARD_YES: "£yes£ If we complete this mission while we have granted the '§Y[Root.GetClergyName] Land Rights§!' Estate Privilege, we will receive:"
+ABF_GRANTED_CLERGY_LAND_RIGHTS_REWARD_NO: "£no£ If we complete this mission while we have granted the '§Y[Root.GetClergyName] Land Rights§!' Estate Privilege, we will receive:"
+ABF_5_COSSACKS: "Five §OCossack§! regiments will spawn in §Y[Root.Capital.GetName]§!."
+ABF_FROM_LIVESTOCK: "from §YLivestock§! producing provinces"
+ABF_FROM_FISH_PRODUCTION_INCOME_TRIGGER_TT: "from §YFish§! producing provinces"
+ABF_IRON_PROVINCES: "Every owned province that produces §YIron§! will receive:"
+ABF_COPPER_PROVINCES: "Every owned province that produces §YCopper§! will receive:"
+ABF_CLOTH_PROVINCES: "Every owned province that produces §YCloth§! will receive:"
+ABF_SALT_PROVINCES: "Every owned province that produces §YSalt§! will receive:"
+ABF_WOOL_PROVINCES: "Every owned province that produces §YWool§! will receive:"
+ABF_HAS_150_REFORM_PROGRESS_YES: "£yes£ If we complete this mission while we have §G150§! Government Reform Progress, we will also receive:"
+ABF_HAS_150_REFORM_PROGRESS_NO: "£no£ If we complete this mission while we have §YG50§! Government Reform Progress, we will also receive:"
+ABF_INCOME_FROM_LIVESTOCK_PRODUCTION: "from §YTax§! and §YProduction§! buildings in §YLivestock§! producing provinces."
+ABF_CHRISTIAN_YES: "£yes£ If we complete this mission while we we are §YChristian§!, we will also receive:"
+ABF_CHRISTIAN_NO: "£no£ If we complete this mission while we are §YChristian§!, we will also receive:"
+ABF_PATRAONGE_ARTS_SPLENDOR_BUFF_TT: "The '§YPatronage of the Arts§!' [Root.GetBurghersName] Estate Privilege no longer grants §R-5.0%§! National Tax Modifier and now also grants us an additional §G+1.0§! Monthly Splendor."
 ABF_EURO_TECH_YES: "£yes£ If we complete this mission while allied to any country in the §YWestern§! or §YEastern§! Technology Groups, we will receive:"
 ABF_EURO_TECH_NO: "£no£ If we complete this mission while allied to any country in the §YWestern§! or §YEastern§! Technology Groups, we will receive:"
-ABF_CHINESE_TECH_YES: "£yes£ If we complete this mission while allied to any country in the §YChinese§! Technology Groups, we will receive:"
-ABF_CHINESE_TECH_NO: "£no£ If we complete this mission while allied to any country in the §YChinese§! Technology Groups, we will receive:"
+ABF_CHINESE_TECH_YES: "£yes£ If we complete this mission while allied to any country in the §YChinese§! Technology Group, we will receive:"
+ABF_CHINESE_TECH_NO: "£no£ If we complete this mission while allied to any country in the §YChinese§! Technology Group, we will receive:"
 ABF_MUSLIM_TECH_YES: "£yes£ If we complete this mission while allied to any country in the §YMuslim§! or §YAnatolian§! Technology Groups, we will receive:"
 ABF_MUSLIM_TECH_NO: "£no£ If we complete this mission while allied to any country in the §YMuslim§! or §YAnatolian§! Technology Groups, we will receive:"
 ABF_MNG_DEV_PER_ADM_ADVISOR_TT: "§YAdministrative§! advisors gain the following scaling modifier: §G-2.0%§! Development Cost"
 ABF_35_INNO_YES: "£yes£ If we complete this mission while we have at least §G35§! Innovativeness, we will also receive:"
 ABF_35_INNO_NO: "£no£ If we complete this mission while we have at least §G35§! Innovativeness, we will also receive:"
-ABF_WIN_BATTLE_FIRE_DAMAGE_RECEIVED_BUFF_TT: "Winning battles grants §G-10.0%§! Fire Damaged Received for §Y1§! month"
-ABF_SIBERIAN_FRONTIER_BOOST_TT: "§YSiberian Frontiers§! now gain §G1§! bonus £adm£, £dip£, and £mil£ development when finished."
-ABF_INSTIUTION_EMBRACE_APC_INNO_TT: "Embracing a new institution grants §G-2.0%§! All Powers Cost and §G+0.25§! Yearly Innovatiness Gain for §Y5§! years."
+ABF_WIN_BATTLE_FIRE_DAMAGE_RECEIVED_BUFF_TT: "Winning battles grants §G-10.0%§! Fire Damaged Received for §Y1§! month."
+ABF_SIBERIAN_FRONTIER_BOOST_TT: "§YSiberian Frontiers§! now gain §G1§! bonus £allmana£ Development when finished."
+ABF_INSTIUTION_EMBRACE_APC_INNO_TT: "Embracing a new Institution grants §G-2.0%§! All Powers Cost and §G+0.25§! Yearly Innovatiness Gain for §Y5§! years."
+ABF_CONVERT_MANPOWER_BUFF_TT: "Converting provinces to the §YTrue Faith§! grants us §G+350§! £icon_manpower£"
+ABF_BUILDING_MIL_GRANTS_DEV_TT: "Building §YManpower§! or §YForcelimit§! buildings now grants §G1§! bonus £mil£ Development."
+ABF_UNLOCK_SICH_GP_TT: "§GAllows§! us to use and upgrade the @ZAZ §YZaporozhian Sich§! Great Project"
+ABF_ENABLE_RUS_GP_FLAG_TT: "§GAllows§! us to use and upgrade all @UKR §MRuthenian§! Great Projects."
+ABF_UNLOCK_CRUSADER_ORDERS_TT: "§GUnlocks§! access to the  §YOrder of the Holy Sepulchre§!, §YOrder of Saint Lazarus§!, and §YKnights Templar§! Holy Orders"
+ABF_UKKO_GP_UNLOCK_TT: "§GAllows§! us to use and upgrade @SMI §YShrine of Ukko§! Great Project"
+ABF_35_CHRISTIAN_BATTLE_WIN: "Has won at least §Y([Root.ABF_num_of_won_battles_against_christians.GetValue]/35)§! battles against §YChristian§! countries."
+ABF_GENERAL_UNLOCK_LAVRA_TT: "§YKyiv Pechersk Lavra§! great project will be converted into a §Y[Root.Religion.GetName]§! Church, allowing us to use and upgrade it."
+ABF_CONVERT_PROVINCE_TO_TRUE_FAITH_TT: "The religion in §Y[280.GetName]§! will be converted to the §YTrue Faith§!."
+ABF_25_GRAIN_TRADE_SHARE_YES:  "£yes£ If we complete this mission while we control §G20.0%§! of the World's §YGrain§! market, we will also receive:"
+ABF_25_GRAIN_TRADE_SHARE_NO: "£no£ If we complete this mission while we control §G20.0%§! of the World's §YGrain§! market, we will also receive:"
+ABF_TRAKAI_TIER2_YES: "£yes£ If we complete this mission while we own the §YTrakai Castle§! Great Project and it is at least the §YSignificant§! level, we will also receive:"
+ABF_TRAKAI_TIER2_NO: "£no£ If we complete this mission while we own the §YTrakai Castle§! Great Project and it is at least the §YSignificant§! level, we will also receive:"
+ABF_COSSACK_LOYALTY_BONUS_TT: "Winning battles while we have at least §Y20§! §OCossack§! regiments in the §YArmy§! now grants §G+3.0%§! [Root.GetCossacksName] Loyalty."
+ABF_DEV_SLAVIC_PROVINCES_BUFF_TT: "Developing any §YSlavic§! culture province now has a §G10.0%§! chance to grant §G1§! bonus £allmana£ Development"
 #----------#
 
 #----GEN. INDIA---#
-ABF_RAJPUT_REGIMENTS_PRIVILEGE_BUFF_TT: "The '§YEstablish the Rajput Regiments§!' [Root.GetRajputsName] Estate Privilege no longer grants §R-5§! Max Absolutism and now also grants an additional §G+15.0%§! Rajput Force Limit Fraction."
+ABF_RAJPUT_REGIMENTS_PRIVILEGE_BUFF_TT: "The '§YEstablish the [Root.GetRajputsName] Regiments§!' Estate Privilege no longer grants §R-5§! Max Absolutism and now grants us an additional §G+15.0%§! Rajput Force Limit Fraction."
 #----------#
 
 #----On Actions---#
-ABF_GENERALS_GIVE_LOYALTY_TT: "Recruiting a General now grants §G+2.50%§! §YNoblility§! Loyalty."
-ABF_WIN_BARRAGE_10_TT: "Ordering an artillery barrage has a §G10.0%§! chance to instantly win a siege."
+ABF_GENERALS_GIVE_LOYALTY_TT: "Recruiting a General now grants §G+2.50%§! §Y[Root.GetNobilityName]§! Loyalty."
+ABF_WIN_BARRAGE_10_TT: "Ordering a §YBarrage§! has a §G10.0%§! chance to §Ginstantly§! win a siege."
 #----------#
 
 #----MERCS---#
@@ -259,8 +282,8 @@ ABF_UNLOCK_TUPCHI_REG_ARTILLERY_TT: "§GUnlocks§! the '§YTofangchi Regiments§
 #####--MONUMENTS--##### [[[
 
 #---Zun---#
-ABF_ZUN_sahar_bahar: "Sah Bahar - Temple of the King"
-ABF_ZUN_mulasthana: "Mulasthana - The City Of Gold"
+ABF_ZUN_sahar_bahar: "Sah Bahar: Temple of the King"
+ABF_ZUN_mulasthana: "Mulasthana: The City of Gold"
 #-----------------#
 
 #--Tocharia--#
@@ -269,31 +292,59 @@ ABF_chashma_i_shir: "Chashma-i-Shir"
 ABF_temple_of_mathura_buddhist_hindu: "The Great Temple of Mathura"
 ABF_temple_of_mathura_christian: "The Great Cathedral of Mathura"
 ABF_temple_of_mathura_zoroastrianism: "The Great Fire Temple of Mathura"
-ABF_kizil_caves: "Kizil Caves - The Thousand Red Houses"
+ABF_kizil_caves: "Kizil Caves: The Thousand Red Houses"
 #----------#
 
 #--HTM--#
-ABF_nova_sich: "Nova Sich - Seat of The Council"
+ABF_nova_sich: "Nova Sich: Seat of the Council"
 ABF_HETMANATE_GP_TRIGGER_TT: "Has enacted Government Reform §YCossack Hetmanate§!"
 #----------#
 
 #--General--#
-ABF_UNLOCK_NIDAROS_GP_TT: "§GAllows§! us to upgrade and the use the §YShipyard of Nidaros§! Great Project"
+ABF_UNLOCK_NIDAROS_GP_TT: "§GAllows§! us to upgrade and the use the @NOR §YShipyard of Nidaros§! Great Project."
+abf_temple_of_arkona_christian: "Cathedral of Arkona"
+ABF_UNLOCK_CHRISTIAN_ARKONA_TT: "The §YTemple of Arkona§! Great Project will be §Gconverted§! into a §YChristian§! Cathedral, allowing us to use and upgrade it."
+ABF_25_MANU_WORKSHOP_GAIN_TT: "Gain §G+25§! Ducats per §YProduction§! building built and §G+50§! Ducats per §YManufactory§! building built throughout our owned provinces."
 #----------#
 ##### [[[
     
 #####--Government Mechanics/Attributes--#####
 
 #--No Chinese culture debuff--#
-mechanic_abf_chinese_culture_assimilation_yes: "Every owned or conquered province in the §YChinese§! culture group that folllows the §YState§! religion or any §YHarmonized§! faith will have their §Runaccepted§! culture modifiers §Gnegated§!"
+mechanic_abf_chinese_culture_assimilation_yes: "Every owned province in the §YChinese§! culture group that folllows the §YTrue Faith§! or any §YHarmonized§! religion will have their §Runaccepted§! culture malus §Gnegated§!"
 #-------------------#
 
 #--Halved Banner Corruption Malus--#
-mechanic_abf_banners_corrupt_halved_yes: "The Corruption §Rmalus§! from raising §YBanners§! is now §Ghalved§!"
+mechanic_abf_banners_corrupt_halved_yes: "§GHalved§! corruption §Rmalus§! from raising §YBanner§!."
+#-------------------#
+
+#--Recruiting Generals Gives Reform Progress--#
+mechanic_abf_generals_give_reform_yes: "Recruiting a §YGeneral§! now grants §G+10§! Government Reform Progress."
 #-------------------#
 
 #--Thriving Cities--#
-mechanic_thriving_cities_modifier_yes: "Every owned province with §Y25§! or more development gets the following bonuses:\nLocal Prosperity Growth: §G+0.25§!\nLocal Production Efficiency: §G+25.0%§!\nLocal Tax Modifier: §G+25.0%§!\nLocal Province Governing Cost: §G-25.0%§!"
+mechanic_thriving_cities_modifier_yes: "Every owned province with §Y25§! or more Development now gains the following modififers:\nLocal Prosperity Growth: §G+0.25§!\nLocal Production Efficiency: §G+25.0%§!\nLocal Tax Modifier: §G+25.0%§!\nLocal Province Governing Cost: §G-25.0%§!"
+#-------------------#
+##### [[[
+
+#####--ABF Mission Preview Tooltips--#####
+
+#--Catholic Poland--#
+abf_catholic_intermarium_branch_preview_tt: "Preview the @PLC §OIntermarine§! Branch"
+abf_catholic_commonwealth_branch_preview_tt: "Preview the @BCM §OZapadoslavian Commonwealth§! Branch"
+abf_catholic_poland_intermarium_path: "@PLC Dreams of Intermarium"
+abf_catholic_poland_commonwealth_path: "@BCM Zapadoslavian Unity"
+ABF_CATHOLIC_POLAND_BRANCHING_MISSIONS_UNLOCK_TT: "Reveal the '§YPreview Branching Missions§!' buttons, allowing us to select either the @PLC §OIntermarine§! branch or the @BCM §OZapadoslavian Commonwealth§! branch of the mission tree."
+#-------------------#
+
+#--Tocharia--#
+abf_tcr_india_path_tt: "@BHA Kushan Legacy"
+abf_tcr_india_persia_tt: "@PER Greco-Persian Roots"
+abf_tcr_china_path_tt: "@CLE Sino-Yuezhi Divine Right"
+abf_tcr_india_branch_preview_tt: "Preview the the @BHA §OKushan§! Branch"
+abf_tcr_persia_branch_preview_tt: "Preview the @PER §OGreco-Persian§! Branch"
+abf_tcr_china_branch_preview_tt: "Preview the @CLE §OSino-Yuezhi§! Branch"
+ABF_TCR_BRANCHING_MISSIONS_UNLOCK_TT: "Reveal the '§YPreview Branching Missions§!' buttons, allowing us to select either the @BHA §OKushan§!, @PER §OGreco-Persian§!, or the @CLE §OSino-Yuezhi§! branch of the mission tree."
 #-------------------#
 ##### [[[
 

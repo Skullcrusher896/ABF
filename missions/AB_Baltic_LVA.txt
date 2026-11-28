@@ -905,15 +905,15 @@ lva_missions_2 = {
 
 		provinces_to_highlight = {
 			NOT = {
-				culture = latvian
+				culture = ROOT
 			}
 			country_or_non_sovereign_subject_holds = ROOT
 		}
 
 		trigger = {
-			primary_culture = latvian
+			primary_culture = ROOT
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				culture = latvian
+				culture = ROOT
 				value = 6
 			}
 		}
@@ -925,8 +925,8 @@ lva_missions_2 = {
 			set_country_flag = nci_speed_up_cultures
 			custom_tooltip = NCI_SPEED_UP
 			custom_tooltip = AB_EMPTY
-			custom_tooltip = LVA_CULTURE_CONVERT
-			set_country_flag = lva_culture_convert
+			custom_tooltip = ABF_LVA_CULTURE_CONVERT_TT
+			set_country_flag = abf_lva_culture_convert_flag
 		}
 	}
 
@@ -1297,7 +1297,7 @@ lva_missions_2 = {
 
 		trigger = {
 			num_of_owned_provinces_with = {
-				value = 5
+				value = 3
 				has_terrain = marsh
 				development = 8
 			}
@@ -2525,11 +2525,11 @@ lva_missions_3 = {
 		}
 		provinces_to_highlight = {
 			owned_by = ROOT
-			culture = ROOT
+			culture_group = ROOT
 
 		}
 		trigger = {
-			primary_culture = latvian
+			culture_group = baltic
 			development_in_provinces = {
 				value = 200
 				culture = ROOT
@@ -2537,30 +2537,31 @@ lva_missions_3 = {
 			employed_advisor = {
 				category = ADM
 				religion = ROOT
-				culture = latvian
+				culture = ROOT
 				skill = 3
 			}
 			employed_advisor = {
 				category = DIP
 				religion = ROOT
-				culture = latvian
+				culture = ROOT
 				skill = 3
 			}
 			employed_advisor = {
 				category = MIL
 				religion = ROOT
-				culture = latvian
+				culture = ROOT
 				skill = 3
 			}
 
 		}
 		effect = {
 			change_government_reform_progress = 100
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = lva_national_revival
 				duration = -1
 			}
-			custom_tooltip = LVA_TAX_DEV
+			custom_tooltip = ABF_LVA_TAX_DEV_TT
 			hidden_effect = {
 				for = {
 					amount = 10
@@ -3066,9 +3067,6 @@ lva_missions_4 = {
 
 		}
 		effect = {
-			custom_tooltip = ab_unlock_steppe_warriors_privilege
-            set_country_flag = ab_mnk_steppe_warriors
-			custom_tooltip = AB_EMPTY
 			central_asia_region = {
 				limit = {
 					owned_by = ROOT
@@ -3085,6 +3083,22 @@ lva_missions_4 = {
 						region = central_asia_region
 					}
 					add_local_autonomy = -25
+				}
+			}
+			custom_tooltip = AB_EMPTY
+			custom_tooltip = ab_unlock_steppe_warriors_privilege
+            set_country_flag = ab_mnk_steppe_warriors
+			hidden_effect = {
+				for = {
+					amount = 10
+					effect = "
+						random_owned_province = {
+							limit = {
+								has_terrain = steppe
+							}
+							add_base_manpower = 10
+						}
+					"
 				}
 			}
 		}
@@ -3250,7 +3264,7 @@ lva_missions_4 = {
 			custom_trigger_tooltip = {
 				tooltip = ABF_LVA_20_CHRISTIAN_BATTLE_WIN
 				check_variable = {
-					which = num_of_won_battles_against_christians
+					which = ABF_num_of_won_battles_against_christians
 					value = 20
 				}
 			}
@@ -3278,14 +3292,15 @@ lva_missions_5 = {
 		position = 1
 		required_missions = { }
 		provinces_to_highlight = { }
+		
 		trigger = {
 			OR = {
 				navy_size = 15
 				num_of_galley = 8
 			}
 			navy_size = RIG
-
 		}
+
 		effect = {
 			add_sailors = 350
 			custom_tooltip = AB_EMPTY
@@ -3609,7 +3624,6 @@ lva_missions_5 = {
 					"
 				}
 			}
-
 		}
 	}
 
@@ -3766,6 +3780,26 @@ lva_missions_5 = {
 				name = prr_bane_of_the_empire
 				duration = -1
 			}
+			set_country_flag = prr_baltogerman_culture
+			custom_tooltip = PRR_SPAWN_BALTO_GERMANIC
+			hidden_effect = {
+				random_province = {
+					limit = {
+						OR = {
+							owned_by = ROOT
+							owned_by_subject_of = ROOT
+						}
+						culture_group = germanic
+						region = north_german_region
+						any_neighbor_province = {
+							culture_group = baltic
+						}
+						religion = ROOT
+					}
+					change_culture = Balto-German
+				}
+			}
+			custom_tooltip = AB_EMPTY
 			set_country_flag = rmg_winning_war_ae
 			custom_tooltip = RMG_WINNING_WAR_REDUCE_AE
 		}
@@ -3837,6 +3871,16 @@ lva_missions_5 = {
 			custom_tooltip = ABF_TCR_TEMPLE_UNREST_BUFF_TT
 			custom_tooltip = LVA_PROVINCE_FLIP
 			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						has_tax_building_trigger = yes
+						religion = ROOT
+					}
+					add_province_modifier = {
+						name = ABF_tcr_temple_unrest_mod
+						duration = -1
+					}
+				}
 				add_church_power = 50
 				for = {
 					amount = 10
@@ -3860,6 +3904,7 @@ lva_missions_5 = {
 		required_missions = {
 			lva_thunderer lva_reform_the_faith
 		}
+		
 		provinces_to_highlight = { }
 		trigger = {
 			OR = {

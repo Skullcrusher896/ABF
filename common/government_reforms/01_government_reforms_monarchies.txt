@@ -2504,7 +2504,7 @@ tsardom = {
 			AND = {
 				religion = catholic
 				OR = {
-					mission_completed = litc_rex_rusiae
+					# mission_completed = litc_rex_rusiae - # Removed by ABF, replaced by custom gov reform
 					tag = UKR
 				}
 			}
@@ -6462,7 +6462,6 @@ states_general_reform = {
 		is_emperor = no
 		# AB [[[
 		NOT = { has_reform = nicene_stratocracy }
-		NOT = { has_reform = andalusian_caliphate }
 		NOT = { has_reform = reformed_shogunate }
 		NOT = { has_reform = nizzarid_dynasty }
 		# ]]]
@@ -7552,6 +7551,13 @@ crusader_nobility_reform = {
 		has_unlocked_government_reform = {
 			government_reform = crusader_nobility_reform
 		}
+		#### ABF potential block modification [[[
+		NOT = {
+			has_unlocked_government_reform = {
+				government_reform = abf_lit_catholic_crusader_nobility_reform_buffed
+			}
+		}
+		#### ]]]
 	}
 	valid_for_nation_designer = no
 

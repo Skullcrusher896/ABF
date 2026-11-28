@@ -71,6 +71,18 @@
 			benefits = {
 			}
 
+			# PLN - Commonwealth
+			conditional_modifier = {
+				trigger = {
+					has_country_flag = abf_pol_catholic_com_religious_freedom_buff_flag
+				}
+
+				modifier = {
+					tolerance_heathen = 2
+					tolerance_heretic = 2
+				}
+			}
+
 			ai_will_do = {
 				factor = 100
 				modifier = {

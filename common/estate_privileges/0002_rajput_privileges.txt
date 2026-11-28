@@ -340,10 +340,10 @@ estate_rajput_military = {
 	### ABF Conditional Mod - TCR/ZNN [[[
 	conditional_modifier = {
 		trigger = {
-			has_country_flag = MUG_rajputana_mission_flag
+			has_country_flag = abf_tcr_primacy_of_rajputs_buff_flag
 		}
 		modifier = {
-			yearly_army_professionalism = 0.01
+			yearly_army_professionalism = 0.005
 			allowed_rajput_fraction = 0.05
 			army_tradition_from_battle = 0.25
 		}

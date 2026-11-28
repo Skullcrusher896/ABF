@@ -67,7 +67,7 @@
 
 #### EAST EUROPEAN #### 
 
-#----Ruthenian/Russian----#
+#----Ruthenian/Russian/East Slavic----#
  abf_chernomoriya_cossack_culture: "Chernomoriya"
  abf_don_cossack_culture: "Dontsi"
  abf_terek_cossack_culture: "Terek"
@@ -88,13 +88,15 @@
  abf_kazanskiye_east_culture: "Kazanskiye"
  #----------------------#
 
-#----Polish (ABF)----#
+#----West Slavic (ABF)----#
  abf_polish_west_kresy: "Kresy"
  abf_polish_west_harbiner: "Harbiner"
  abf_polish_west_lipkowie: "Lipkowie"
  abf_polish_west_gente_ruthenus: "Gente Ruthenus"
  abf_polish_west_rosyjski: "Rosyjski"
- abf_polish_west_nagaibaks: "Nagaibaks"
+ abf_polish_west_nagaibaks: "Nagaibak"
+ abf_west_slavic_vystian_culture: "Vystian"
+ abf_west_slavic_zapadoslavian_culture: "Zapadoslavian"
  #----------------------#
 
 #----Baltic (ABF)----#
@@ -102,6 +104,8 @@
  abf_baltic_milograd_culture: "Milograd"
  abf_baltic_dneprdvina_culture: "Dnepr-Dvina"
  abf_baltic_krievi_culture: "Krievi"
+ abf_baltic_zuvedai_culture: "Zuvedai"
+ abf_baltic_baltoscandian_culture: "Baltoscandian"
 #----------------------#
 
 ################################## ]]]]

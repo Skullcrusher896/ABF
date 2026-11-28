@@ -412,6 +412,8 @@ estate_church = {
 		# AB [[[
 		estate_church_pagan_reconciliation
 		estate_church_interfaith_unity
+		ab_estate_church_persian_influence
+		estate_church_islamic_unity
 		# ]]]
 		### ABF [[[
 		#---ZUN/ROB--#

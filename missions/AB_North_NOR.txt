@@ -8,6 +8,10 @@ nor_1_group = {
 	has_country_shield = yes
 	
 	norway_stamford = {
+		ai_weight = {
+			factor = 2000
+		}
+
 	    icon = mission_rb_into_england
 		required_missions = { norway_heathen }
 		position = 2
@@ -160,6 +164,7 @@ nor_1_group = {
 			}
 		}
 	}
+
 }
 
 nor_2_group = {
@@ -177,25 +182,33 @@ nor_2_group = {
 		position = 1
 		
 		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = NORWAY_ARMY
-			OR = {
-				army_size_percentage = 1
-				AND = {
-				NOT = {
-					SWE = {
-						army_size = ROOT
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1445
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NORWAY_ARMY
+					OR = {
+						army_size_percentage = 1
+						AND = {
+							NOT = {
+								SWE = {
+									army_size = ROOT
+								}
+							}
+							NOT = {
+								ENG = {
+									army_size = ROOT
+								}
+							}
+						}
 					}
 				}
-				NOT = {
-					ENG = {
-						army_size = ROOT
-					}
-				}
-				}
+				num_of_generals = 1
 			}
-			}
-			num_of_generals = 1
 		}
 		
 		effect = {
@@ -300,6 +313,10 @@ nor_2_group = {
 	}
 	
 	norway_albion = {
+		ai_weight = {
+			factor = 1000
+		}
+
 		icon = mission_invade_england
 		required_missions = { norway_northern norway_dragon }
 		position = 5
@@ -471,6 +488,10 @@ nor_2_group = {
 	}
 	
 	norway_novgorod = {
+		ai_weight = {
+			factor = 1000
+		}
+
 		icon = mission_novgorod_the_great
 		position = 8
 		required_missions = { nor_dismantle_hansa }
@@ -541,6 +562,10 @@ nor_2_group = {
 	}
 	
 	norway_rurik = {
+		ai_weight = {
+			factor = 500
+		}
+
 		icon = mission_rule_ruthenia
 		position = 9
 		required_missions = { norway_novgorod }
@@ -719,6 +744,10 @@ nor_3_group = {
 	}
 	
 	nor_sweden = {
+		ai_weight = {
+			factor = 5000
+		}
+
 		icon = mission_sweden
 		position = 2
 		required_missions = { nor_war }
@@ -798,6 +827,10 @@ nor_3_group = {
 	}
 	
 	nor_denmark = {
+		ai_weight = {
+			factor = 1000
+		}
+
 		icon = mission_rb_conquer_the_highlands
 		position = 4
 		required_missions = { nor_sweden }
@@ -962,6 +995,10 @@ nor_3_group = {
 	}
 	
 	nor_eastcoast = {
+		ai_weight = {
+			factor = 2000
+		}
+
 		icon = mission_settlers_north_america
 		required_missions = { nor_greenland }
 		position = 9
@@ -993,6 +1030,10 @@ nor_3_group = {
 	}
 	
 	nor_seek = {
+		ai_weight = {
+			factor = 1000
+		}
+
 		icon = mission_colonize_the_caribbean
 		required_missions = { nor_eastcoast }
 		position = 10
@@ -1046,6 +1087,12 @@ nor_4_group = {
 			OR = {
 				num_of_galley = 20
 				num_of_heavy_ship = 10
+				if = {
+					limit = {
+						ai = yes
+					}
+					is_year = 1450
+				}
 			}
 		}
 		
@@ -1133,7 +1180,15 @@ nor_4_group = {
 		position = 7
 		
 		trigger = {
-			navy_size_percentage = 1
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1450
+			}
+			else = {
+				navy_size_percentage = 1
+			}
 		}
 		
 		effect = {
@@ -1163,6 +1218,10 @@ nor_4_group = {
 	}
 	
 	nor_greenland = {
+		ai_weight = {
+			factor = 5000
+		}
+
 		icon = mission_rb_settle_the_north
 		required_missions = { nor_call_forefathers }
 		position = 8
@@ -1187,6 +1246,10 @@ nor_4_group = {
 	}	
 	
 	nor_northwest = {
+		ai_weight = {
+			factor = 2000
+		}
+
 	    icon = mission_norwegian_america
 		required_missions = { nor_greenland nor_eastcoast nor_vinland }
 		position = 10
@@ -1279,9 +1342,17 @@ nor_5_group = {
 		position = 1
 		
 		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = obj_convert_10_provinces_tooltip
-				check_variable = { which = num_converted_religion value = 10 }
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1448
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = obj_convert_10_provinces_tooltip
+					check_variable = { which = num_converted_religion value = 10 }
+				}
 			}
 		}
 		
@@ -1328,14 +1399,22 @@ nor_5_group = {
 		}
 		
 		trigger = {
-			calc_true_if = {
-				all_owned_province = {
-					OR = {
-						has_building = temple
-						has_building = cathedral
-					}
+			if = {
+				limit = {
+					ai = yes
 				}
-				amount = 15
+				is_year = 1455
+			}
+			else = {
+				calc_true_if = {
+					all_owned_province = {
+						OR = {
+							has_building = temple
+							has_building = cathedral
+						}
+					}
+					amount = 15
+				}
 			}
 		}
 		
@@ -1508,20 +1587,28 @@ nor_5_group = {
 		}
 		
 		trigger = {
-			20 = {
-				OR = {
-					has_building = dock
-					has_building = drydock
+			if = {
+				limit = {
+					ai = yes
 				}
-				OR = {
-					has_building = shipyard
-					has_building = grand_shipyard
-				}
+				is_year = 1500
 			}
-			20 = {
-				has_great_project = {
-					type = nidaros
-					tier = 3
+			else = {
+				20 = {
+					OR = {
+						has_building = dock
+						has_building = drydock
+					}
+					OR = {
+						has_building = shipyard
+						has_building = grand_shipyard
+					}
+				}
+				20 = {
+					has_great_project = {
+						type = nidaros
+						tier = 3
+					}
 				}
 			}
 		}
@@ -1570,6 +1657,10 @@ nor_5_group = {
 	}	
 	
 	nor_rule_vinland = {
+		ai_weight = {
+			factor = 5000
+		}
+
 		icon = mission_colonial
 		required_missions = { nor_vinland }
 		position = 10

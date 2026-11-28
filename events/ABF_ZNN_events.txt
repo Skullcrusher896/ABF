@@ -1,4 +1,5 @@
 namespace = abf_zun_event
+normal_or_historical_nations = yes
 
 #Choose a path
 country_event = {

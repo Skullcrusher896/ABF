@@ -164,14 +164,23 @@ country_event = {
 				}
 				change_culture = abf_povolzyhe_cossack_culture
 			}
+			else_if = {
+				limit = { 
+					owner = {
+						has_country_flag = abf_pol_polonize_rus
+					}
+				}
+				change_culture = abf_polish_west_lipkowie
+			}
 			else = {
 				change_culture = ROOT
 			}
-		}
-		### ]]]
-		466 = {
 			change_religion = ROOT
 		}
+		### ]]]
+		# 466 = { # Moved up by ABF 
+		# 	change_religion = ROOT
+		# }
 		custom_tooltip = RUS_RELCLAIMING_STEPPE
 		tooltip = {
 			add_province_modifier = {
@@ -195,15 +204,21 @@ country_event = {
 		}
 	}
 	
+	### ABF - Modified Option to make sparing more rewarding [[[
 	option = {
 		name = ab_rus.7.b
+		grant_all_mana = {
+			mana = 100
+		}
+		custom_tooltip = AB_EMPTY
 		add_stability_or_adm_power = yes
+		custom_tooltip = AB_EMPTY
 		add_country_modifier = {
 			name = rus_bloodshed
 			duration = 9125
 		}
 	}
-	
+	### ]]]
 }
 
 #The Patriarchate of All Rus'

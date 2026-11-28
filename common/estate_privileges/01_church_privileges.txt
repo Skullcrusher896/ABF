@@ -363,6 +363,15 @@ estate_church_new_world_mission = {
             range = 1
         }
     }
+	conditional_modifier = {
+		trigger = {
+			has_country_flag = ibe_new_world_missions_privilege_buff_flag
+		}
+		modifier = {
+			missionaries = 1
+			max_absolutism = 5
+		}
+	}
     # ]]]
 	ai_will_do = {
 		factor = 0
@@ -1326,6 +1335,18 @@ estate_church_religious_diplomats = {
 			church_influence_modifier = -0.15
 		}
 	}
+	conditional_modifier = {
+		trigger = {
+			has_global_flag = free_religious_diplomats_for_all_zoro_countries
+			religion_group = zoroastrian_group
+		}
+		modifier = {
+			max_absolutism = 10
+			church_influence_modifier = -0.1
+			church_privilege_slots = 1
+			church_loyalty_modifier = 0.1
+		}
+	}
 	# AB [[[
 	conditional_modifier = {
 		trigger = { has_country_flag = arb_religious_diplomats_buff }
@@ -1936,6 +1957,12 @@ estate_church_expand_the_theology = {
 	influence = 0.05
 	max_absolutism = -5
 	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	conditional_modifier = {
+		trigger = { has_country_flag = ab_empower_fund_theological_studies }
+		modifier = {
+			same_religion_advisor_cost = -0.1
+		}
+	}
 	is_valid = {
 		has_dlc = "Domination"
 	}
@@ -2004,6 +2031,12 @@ estate_church_clerical_education = {
 		} 
 	}
 	### ]]]
+	conditional_modifier = {
+		trigger = { has_country_flag = ab_clerical_education_upgrade }
+		modifier = {
+			max_absolutism = 5
+		}
+	}
 	is_valid = {
 		has_dlc = "Domination"
 	}

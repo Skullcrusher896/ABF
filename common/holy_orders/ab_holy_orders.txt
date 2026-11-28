@@ -8,6 +8,9 @@ latin_sepulchre = {
 				religion = catholic
 			}
             has_government_attribute = enables_latin_sepulchre_holy_order
+            ### ABF Additional Trigger [[[
+            has_country_flag = abf_unlock_crusader_orders_flag
+            ### ]]]
 		}
     }
     cost = 50
@@ -56,6 +59,9 @@ latin_lazarus = {
 				religion = catholic
 			}
             has_government_attribute = enables_latin_lazarus_holy_order
+            ### ABF Additional Trigger [[[
+            has_country_flag = abf_unlock_crusader_orders_flag
+            ### ]]]
 		}
     }
     cost = 50
@@ -104,6 +110,9 @@ latin_templars = {
 				religion = catholic
 			}
             has_government_attribute = enables_latin_templars_holy_order
+            ### ABF Additional Trigger [[[
+            has_country_flag = abf_unlock_crusader_orders_flag
+            ### ]]]
 		}
     }
     cost = 50
@@ -210,9 +219,8 @@ diwan_one = {
         add_base_tax = -1
     }
     modifier = {
-        local_build_time = -0.2
+        local_build_time = -0.15
         local_state_maintenance_modifier = -0.15
-        statewide_governing_cost = 0.2
     }
     ai_priority = {
         factor = 1
@@ -239,9 +247,8 @@ diwan_two = {
         add_base_production = -1
     }
     modifier = {
-        local_institution_spread = 0.5
-        local_great_project_upgrade_cost = -0.33
-        statewide_governing_cost = 0.2
+        local_institution_spread = 0.25
+        local_great_project_upgrade_cost = -0.15
     }
     ai_priority = {
         factor = 1
@@ -268,9 +275,8 @@ diwan_three = {
         add_base_manpower = -1
     }
     modifier = {
-        regiment_recruit_speed = -0.33
-        local_culture_conversion_cost = -0.25
-        statewide_governing_cost = 0.2
+        regiment_recruit_speed = -0.20
+        local_culture_conversion_cost = -0.15
     }
     ai_priority = {
         factor = 1
@@ -352,6 +358,40 @@ holy_order_bahriyya = {
     }
     ai_priority = {
         factor = 1
+    }
+    localization = holy_order
+}
+
+almohad_order = {
+    icon = GFX_holy_order_almohad
+    trigger = {
+        unlocked_holy_order = { type = almohad_order }
+    }
+    color = { 68 110 35 }
+    cost = 100
+    cost_type = mil_power
+    per_province_effect = {
+        add_base_manpower = 2
+        owner = { add_piety = -0.02 }
+        custom_tooltip = order_piety_tooltip
+    }
+    per_province_abandon_effect = {
+        add_base_manpower = -2
+        hidden_effect = {
+            if = {
+                limit = { NOT = { base_manpower = 1 } }
+                set_base_manpower = 1
+            }
+        }
+    }
+    modifier = {
+        local_manpower_modifier = 0.1
+        regiment_recruit_speed = -0.2
+        local_missionary_strength = 0.015
+       # local_has_qizilbash = yes Removed by AB
+    }
+    ai_priority = {
+        factor = 10
     }
     localization = holy_order
 }

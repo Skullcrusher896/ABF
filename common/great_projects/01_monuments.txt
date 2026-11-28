@@ -1137,10 +1137,12 @@ forbidden_city = {
 			OR = {
 				has_reform = MIN_celestial_empire
 				has_reform = celestial_empire
+				### ABF Modified Trigger [[[
 				custom_trigger_tooltip = {
 					tooltip = enable_korean_palace_tt
 					has_country_flag = abf_tcr_forbidden_city_gp_unlock_buff_flag 
 				}
+					### ]]]
 			}
 		}
 	}
@@ -1161,10 +1163,12 @@ forbidden_city = {
 			OR = {
 				has_reform = MIN_celestial_empire
 				has_reform = celestial_empire
+				### ABF Modified Trigger [[[
 				custom_trigger_tooltip = {
 					tooltip = enable_korean_palace_tt
 					has_country_flag = abf_tcr_forbidden_city_gp_unlock_buff_flag 
 				}
+				### ]]]
 			}
 		}
 	}
@@ -1175,10 +1179,12 @@ forbidden_city = {
 			OR = {
 				has_reform = MIN_celestial_empire
 				has_reform = celestial_empire
+				### ABF Modified Trigger [[[
 				custom_trigger_tooltip = {
 					tooltip = enable_korean_palace_tt
 					has_country_flag = abf_tcr_forbidden_city_gp_unlock_buff_flag 
 				}
+					### ]]]
 			}
 		}
 	}
@@ -1976,8 +1982,20 @@ kremlin = {
 
 	#can we build it?
 	build_trigger = {
-		culture_group = east_slavic
-		province_is_or_accepts_culture = yes
+		### ABF Modified Trigger [[[
+		OR = {
+			AND = {
+				culture_group = east_slavic
+				province_is_or_accepts_culture = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = enable_korean_palace_tt
+				owner = {
+					has_country_flag = abf_enable_rus_gp_flag
+				}
+			}
+		}
+		#### ]]]
 	}
 
 	#what to do when it's built
@@ -1992,14 +2010,38 @@ kremlin = {
 
 	#can our country use it?
 	can_use_modifiers_trigger = {
-		culture_group = east_slavic
-		province_is_or_accepts_culture = yes
+		### ABF Modified Trigger [[[
+		OR = {
+			AND = {
+				culture_group = east_slavic
+				province_is_or_accepts_culture = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = enable_korean_palace_tt
+				owner = {
+					has_country_flag = abf_enable_rus_gp_flag
+				}
+			}
+		}
+		#### ]]]
 	}
 
 	#can our country upgrade it?
 	can_upgrade_trigger = {
-		culture_group = east_slavic
-		province_is_or_accepts_culture = yes
+		### ABF Modified Trigger [[[
+		OR = {
+			AND = {
+				culture_group = east_slavic
+				province_is_or_accepts_culture = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = enable_korean_palace_tt
+				owner = {
+					has_country_flag = abf_enable_rus_gp_flag
+				}
+			}
+		}
+		#### ]]]
 	}
 
 	#can our country keep it or is it destroyed when we get hold of it?
@@ -5055,6 +5097,25 @@ alhambra = {
 			diplomatic_reputation = 1
 		}
 
+		conditional_modifier = {
+			tooltip_potential = {
+				owner = {
+					has_country_flag = mrn_upgrading_wonder_iberia_buff
+				}
+			}
+			trigger = {
+				custom_trigger_tooltip = {
+					tooltip = MRN_WONDER_IBERIA_BUFF_UNLOCKED
+					has_country_flag = mrn_upgrading_wonder_iberia_buff
+				}
+			}
+			modifier = {
+				yearly_absolutism = 0.5
+				max_absolutism = 10
+				max_absolutism_effect = 0.10
+			}
+		}
+
 		#what effects happen when this tier is achieved
 		on_upgraded = {	
 		}
@@ -5594,8 +5655,37 @@ ait_benhaddou = {
 			global_trade_power = 0.05
 		}
 
+		conditional_modifier = {
+            tooltip_potential = {
+                owner = {
+                    has_country_flag = mrn_ait_gp_buff_flag
+                }
+            }
+            trigger = {
+                custom_trigger_tooltip = {
+                    tooltip = MRN_AIT_GP_UNLOCK_TT
+                    has_country_flag = mrn_ait_gp_buff_flag
+                }
+            }
+            modifier = {
+			   mercantilism_cost = -0.15
+			   placed_merchant_power_modifier = 0.10
+            }
+        }
+
+
 		#what effects happen when this tier is achieved
 		on_upgraded = {	
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = mrn_ait_gp_buff_flag
+					}
+				}
+				4568 = {
+					center_of_trade = 1
+				}
+			}
 		}
 	}
 }
@@ -8557,7 +8647,207 @@ kiev_pechersk_lavra = {
 	}
 }
 
-belem_tower = {
+# belem_tower = {
+	# # province it starts in
+	# start = 227
+	
+	# # date built in real life (so anything built during game time will be there if you start a game after that date)
+	# date = 1444.01.01 #1519.01.01
+	
+	# #time to build
+	# time = {
+		# months = 0
+	# }
+	
+	# #how much to build one
+	# build_cost = 0
+	
+	# #can we move it?
+	# can_be_moved = no
+	
+	# #time to move the project one unit of distance, in days
+	# move_days_per_unit_distance = 1
+	
+	# #tier that the project starts at when first placed in the game (be that at game start or when built by a country as the game progresses)
+	# starting_tier = 0
+	
+	# #project type
+	# type = monument
+
+	# #can we build it?
+	# build_trigger = {
+		# #anyone
+	# }
+
+	# #what to do when it's built
+	# on_built = {
+		# show_ambient_object = belem_tower
+	# }
+	
+	# #what to do when it's destroyed
+	# on_destroyed = {
+		# hide_ambient_object = belem_tower
+	# }
+
+	# #can our country use it?
+	# can_use_modifiers_trigger = {
+		# #anyone
+	# }
+
+	# #can our country upgrade it?
+	# can_upgrade_trigger = {
+		# #anyone
+	# }
+
+	# #can our country keep it or is it destroyed when we get hold of it?
+	# keep_trigger = {
+	# }
+
+	# #tier data
+	# tier_0 = {
+		# #time to upgrade to this level (0 for tier 0)
+		# upgrade_time = {
+			# months = 0
+		# }
+
+		# #cost to upgrade to this level (0 for tier 0)
+		# cost_to_upgrade = {
+			# factor = 0
+		# }
+
+		# #what modifiers are added to the province when we have this project here on this tier
+		# province_modifiers = {
+		# }
+
+		# #what modifiers are added to the provinces in the map area when we have this project here on this tier
+		# area_modifier = {
+		# }
+
+		# #what modifiers are added to the country when we have this project here on this tier
+		# country_modifiers = {
+		# }
+
+		# #what effects happen when this tier is achieved
+		# on_upgraded = {
+			
+		# }
+	# }
+
+	# tier_1 = {
+		# #time to upgrade to this level (0 for tier 0)
+		# upgrade_time = {
+			# months = 120
+		# }
+
+		# #cost to upgrade to this level (0 for tier 0)
+		# cost_to_upgrade = {
+			# factor = 1000
+		# }
+
+		# #what modifiers are added to the province when we have this project here on this tier
+		# province_modifiers = {
+			# province_trade_power_value = 5
+		# }
+		
+		# #what modifiers are added to the provinces in the map area when we have this project here on this tier
+		# area_modifier = {
+			# local_manpower_modifier = 0.15
+		# }
+
+		# #what modifiers are added to the country when we have this project here on this tier
+		# country_modifiers = {
+			# global_trade_power = 0.05
+		# }
+
+		# #what effects happen when this tier is achieved
+		# on_upgraded = {
+		# }
+	# }
+
+	# tier_2 = {
+		# #time to upgrade to this level (0 for tier 0)
+		# upgrade_time = {
+			# months = 240
+		# }
+
+		# #cost to upgrade to this level (0 for tier 0)
+		# cost_to_upgrade = {
+			# factor = 2500
+		# }
+
+		# #what modifiers are added to the province when we have this project here on this tier
+		# province_modifiers = {
+			# province_trade_power_value = 10
+		# }
+
+		# #what modifiers are added to the provinces in the map area when we have this project here on this tier
+		# area_modifier = {
+			# local_manpower_modifier = 0.25
+		# }
+
+		# #what modifiers are added to the country when we have this project here on this tier
+		# country_modifiers = {
+			# global_trade_power = 0.1
+			# global_sailors_modifier = 0.1
+		# }
+
+		# #what effects happen when this tier is achieved
+		# on_upgraded = {
+		# }
+	# }
+
+	# tier_3 = {
+		# #time to upgrade to this level (0 for tier 0)
+		# upgrade_time = {
+			# months = 480
+		# }
+
+		# #cost to upgrade to this level (0 for tier 0)
+		# cost_to_upgrade = {
+			# factor = 5000
+		# }
+
+		# #what modifiers are added to the province when we have this project here on this tier
+		# province_modifiers = {
+			# province_trade_power_value = 15
+		# }
+
+		# #what modifiers are added to the provinces in the map area when we have this project here on this tier
+		# area_modifier = {
+			# local_manpower_modifier = 0.5
+		# }
+
+		# #what modifiers are added to the country when we have this project here on this tier
+		# country_modifiers = {
+			# global_trade_power = 0.15
+			# global_sailors_modifier = 0.25
+		# }
+
+		# conditional_modifier = {
+            # tooltip_potential = {
+                # owner = {
+                    # has_country_flag = mrn_colonial_port_buff_gp
+                # }
+            # }
+            # trigger = {
+                # custom_trigger_tooltip = {
+                    # tooltip = MRN_PORT_GP_UNLOCK_TT
+                    # has_country_flag = mrn_colonial_port_buff_gp
+                # }
+            # }
+            # modifier = {
+			   # sailors_recovery_speed = 0.20
+			   # trade_range_modifier = 0.15
+            # }
+        # }
+
+		# #what effects happen when this tier is achieved
+		# on_upgraded = {
+		# }
+	# }
+# }
+
+sankin_kotai_palaces = {
 	# province it starts in
 	start = 227
 	
@@ -9568,7 +9858,15 @@ el_escorial = {
 
 	#can we build it?
 	build_trigger = {
-		culture_group = iberian
+		OR = {
+			culture_group = iberian
+			custom_trigger_tooltip = {
+				tooltip = enable_korean_palace_tt
+				owner = {
+					has_country_flag = mrn_upgrading_wonder_iberia_buff
+				}
+			}
+		}
 		province_is_or_accepts_culture = yes
 	}
 
@@ -9584,13 +9882,29 @@ el_escorial = {
 
 	#can our country use it?
 	can_use_modifiers_trigger = {
-		culture_group = iberian
+		OR = {
+			culture_group = iberian
+			custom_trigger_tooltip = {
+				tooltip = enable_korean_palace_tt
+				owner = {
+					has_country_flag = mrn_upgrading_wonder_iberia_buff
+				}
+			}
+		}
 		province_is_or_accepts_culture = yes
 	}
 
 	#can our country upgrade it?
 	can_upgrade_trigger = {
-		culture_group = iberian
+		OR = {
+			culture_group = iberian
+			custom_trigger_tooltip = {
+				tooltip = enable_korean_palace_tt
+				owner = {
+					has_country_flag = mrn_upgrading_wonder_iberia_buff
+				}
+			}
+		}
 		province_is_or_accepts_culture = yes
 	}
 
@@ -9717,6 +10031,25 @@ el_escorial = {
 			global_tariffs = 0.2
 			treasure_fleet_income = 0.2
 		}
+
+		conditional_modifier = {
+            tooltip_potential = {
+                owner = {
+                    has_country_flag = mrn_upgrading_wonder_iberia_buff
+                }
+            }
+            trigger = {
+                custom_trigger_tooltip = {
+                    tooltip = MRN_WONDER_IBERIA_BUFF_UNLOCKED
+                    has_country_flag = mrn_upgrading_wonder_iberia_buff
+                }
+            }
+            modifier = {
+                mercantilism_cost = -0.33
+				global_trade_power = 0.05
+				reduced_trade_penalty_on_non_main_tradenode = 0.15
+            }
+        }
 
 		#what effects happen when this tier is achieved
 		on_upgraded = {
@@ -10166,6 +10499,20 @@ kaaba = {
 			}
 			modifier = {
 				technology_cost = -0.1
+			}
+		}
+		conditional_modifier = {
+			trigger = {
+				custom_trigger_tooltip = {
+					tooltip = enable_korean_palace_tt
+					owner = {
+						has_country_flag = amh_rennovate_kaaba_flag
+					}
+				}
+			}
+			modifier = {
+				all_power_cost = -0.03
+				administrative_efficiency = 0.025
 			}
 		}
 		# ]]]
@@ -12987,7 +13334,7 @@ gomateshwara_statue = {
 			diplomatic_reputation = 2
 		}
 
-		# ABF [[[
+		### ABF Conditional Mod [[[
 		conditional_modifier = {
 			tooltip_potential = {
 				owner = {
@@ -13008,7 +13355,7 @@ gomateshwara_statue = {
 				envoy_travel_time = -0.10
 			}
 		}
-		# ]]]
+		### ]]]
 
 		on_upgraded = {
 		}
@@ -13176,7 +13523,7 @@ chola_temples = {
 			brahmins_hindu_loyalty_modifier = 0.15
 		}
 
-		# ABF [[[
+		### ABF Conditional Mod [[[
 		# ZNN
 		conditional_modifier = {
 			tooltip_potential = {
@@ -13197,6 +13544,7 @@ chola_temples = {
 				culture_conversion_cost = -0.15
 			}
 		}
+		### ABF Conditional Mod [[[
 		# TCR
 		conditional_modifier = {
 			tooltip_potential = {
@@ -13217,7 +13565,7 @@ chola_temples = {
 				governing_capacity_modifier = 0.10
 			}
 		}
-		# ]]]
+		### ]]]
 
 		on_upgraded = {
 		}
@@ -13392,7 +13740,7 @@ gyeongbok_palace = {
 			monarch_admin_power = 2
 			global_autonomy = -0.1	
 		}
-		# ABF [[[
+		### ABF Conditional Mod [[[
 		# TCR
 		conditional_modifier = {
 			tooltip_potential = {
@@ -13412,7 +13760,7 @@ gyeongbok_palace = {
 				state_governing_cost = -0.10
 			}
 		}
-		# ]]]
+		### ]]]
 		on_upgraded = {
 		}
 	}
@@ -13586,7 +13934,7 @@ hampi = {
 			all_estate_loyalty_equilibrium = 0.15
 		}
 
-		# ABF Conditional Mod [[[
+		### ABF Conditional Mod [[[
 		conditional_modifier = {
 			tooltip_potential = {
 				owner = {
@@ -13606,7 +13954,7 @@ hampi = {
 				religious_unity = 0.10
 			}
 		}
-		# ]]]
+		### ]]]
 
 		on_upgraded = {
 		}
@@ -13843,6 +14191,21 @@ holy_city_kairouan = {
 			tolerance_own = 1
 			institution_spread_from_true_faith = 0.5
 		}
+		# AB [[[
+		conditional_modifier = {
+			trigger = {
+				custom_trigger_tooltip = {
+					tooltip = enable_korean_palace_tt
+					owner = {
+						has_country_flag = tun_unlock_kairouan_flag
+					}
+				}
+			}
+			modifier = {
+				manpower_in_true_faith_provinces = 0.1
+			}
+		}
+		# ]]]
 		on_upgraded = {
 		}
 	}
@@ -14124,7 +14487,7 @@ kashi_vishwanath = {
 			brahmins_hindu_loyalty_modifier = 0.15
 		}
 
-		# ABF Conditional Mod [[[
+		#### ABF Conditional Mod [[[
 		conditional_modifier = {
 			tooltip_potential = {
 				owner = {
@@ -14143,7 +14506,7 @@ kashi_vishwanath = {
 				overextension_impact_modifier = -0.10
 			}
 		}
-		# ]]]
+		### ]]]
 
 		on_upgraded = {			
 		}
@@ -14311,7 +14674,7 @@ khajuraho = {
 			heir_chance = 0.5
 		}
 
-		# ABF Conditional Mod [[[
+		### ABF Conditional Mod [[[
 		conditional_modifier = {
 			tooltip_potential = {
 				owner = {
@@ -14330,7 +14693,7 @@ khajuraho = {
 				legitimacy = 1
 			}
 		}
-		# ]]]
+		### ]]]
 
 		on_upgraded = {
 		}
@@ -16445,7 +16808,7 @@ sun_temple_konarak = {
 			religious_unity = 0.25
 		}
 
-		# ABF Conditional Mod [[[
+		### ABF Conditional Mod [[[
 		conditional_modifier = {
 			tooltip_potential = {
 				owner = {
@@ -16483,7 +16846,7 @@ sun_temple_konarak = {
 				build_cost = -0.10
 			}
 		}
-		# ]]]
+		### ]]]
 
 		on_upgraded = {
 		}
@@ -17122,6 +17485,23 @@ tortuga_island = {
 		}
 		on_upgraded = {
 		}
+
+		conditional_modifier = {
+            tooltip_potential = {
+                owner = {
+                    has_country_flag = sll_tortuga_gp_buff_flag
+                }
+            }
+            trigger = {
+                custom_trigger_tooltip = {
+                    tooltip = enable_korean_palace_tt
+                    has_country_flag = sll_tortuga_gp_buff_flag
+                }
+            }
+            modifier = {
+				global_trade_power = 0.10
+            }
+        }
 	}
 }
 
@@ -18205,6 +18585,29 @@ trakai_castle = {
 		}
 		on_upgraded = {
 		}
+
+		# ABF Conditional Mod [[[
+		#PLN
+		conditional_modifier = {
+			tooltip_potential = {
+				owner = {
+					has_country_flag = abf_pol_trakai_buff_flag
+				}
+			}
+			trigger = {
+				custom_trigger_tooltip = {
+					tooltip = enable_korean_palace_tt
+					owner = {
+						has_country_flag = abf_pol_trakai_buff_flag 
+					}
+				}
+			}
+			modifier = {
+				prestige = 0.50
+				monthly_splendor = 1
+			}
+		}
+		# ]]]
 	}
 }
 
@@ -18668,6 +19071,7 @@ edinburgh_castle = {
 			culture = highland_scottish
 			culture = goidelic
 			culture = Anglois
+			culture = briton
 			culture_group = west_germanic
 			culture_group = united_germanic
 		}
@@ -18685,6 +19089,7 @@ edinburgh_castle = {
 			culture = highland_scottish
 			culture = goidelic
 			culture = Anglois
+			culture = briton
 			culture_group = west_germanic
 			culture_group = united_germanic
 		}
@@ -18696,6 +19101,7 @@ edinburgh_castle = {
 			culture = highland_scottish
 			culture = goidelic
 			culture = Anglois
+			culture = briton
 			culture_group = west_germanic
 			culture_group = united_germanic
 		}
@@ -18916,6 +19322,26 @@ aljaferia_palace = {
 			global_missionary_strength = 0.02
 			global_religious_conversion_resistance = 0.5
 		}
+
+		conditional_modifier = {
+            tooltip_potential = {
+                owner = {
+                    has_country_flag = mrn_upgrading_wonder_iberia_buff
+                }
+            }
+            trigger = {
+                custom_trigger_tooltip = {
+                    tooltip = MRN_WONDER_IBERIA_BUFF_UNLOCKED
+                    has_country_flag = mrn_upgrading_wonder_iberia_buff
+                }
+            }
+            modifier = {
+                missionary_maintenance_cost = -0.25
+				prestige_per_development_from_conversion = 0.25
+				missionaries = 1
+            }
+        }
+
 		on_upgraded = {
 			owner = {
 				if = { 
@@ -19070,6 +19496,13 @@ st_basil_cathedral = {
 			owner = {
 				has_estate_privilege = estate_burghers_abf_pol_freedom_of_religion_privilege
 			}
+			custom_trigger_tooltip = {
+				tooltip = enable_korean_palace_tt
+				owner = {
+					has_country_flag = abf_enable_rus_gp_flag
+					religion_group = christian
+				}
+			}
 		}
 	}
 	### ]]]
@@ -19089,6 +19522,13 @@ st_basil_cathedral = {
 			owner = {
 				has_estate_privilege = estate_burghers_abf_pol_freedom_of_religion_privilege
 			}
+			custom_trigger_tooltip = {
+				tooltip = enable_korean_palace_tt
+				owner = {
+					has_country_flag = abf_enable_rus_gp_flag
+					religion_group = christian
+				}
+			}
 		}
 	}
 	### ]]]
@@ -19101,6 +19541,13 @@ st_basil_cathedral = {
 			}
 			owner = {
 				has_estate_privilege = estate_burghers_abf_pol_freedom_of_religion_privilege
+			}
+			custom_trigger_tooltip = {
+				tooltip = enable_korean_palace_tt
+				owner = {
+					has_country_flag = abf_enable_rus_gp_flag
+					religion_group = christian
+				}
 			}
 		}
 	}
@@ -20074,7 +20521,8 @@ nizwa_fort = {
 		province_modifiers = {
 		}
 		area_modifier = {
-			
+			attrition = 2
+			max_attrition = 2
 		}
 		country_modifiers = {
 			autonomy_change_time = -0.25
@@ -20717,6 +21165,29 @@ golden_kremnica = {
 			}
 			custom_tooltip = golden_city_gp_reward2
 		}
+
+		# ABF Conditional Mod [[[
+		#TCR
+		conditional_modifier = {
+			tooltip_potential = {
+				owner = {
+					has_country_flag = abf_pol_catholic_com_tekov_gp_buff_flag
+				}
+			}
+			trigger = {
+				custom_trigger_tooltip = {
+					tooltip = enable_korean_palace_tt
+					owner = {
+						has_country_flag = abf_pol_catholic_com_tekov_gp_buff_flag 
+					}
+				}
+			}
+			modifier = {
+				monthly_gold_inflation_modifier = -0.10
+				inflation_action_cost = -0.33
+			}
+		}
+		# ]]]
 	}
 }
 

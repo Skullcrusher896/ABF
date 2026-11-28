@@ -1,0 +1,1127 @@
+### ABF Wszechrus (LUD/LCT)
+LCT_ideas = { 
+	start = {
+		global_autonomy = -0.1
+		global_manpower_modifier = 0.33
+	}
+	
+	bonus = {
+		governing_capacity_modifier = 0.1
+	}	
+
+	trigger = {
+		tag = LCT
+	}
+	free = yes
+	
+	LCT_first = {
+		extra_manpower_at_religious_war = yes
+		yearly_patriarch_authority = 0.01
+	}
+	LCT_second = {
+		production_efficiency = 0.10
+	}
+	LCT_third = {
+		core_creation = -0.05
+		ae_impact = -0.1
+		infantry_power = 0.025
+		discipline = 0.05
+	}
+	LCT_fourth = {
+		idea_cost = -0.10
+		global_institution_spread = 0.1
+	}
+	winged_hussars = {
+		cavalry_power = 0.20
+		can_recruit_hussars = yes
+	}
+	life_long_conscription  = {
+		land_forcelimit_modifier = 0.33
+	}
+	LCT_seventh = {
+		global_tax_modifier = 0.10
+		development_cost = -0.1
+		great_project_upgrade_cost = -0.25
+		global_allowed_num_of_buildings = 1
+	}
+}
+### ]]]
+
+### ABF Hetmanate Evolving Ideas [[[
+
+HTM3_ideas = { # Only empowered "Hetman's Authority", no others 
+	start = {
+		global_manpower_modifier = 0.25
+		loot_amount = 0.25
+	}
+
+	bonus = {
+		cavalry_shock = 0.5
+	}
+	
+	trigger = {
+		tag = HTM
+		has_country_flag = abf_htm_evoling_idea_hetman_authority
+		NOT = { has_country_flag = htm_evolved_ideas1 }
+		NOT = { has_country_flag = abf_htm_evolving_idea_cossack_radas }
+	}
+	free = yes		
+	
+	htm_first = {
+		governing_capacity_modifier = 0.1
+	}
+	htm_second = {
+		movement_speed = 0.2
+		leader_land_manuever = 1
+	}
+	htm_third = {
+		discipline = 0.05
+	}
+	htm_fourth2 = {
+		monarch_military_power = 1
+		max_absolutism_effect = 0.15
+	}
+	htm_fifth = {
+		development_cost = -0.1
+	}
+	htm_sixth = {
+		mil_advisor_cost = -0.25
+	}
+	htm_seventh = {
+		shock_damage = 0.2
+	}
+}
+
+HTM4_ideas = { # Has empowered "Hetman's Authority" and "Roam the Wild Fields", chosen not to empower the "Radas"
+	start = {
+		global_manpower_modifier = 0.25
+		loot_amount = 0.25
+	}
+
+	bonus = {
+		cavalry_shock = 0.5
+	}
+	
+	trigger = {
+		tag = HTM
+		has_country_flag = abf_htm_evoling_idea_hetman_authority
+		has_country_flag = htm_evolved_ideas1
+		NOT = { has_country_flag = abf_htm_evolving_idea_cossack_radas }
+	}
+	free = yes		
+	
+	htm_first = {
+		governing_capacity_modifier = 0.1
+	}
+	htm_second2 = {
+		movement_speed = 0.3
+		leader_land_manuever = 1
+	}
+	htm_third = {
+		discipline = 0.05
+	}
+	htm_fourth2 = {
+		monarch_military_power = 1
+		max_absolutism_effect = 0.15
+	}
+	htm_fifth = {
+		development_cost = -0.1
+	}
+	htm_sixth = {
+		mil_advisor_cost = -0.25
+	}
+	htm_seventh = {
+		shock_damage = 0.2
+	}
+}
+
+HTM5_ideas = { # Only empowered "Cossack Radas"
+	start = {
+		global_manpower_modifier = 0.25
+		loot_amount = 0.25
+	}
+
+	bonus = {
+		cavalry_shock = 0.5
+	}
+	
+	trigger = {
+		tag = HTM
+		has_country_flag = abf_htm_evolving_idea_cossack_radas
+		NOT = { has_country_flag = abf_htm_evoling_idea_hetman_authority }
+		NOT = { has_country_flag = htm_evolved_ideas1 }
+	}
+	free = yes		
+	
+	htm_first2 = {
+		governing_capacity_modifier = 0.25
+	}
+	htm_second = {
+		movement_speed = 0.2
+		leader_land_manuever = 1
+	}
+	htm_third = {
+		discipline = 0.05
+	}
+	htm_fourth = {
+		monarch_military_power = 1
+	}
+	htm_fifth = {
+		development_cost = -0.1
+	}
+	htm_sixth = {
+		mil_advisor_cost = -0.25
+	}
+	htm_seventh = {
+		shock_damage = 0.2
+	}
+}
+
+# Empowered "Cossack Radas" and "Roam the Wild Fields" ideas, not "Hetman's authority"
+HTM6_ideas = {
+	start = {
+		global_manpower_modifier = 0.25
+		loot_amount = 0.25
+	}
+
+	bonus = {
+		cavalry_shock = 0.5
+	}
+	
+	trigger = {
+		tag = HTM
+		has_country_flag = abf_htm_evolving_idea_cossack_radas
+		has_country_flag = htm_evolved_ideas1
+		NOT = { has_country_flag = abf_htm_evoling_idea_hetman_authority }
+	}
+	free = yes		
+	
+	htm_first2 = {
+		governing_capacity_modifier = 0.25
+	}
+	htm_second2 = {
+		movement_speed = 0.3
+		leader_land_manuever = 1
+	}
+	htm_third = {
+		discipline = 0.05
+	}
+	htm_fourth = {
+		monarch_military_power = 1
+	}
+	htm_fifth = {
+		development_cost = -0.1
+	}
+	htm_sixth = {
+		mil_advisor_cost = -0.25
+	}
+	htm_seventh = {
+		shock_damage = 0.2
+	}
+}
+
+
+### ]]]
+
+### ABF Lithuania (LIT/LTV)
+
+# Orthodox [[
+LTV3_ideas = { # Just Cossack Empowered
+	start = {
+		cavalry_power = 0.2
+		manpower_recovery_speed = 0.1
+	}
+	
+	bonus = {
+		discipline = 0.05
+	}	
+
+	trigger = {
+		tag = LTV
+		religion = orthodox
+		has_country_flag = abf_lit_ORTHODOX_evolving_idea_1
+		NOT = {
+			has_country_flag = ltv_evolved_ideas
+		}
+		NOT = {
+			has_country_flag = abf_lit_christian_shared_evolving_idea_flag
+		}
+	}
+	free = yes
+	
+	ltv_first = {
+		yearly_patriarch_authority = 0.005
+	}
+	ltv_second = {
+		army_tradition_decay = -0.01
+	}
+	ltv_third = {
+		core_creation = -0.15
+	}
+	ltv_fourth = {
+		idea_cost = -0.05
+	}
+	ltv_fifth = {
+		land_forcelimit_modifier = 0.25
+	}
+	ltv_sixth2  = {
+		cavalry_cost = -0.2
+		cavalry_shock = 0.25
+		shock_damage = 0.05
+	}
+	ltv_seventh = {
+		manpower_in_culture_group_provinces = 0.25
+	}
+}
+
+LTV4_ideas = { # Empowered Conquest of Rus
+	start = {
+		cavalry_power = 0.2
+		manpower_recovery_speed = 0.1
+	}
+	
+	bonus = {
+		discipline = 0.05
+	}	
+
+	trigger = {
+		tag = LTV
+		religion = orthodox
+		has_country_flag = abf_lit_christian_shared_evolving_idea_flag
+		NOT = {
+			has_country_flag = ltv_evolved_ideas
+		}
+		NOT = {
+			has_country_flag = abf_lit_ORTHODOX_evolving_idea_1
+		}
+	}
+	free = yes
+	
+	ltv_first = {
+		yearly_patriarch_authority = 0.005
+	}
+	ltv_second = {
+		army_tradition_decay = -0.01
+	}
+	ltv_third2 = {
+		core_creation = -0.25
+	}
+	ltv_fourth = {
+		idea_cost = -0.05
+	}
+	ltv_fifth = {
+		land_forcelimit_modifier = 0.25
+	}
+	ltv_sixth  = {
+		cavalry_cost = -0.2
+	}
+	ltv_seventh = {
+		manpower_in_culture_group_provinces = 0.25
+	}
+}
+
+LTV5_ideas = { # Empowered Cossacks + Formable NI buff
+	start = {
+		cavalry_power = 0.2
+		manpower_recovery_speed = 0.1
+	}
+	
+	bonus = {
+		discipline = 0.05
+	}	
+
+	trigger = {
+		tag = LTV
+		religion = orthodox
+		has_country_flag = ltv_evolved_ideas
+		has_country_flag = abf_lit_ORTHODOX_evolving_idea_1
+		NOT = {
+			has_country_flag = abf_lit_christian_shared_evolving_idea_flag
+		}
+	}
+	free = yes
+	
+	ltv_first2 = {
+		yearly_patriarch_authority = 0.01
+		tolerance_own = 3
+	}
+	ltv_second = {
+		army_tradition_decay = -0.01
+	}
+	ltv_third = {
+		core_creation = -0.15
+	}
+	ltv_fourth = {
+		idea_cost = -0.05
+	}
+	ltv_fifth = {
+		land_forcelimit_modifier = 0.25
+	}
+	ltv_sixth2  = {
+		cavalry_cost = -0.2
+		cavalry_shock = 0.25
+		shock_damage = 0.05
+	}
+	ltv_seventh = {
+		manpower_in_culture_group_provinces = 0.25
+	}
+}
+
+LTV6_ideas = { # Empowered Conquest + Formable NI3 buff
+	start = {
+		cavalry_power = 0.2
+		manpower_recovery_speed = 0.1
+	}
+	
+	bonus = {
+		discipline = 0.05
+	}	
+
+	trigger = {
+		tag = LTV
+		religion = orthodox
+		has_country_flag = ltv_evolved_ideas
+		has_country_flag = abf_lit_christian_shared_evolving_idea_flag
+		NOT = {
+			has_country_flag = abf_lit_ORTHODOX_evolving_idea_1
+		}
+	}
+	free = yes
+	
+	ltv_first2 = {
+		yearly_patriarch_authority = 0.01
+		tolerance_own = 3
+	}
+	ltv_second = {
+		army_tradition_decay = -0.01
+	}
+	ltv_third2 = {
+		core_creation = -0.25
+	}
+	ltv_fourth = {
+		idea_cost = -0.05
+	}
+	ltv_fifth = {
+		land_forcelimit_modifier = 0.25
+	}
+	ltv_sixth  = {
+		cavalry_cost = -0.2
+	}
+	ltv_seventh = {
+		manpower_in_culture_group_provinces = 0.25
+	}
+}
+
+LTV7_ideas = { # Empowered Conquest of Rus + Empowered Cossacks
+	start = {
+		cavalry_power = 0.2
+		manpower_recovery_speed = 0.1
+	}
+	
+	bonus = {
+		discipline = 0.05
+	}	
+
+	trigger = {
+		tag = LTV
+		religion = orthodox
+		has_country_flag = abf_lit_christian_shared_evolving_idea_flag
+		has_country_flag = abf_lit_ORTHODOX_evolving_idea_1
+		NOT = {
+			has_country_flag = ltv_evolved_ideas
+		}
+	}
+	free = yes
+	
+	ltv_first = {
+		yearly_patriarch_authority = 0.005
+	}
+	ltv_second = {
+		army_tradition_decay = -0.01
+	}
+	ltv_third2 = {
+		core_creation = -0.25
+	}
+	ltv_fourth = {
+		idea_cost = -0.05
+	}
+	ltv_fifth = {
+		land_forcelimit_modifier = 0.25
+	}
+	ltv_sixth2  = {
+		cavalry_cost = -0.2
+		cavalry_shock = 0.25
+		shock_damage = 0.05
+	}
+	ltv_seventh = {
+		manpower_in_culture_group_provinces = 0.25
+	}
+}
+
+LTV8_ideas = { # All 3
+	start = {
+		cavalry_power = 0.2
+		manpower_recovery_speed = 0.1
+	}
+	
+	bonus = {
+		discipline = 0.05
+	}	
+
+	trigger = {
+		tag = LTV
+		religion = orthodox
+		has_country_flag = abf_lit_christian_shared_evolving_idea_flag
+		has_country_flag = abf_lit_ORTHODOX_evolving_idea_1
+		has_country_flag = ltv_evolved_ideas
+	}
+	free = yes
+	
+	ltv_first2 = {
+		yearly_patriarch_authority = 0.01
+		tolerance_own = 3
+	}
+	ltv_second = {
+		army_tradition_decay = -0.01
+	}
+	ltv_third2 = {
+		core_creation = -0.25
+	}
+	ltv_fourth = {
+		idea_cost = -0.05
+	}
+	ltv_fifth = {
+		land_forcelimit_modifier = 0.25
+	}
+	ltv_sixth2  = {
+		cavalry_cost = -0.2
+		cavalry_shock = 0.25
+		shock_damage = 0.05
+	}
+	ltv_seventh = {
+		manpower_in_culture_group_provinces = 0.25
+	}
+}
+# ]]
+
+# Catholic [[
+LTVC3_ideas = { # Just Crusader buff
+	start = {
+		production_efficiency = 0.1
+		fort_maintenance_modifier = -0.2
+	}
+	
+	bonus = {
+		military_tactics = 0.25
+	}	
+
+	trigger = {
+		tag = LTV
+		religion = catholic
+		has_country_flag = abf_lit_catholic_evolving_idea_1
+		NOT = {
+			has_country_flag = ltvc_evolved_ideas
+		}
+		NOT = {
+			has_country_flag = abf_lit_christian_shared_evolving_idea_flag
+		}
+	}
+	free = yes
+	
+	ltvc_first = {
+		province_warscore_cost = -0.1
+	}
+	ltvc_second2 = {
+		land_morale = 0.15
+		military_tactics = 0.10
+	}
+	ltvc_third = {
+		nobles_loyalty_modifier = 0.05
+		manpower_recovery_speed = 0.1
+	}
+	ltvc_fourth = {
+		papal_influence = 1
+		global_heretic_missionary_strength = 0.02
+	}
+	ltvc_fifth = {
+		enforce_religion_cost = -0.33
+	}
+	ltvc_sixth  = {
+		technology_cost = -0.05
+	}
+	ltvc_seventh = {
+		manpower_in_culture_group_provinces = 0.25
+	}
+}
+
+LTVC4_ideas = { # Just Shared conquest of Rus
+	start = {
+		production_efficiency = 0.1
+		fort_maintenance_modifier = -0.2
+	}
+	
+	bonus = {
+		military_tactics = 0.25
+	}	
+
+	trigger = {
+		tag = LTV
+		religion = catholic
+		has_country_flag = abf_lit_christian_shared_evolving_idea_flag
+		NOT = {
+			has_country_flag = abf_lit_catholic_evolving_idea_1
+		}
+		NOT = {
+			has_country_flag = ltvc_evolved_ideas
+		}
+	}
+	free = yes
+	
+	ltvc_first2 = {
+		province_warscore_cost = -0.1
+		core_creation = -0.10
+	}
+	ltvc_second = {
+		land_morale = 0.15
+	}
+	ltvc_third = {
+		nobles_loyalty_modifier = 0.05
+		manpower_recovery_speed = 0.1
+	}
+	ltvc_fourth = {
+		papal_influence = 1
+		global_heretic_missionary_strength = 0.02
+	}
+	ltvc_fifth = {
+		enforce_religion_cost = -0.33
+	}
+	ltvc_sixth = {
+		technology_cost = -0.05
+	}
+	ltvc_seventh = {
+		manpower_in_culture_group_provinces = 0.25
+	}
+}
+
+LTVC5_ideas = { # Crusader buff + Formable NI
+	start = {
+		production_efficiency = 0.1
+		fort_maintenance_modifier = -0.2
+	}
+	
+	bonus = {
+		military_tactics = 0.25
+	}	
+
+	trigger = {
+		tag = LTV
+		religion = catholic
+		has_country_flag = abf_lit_catholic_evolving_idea_1
+		has_country_flag = ltvc_evolved_ideas
+		NOT = {
+			has_country_flag = abf_lit_christian_shared_evolving_idea_flag
+		}
+	}
+	free = yes
+	
+	ltvc_first = {
+		province_warscore_cost = -0.1
+	}
+	ltvc_second2 = {
+		land_morale = 0.15
+		military_tactics = 0.10
+	}
+	ltvc_third = {
+		nobles_loyalty_modifier = 0.05
+		manpower_recovery_speed = 0.1
+	}
+	ltvc_fourth = {
+		papal_influence = 1
+		global_heretic_missionary_strength = 0.02
+	}
+	ltvc_fifth = {
+		enforce_religion_cost = -0.33
+	}
+	ltvc_sixth = {
+		technology_cost = -0.05
+	}
+	ltvc2_seventh = {
+		manpower_in_culture_group_provinces = 0.35
+	}
+}
+
+LTVC6_ideas = { # Shared + Formable NI
+	start = {
+		production_efficiency = 0.1
+		fort_maintenance_modifier = -0.2
+	}
+	
+	bonus = {
+		military_tactics = 0.25
+	}	
+
+	trigger = {
+		tag = LTV
+		religion = catholic
+		has_country_flag = abf_lit_christian_shared_evolving_idea_flag
+		has_country_flag = ltvc_evolved_ideas
+		NOT = {
+			has_country_flag = abf_lit_catholic_evolving_idea_1
+		}
+	}
+	free = yes
+	
+	ltvc_first = {
+		province_warscore_cost = -0.1
+	}
+	ltvc_second = {
+		land_morale = 0.15
+	}
+	ltvc_third = {
+		nobles_loyalty_modifier = 0.05
+		manpower_recovery_speed = 0.1
+	}
+	ltvc_fourth = {
+		papal_influence = 1
+		global_heretic_missionary_strength = 0.02
+	}
+	ltvc_fifth = {
+		enforce_religion_cost = -0.33
+	}
+	ltvc_sixth = {
+		technology_cost = -0.05
+	}
+	ltvc2_seventh = {
+		manpower_in_culture_group_provinces = 0.35
+	}
+}
+
+LTVC7_ideas = { # Shared + Crusader
+	start = {
+		production_efficiency = 0.1
+		fort_maintenance_modifier = -0.2
+	}
+	
+	bonus = {
+		military_tactics = 0.25
+	}	
+
+	trigger = {
+		tag = LTV
+		religion = catholic
+		has_country_flag = abf_lit_christian_shared_evolving_idea_flag
+		has_country_flag = abf_lit_catholic_evolving_idea_1
+		NOT = {
+			has_country_flag = ltvc_evolved_ideas
+		}
+	}
+	free = yes
+	
+	ltvc_first2 = {
+		province_warscore_cost = -0.1
+		core_creation = -0.10
+	}
+	ltvc_second2 = {
+		land_morale = 0.15
+		military_tactics = 0.10
+	}
+	ltvc_third = {
+		nobles_loyalty_modifier = 0.05
+		manpower_recovery_speed = 0.1
+	}
+	ltvc_fourth = {
+		papal_influence = 1
+		global_heretic_missionary_strength = 0.02
+	}
+	ltvc_fifth = {
+		enforce_religion_cost = -0.33
+	}
+	ltvc_sixth = {
+		technology_cost = -0.05
+	}
+	ltvc_seventh = {
+		manpower_in_culture_group_provinces = 0.25
+	}
+}
+
+LTVC8_ideas = { # All Three
+	start = {
+		production_efficiency = 0.1
+		fort_maintenance_modifier = -0.2
+	}
+	
+	bonus = {
+		military_tactics = 0.25
+	}	
+
+	trigger = {
+		tag = LTV
+		religion = catholic
+		has_country_flag = abf_lit_christian_shared_evolving_idea_flag
+		has_country_flag = abf_lit_catholic_evolving_idea_1
+		has_country_flag = ltvc_evolved_ideas
+	}
+	free = yes
+	
+	ltvc_first2 = {
+		province_warscore_cost = -0.1
+		core_creation = -0.10
+	}
+	ltvc_second2 = {
+		land_morale = 0.15
+		military_tactics = 0.10
+	}
+	ltvc_third = {
+		nobles_loyalty_modifier = 0.05
+		manpower_recovery_speed = 0.1
+	}
+	ltvc_fourth = {
+		papal_influence = 1
+		global_heretic_missionary_strength = 0.02
+	}
+	ltvc_fifth = {
+		enforce_religion_cost = -0.33
+	}
+	ltvc_sixth = {
+		technology_cost = -0.05
+	}
+	ltvc2_seventh = {
+		manpower_in_culture_group_provinces = 0.35
+	}
+}
+# ]]
+
+### ]]]
+
+### ABF Catholic Poland (PLN,PLC,BCM) Evolving Ideas [[[
+
+## ABF Intermarium [[[
+PLCPOL_ideas = { # Polonized fifth replacement 
+	start = {
+		cavalry_cost = -0.1
+		global_autonomy = -0.1
+	}
+	
+	bonus = {
+	 	governing_capacity_modifier = 0.2
+	}
+	
+	trigger = {
+		tag = PLC
+		has_country_flag = abf_pol_catholic_polonized_ni_evolving_idea_1_flag
+		NOT = {
+			has_country_flag = plc_evolved_ideas1
+		}
+		NOT = {
+			has_country_flag = abf_pol_catholic_polonized_ni_evolving_idea_2_flag
+		}
+	}
+	free = yes		#will be added at load.
+	
+	folwark_system = {
+		production_efficiency = 0.15
+	}
+	plc_second = {
+		core_creation = -0.15
+	}
+	peichota_wybraniecka = {
+		global_manpower_modifier = 0.25
+		infantry_power = 0.1
+	}
+	winged_hussars = {
+		cavalry_power = 0.3
+		can_recruit_hussars = yes
+	}
+	plcpol_fifth = {
+		manpower_in_own_culture_provinces = 0.20
+		morale_damage = 0.05
+	}
+	foreign_section = {
+		discipline = 0.05
+	}
+	focus_on_field_defences = {
+		land_morale = 0.15
+	}
+}
+
+PLCPOL2_ideas = { # Polonized second upgrade
+	start = {
+		cavalry_cost = -0.1
+		global_autonomy = -0.1
+	}
+	
+	bonus = {
+	 	governing_capacity_modifier = 0.2
+	}
+	
+	trigger = {
+		tag = PLC
+		has_country_flag = abf_pol_catholic_polonized_ni_evolving_idea_2_flag
+		NOT = {
+			has_country_flag = plc_evolved_ideas1
+		}
+		NOT = {
+			has_country_flag = abf_pol_catholic_polonized_ni_evolving_idea_1_flag
+		}
+	}
+	free = yes		#will be added at load.
+	
+	folwark_system = {
+		production_efficiency = 0.15
+	}
+	plcpol_second = {
+		core_creation = -0.15
+		years_of_nationalism = -5
+	}
+	peichota_wybraniecka = {
+		global_manpower_modifier = 0.25
+		infantry_power = 0.1
+	}
+	winged_hussars = {
+		cavalry_power = 0.3
+		can_recruit_hussars = yes
+	}
+	plc_fifth = {
+		num_accepted_cultures = 3
+	}
+	foreign_section = {
+		discipline = 0.05
+	}
+	focus_on_field_defences = {
+		land_morale = 0.15
+	}
+}
+
+PLCPOL3_ideas = { # Polonized second + fifth upgrade
+	start = {
+		cavalry_cost = -0.1
+		global_autonomy = -0.1
+	}
+	
+	bonus = {
+	 	governing_capacity_modifier = 0.2
+	}
+	
+	trigger = {
+		tag = PLC
+		has_country_flag = abf_pol_catholic_polonized_ni_evolving_idea_2_flag
+		has_country_flag = abf_pol_catholic_polonized_ni_evolving_idea_1_flag
+		NOT = {
+			has_country_flag = plc_evolved_ideas1
+		}
+	}
+	free = yes		#will be added at load.
+	
+	folwark_system = {
+		production_efficiency = 0.15
+	}
+	plcpol_second = {
+		core_creation = -0.15
+		years_of_nationalism = -5
+	}
+	peichota_wybraniecka = {
+		global_manpower_modifier = 0.25
+		infantry_power = 0.1
+	}
+	winged_hussars = {
+		cavalry_power = 0.3
+		can_recruit_hussars = yes
+	}
+	plcpol_fifth = {
+		manpower_in_own_culture_provinces = 0.20
+		morale_damage = 0.05
+	}
+	foreign_section = {
+		discipline = 0.05
+	}
+	focus_on_field_defences = {
+		land_morale = 0.15
+	}
+}
+
+# Zapadoslavian Commonwealth
+
+BCMPOL_ideas = { # Starting Ideas for Polish formed BCM
+	start = {
+		military_tactics = 0.25
+		state_governing_cost = -0.1
+	}
+
+	bonus = {
+		years_of_nationalism = -10
+	}
+	
+	trigger = {
+		tag = BCM
+		was_tag = PLN
+		has_country_flag = abf_catholic_poland_commonwealth_enabled_flag
+		NOT = {
+			has_country_flag = abf_pol_catholic_com_evolving_idea_1_flag
+		}
+		NOT = {
+			has_country_flag = abf_pol_catholic_com_evolving_idea_2_flag
+		}
+	}
+	free = yes		
+	
+	bcmpol_first = {
+		manpower_in_culture_group_provinces = 0.2
+	}
+	bcm_second = {
+		global_trade_goods_size_modifier = 0.1
+	}
+	bcmpol_third = {
+		cavalry_power = 0.33
+		can_recruit_hussars = yes 
+	}
+	hussite_legacy = {
+		technology_cost = -0.1
+	}
+	bcm_fifth = {
+		production_efficiency = 0.2
+	}
+	bcm_sixth = {
+		prestige = 1
+	}
+	bcm_seventh = {
+		land_morale = 0.15
+	}
+}
+
+BCMPOL2_ideas = { # Buffed Hussite Legacy
+	start = {
+		military_tactics = 0.25
+		state_governing_cost = -0.1
+	}
+
+	bonus = {
+		years_of_nationalism = -10
+	}
+	
+	trigger = {
+		tag = BCM
+		was_tag = PLN
+		has_country_flag = abf_catholic_poland_commonwealth_enabled_flag
+		has_country_flag = abf_pol_catholic_com_evolving_idea_1_flag
+		NOT = {
+			has_country_flag = abf_pol_catholic_com_evolving_idea_2_flag
+		}
+	}
+	free = yes		
+	
+	bcmpol_first = {
+		manpower_in_culture_group_provinces = 0.2
+	}
+	bcm_second = {
+		global_trade_goods_size_modifier = 0.1
+	}
+	bcmpol_third = {
+		cavalry_power = 0.33
+		can_recruit_hussars = yes 
+	}
+	bcmpol_fourth2 = {
+		technology_cost = -0.1
+		idea_cost = -0.05
+	}
+	bcm_fifth = {
+		production_efficiency = 0.2
+	}
+	bcm_sixth = {
+		prestige = 1
+	}
+	bcm_seventh = {
+		land_morale = 0.15
+	}
+}
+
+BCMPOL3_ideas = { # Just carpathian ore idea
+	start = {
+		military_tactics = 0.25
+		state_governing_cost = -0.1
+	}
+
+	bonus = {
+		years_of_nationalism = -10
+	}
+	
+	trigger = {
+		tag = BCM
+		was_tag = PLN
+		has_country_flag = abf_catholic_poland_commonwealth_enabled_flag
+		has_country_flag = abf_pol_catholic_com_evolving_idea_2_flag
+		NOT = {
+			has_country_flag = abf_pol_catholic_com_evolving_idea_1_flag
+		}
+	}
+	free = yes		
+	
+	bcmpol_first = {
+		manpower_in_culture_group_provinces = 0.2
+	}
+	bcmpol_second2 = {
+		global_trade_goods_size_modifier = 0.20
+	}
+	bcmpol_third = {
+		cavalry_power = 0.33
+		can_recruit_hussars = yes 
+	}
+	hussite_legacy = {
+		technology_cost = -0.1
+	}
+	bcm_fifth = {
+		production_efficiency = 0.2
+	}
+	bcm_sixth = {
+		prestige = 1
+	}
+	bcm_seventh = {
+		land_morale = 0.15
+	}
+}
+
+BCMPOL4_ideas = { # All buffs together
+	start = {
+		military_tactics = 0.25
+		state_governing_cost = -0.1
+	}
+
+	bonus = {
+		years_of_nationalism = -10
+	}
+	
+	trigger = {
+		tag = BCM
+		was_tag = PLN
+		has_country_flag = abf_catholic_poland_commonwealth_enabled_flag
+		has_country_flag = abf_pol_catholic_com_evolving_idea_2_flag
+		has_country_flag = abf_pol_catholic_com_evolving_idea_1_flag
+		
+	}
+	free = yes		
+	
+	bcmpol_first = {
+		manpower_in_culture_group_provinces = 0.2
+	}
+	bcmpol_second2 = {
+		global_trade_goods_size_modifier = 0.20
+	}
+	bcmpol_third = {
+		cavalry_power = 0.33
+		can_recruit_hussars = yes 
+	}
+	bcmpol_fourth2 = {
+		technology_cost = -0.1
+		idea_cost = -0.05
+	}
+	bcm_fifth = {
+		production_efficiency = 0.2
+	}
+	bcm_sixth = {
+		prestige = 1
+	}
+	bcm_seventh = {
+		land_morale = 0.15
+	}
+}
+
+### ]]]

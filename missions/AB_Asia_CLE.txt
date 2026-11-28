@@ -2649,7 +2649,6 @@ ab_china_fifth = {
 			hidden_effect = {
 				every_owned_province = {
 					limit = {
-						region = mongolia_region
 						culture_group = Mongolian
 					}
 					change_culture = abf_sino_mengguzu_culture

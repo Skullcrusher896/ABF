@@ -1,0 +1,2153 @@
+ab_enable_branching_mission_review = {
+	[[ai_event_id]
+	if = {
+		limit = { ai = yes }
+		country_event = { id = $ai_event_id$ }
+	}
+	]
+	if = {
+		limit = { ai = no }
+		custom_tooltip = BYZ_unlock_branches_decision
+		hidden_effect = {
+			ab_enable_branching_mission_review_of_batch = { key = $key$ }
+			change_variable = {
+				which = ab_can_preview_missions_var
+				value = 1
+			}
+		}
+	}
+}
+
+
+ab_select_current_missions = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_country_flag = ab_can_choose_$key$_1_branching_missions
+				has_country_flag = ab_has_batch_1_active
+			}
+			clr_country_flag = ab_can_choose_$key$_1_branching_missions
+			clr_country_flag = ab_has_batch_1_active
+		}
+		if = {
+			limit = {
+				has_country_flag = ab_can_choose_$key$_2_branching_missions
+				has_country_flag = ab_has_batch_2_active
+			}
+			clr_country_flag = ab_can_choose_$key$_2_branching_missions
+			clr_country_flag = ab_has_batch_2_active
+		}
+		if = {
+			limit = {
+				has_country_flag = ab_can_choose_$key$_3_branching_missions
+				has_country_flag = ab_has_batch_3_active
+			}
+			clr_country_flag = ab_can_choose_$key$_3_branching_missions
+			clr_country_flag = ab_has_batch_3_active
+		}
+		change_variable = {
+			which = ab_can_preview_missions_var
+			value = -1
+		}
+	}
+	ab_select_current_missions_$key$ = yes
+}
+ab_select_current_branch = {
+	custom_tooltip = BYZ_end_preview
+	# hidden_effect = { clr_country_flag = ab_has_batch_$batch$_active }
+	# AB [[[
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_LIT
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = AB_LIT }
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_SEL_LEGALISM_MYSTICISM_NOTMUSLIM
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = AB_SEL_LEGALISM_MYSTICISM_NOTMUSLIM }
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_SEL_ARAB_TURAN
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = AB_SEL_ARAB_TURAN }
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_GLH_TATARIA_HORDE
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = AB_GLH_TATARIA_HORDE }
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_GLH_FAITH_QUESTION
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = AB_GLH_FAITH_QUESTION }
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_SCO_ALBA_GAELDOM_SCOTLAND
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = AB_SCO_ALBA_GAELDOM_SCOTLAND }
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_ALB 
+				batch = $batch$
+			} 
+		}
+		ab_select_current_missions = { key = AB_ALB }
+	}
+	if = {
+		limit = { 
+			ab_can_preview_mission_of_key_and_batch = {
+				key = BOH_RELIGION
+				batch = $batch$
+			} 
+		}
+		ab_select_current_missions = { key = BOH_RELIGION }
+	}
+	if = {
+		limit = { 
+			ab_can_preview_mission_of_key_and_batch = {
+				key = BOH_EXPANSION
+				batch = $batch$
+			} 
+		}
+		ab_select_current_missions = { key = BOH_EXPANSION }
+	}
+	if = {
+		limit = { 
+			ab_can_preview_mission_of_key_and_batch = {
+				key = FRC_HRE_FRANKISH
+				batch = $batch$
+			} 
+		}
+		ab_select_current_missions = { key = FRC_HRE_FRANKISH }
+	}
+	if = {
+		limit = { 
+			ab_can_preview_mission_of_key_and_batch = {
+				key = FRC_SICILIAN_ENGLISH
+				batch = $batch$
+			} 
+		}
+		ab_select_current_missions = { key = FRC_SICILIAN_ENGLISH }
+	}
+	# 1.9.5
+	if = {
+		limit = { 
+			ab_can_preview_mission_of_key_and_batch = {
+				key = HSN
+				batch = $batch$
+			} 
+		}
+		ab_select_current_missions = { key = HSN }
+	}
+	if = {
+		limit = { 
+			ab_can_preview_mission_of_key_and_batch = {
+				key = HSN2
+				batch = $batch$
+			} 
+		}
+		ab_select_current_missions = { key = HSN2 }
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_TEU
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = AB_TEU }
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_NED
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = AB_NED }
+	}
+	#FRA
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = FRA1_BRANCHING
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = FRA1_BRANCHING }
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = FRA2_BRANCHING
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = FRA2_BRANCHING }
+	}
+	#NCI
+	if = {
+		limit = { 
+			ab_can_preview_mission_of_key_and_batch = {
+				key = NCI_RELIGION
+				batch = $batch$
+			} 
+		}
+		ab_select_current_missions = { key = NCI_RELIGION }
+	}
+	# 1.10
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = ADU_BRANCHING
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = ADU_BRANCHING }
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = XBH_BRANCHING
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = XBH_BRANCHING }
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = OTR_BRANCHING
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = OTR_BRANCHING }
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = HMD_BRANCHING
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = HMD_BRANCHING }
+	}
+	# ]]]
+	### ABF MISSION PREVIEWS [[[
+	##---Catholic Poland---##
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = ABF_CATHOLIC_POL1_BRANCHING
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = ABF_CATHOLIC_POL1_BRANCHING }
+	}
+	##---------------------##
+	##---Tocharia---##
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = ABF_TCR1_BRANCHING
+				batch = $batch$
+			}
+		}
+		ab_select_current_missions = { key = ABF_TCR1_BRANCHING }
+	}
+	##---------------------##
+	### ]]]
+}
+
+ab_clear_all_branching_flags = {
+	# AB [[[
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_LIT
+				batch = $batch$
+			}
+		}
+		clr_country_flag = lithuania_pagan_path
+		clr_country_flag = lithuania_catholic_path
+		clr_country_flag = lithuania_orthodox_path
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_SEL_LEGALISM_MYSTICISM_NOTMUSLIM
+				batch = $batch$
+			}
+		}
+		clr_country_flag = tur_chose_legalism
+		clr_country_flag = tur_chose_mysticism
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_SEL_ARAB_TURAN
+				batch = $batch$
+			}
+		}
+		clr_country_flag = seljuk_arab
+		clr_country_flag = seljuk_turan
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_GLH_TATARIA_HORDE
+				batch = $batch$
+			}
+		}
+		clr_country_flag = glh_european_tree
+		clr_country_flag = glh_horde_tree
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_GLH_FAITH_QUESTION
+				batch = $batch$
+			}
+		}
+		clr_country_flag = glh_picked_orthodox
+		clr_country_flag = glh_picked_sunni
+		clr_country_flag = glh_picked_buddhist
+		clr_country_flag = glh_picked_tengri
+		clr_country_flag = glh_picked_judaism
+		clr_country_flag = glh_picked_nestorian
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_SCO_ALBA_GAELDOM_SCOTLAND
+				batch = $batch$
+			}
+		}
+		clr_country_flag = kingdom_alba
+		clr_country_flag = kingdom_gaeldom
+		clr_country_flag = kingdom_scotland
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_ALB
+				batch = $batch$
+			}
+		}
+		clr_country_flag = alb_illyrian_path
+		clr_country_flag = alb_latin_path
+	}
+	# BOH
+	if = {
+	    limit = { 
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = BOH_RELIGION
+				batch = $batch$ 
+			} 
+		}
+	    clr_country_flag = boh_catholic_missions
+	    clr_country_flag = boh_hussite_missions
+	}
+	if = {
+	    limit = { 
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = BOH_EXPANSION
+				batch = $batch$ 
+			} 
+		}
+	    clr_country_flag = bohemia_slavic_missions
+	    clr_country_flag = bohemia_germanic_missions
+	}
+	if = {
+	    limit = { 
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = FRC_HRE_FRANKISH
+				batch = $batch$ 
+			} 
+		}
+	    clr_country_flag = frc_hre_focus
+	    clr_country_flag = frc_frankish_focus
+	}
+	if = {
+	    limit = { 
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = FRC_SICILIAN_ENGLISH
+				batch = $batch$ 
+			} 
+		}
+	    clr_country_flag = frc_english_focus
+	    clr_country_flag = frc_sicilian_focus
+	}
+	#FRA
+	if = {
+	    limit = { 
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = FRA1_BRANCHING
+				batch = $batch$ 
+			} 
+		}
+	    clr_country_flag = fra_monarchy_focus
+	    clr_country_flag = fra_communist_focus
+	}
+	if = {
+	    limit = { 
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = FRA2_BRANCHING
+				batch = $batch$ 
+			} 
+		}
+	    clr_country_flag = fra_army_focus
+	    clr_country_flag = fra_navy_focus
+	}
+	# HSN
+	if = {
+	    limit = { 
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = HSN
+				batch = $batch$ 
+			} 
+		}
+	    clr_country_flag = hsn_unlock_anatolian_alliance
+	    clr_country_flag = hsn_unlock_anatolian_conquest
+	}
+	if = {
+	    limit = { 
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = HSN2
+				batch = $batch$ 
+			} 
+		}
+	    clr_country_flag = hsn_unlock_persian_alliance
+	    clr_country_flag = hsn_unlock_persian_conquest
+	}
+    #TEU
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_TEU
+				batch = $batch$
+			}
+		}
+		clr_country_flag = ab_teu_hre_missions
+		clr_country_flag = ab_teu_ger_missions
+		clr_country_flag = ab_teu_horde_missions
+	}
+	# NED
+	if = {
+		limit = { ab_can_preview_mission_of_key_and_batch = { key = AB_NED batch = $batch$ } }
+		clr_country_flag = ned_baltic_focus
+		clr_country_flag = ned_british_focus
+		clr_country_flag = ned_german_focus
+		clr_country_flag = ned_dutch_focus
+	}
+	# NCI
+	if = {
+	    limit = { 
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = NCI_RELIGION
+				batch = $batch$ 
+			} 
+		}
+	    clr_country_flag = nci_orthodox_path
+	    clr_country_flag = nci_hellenic_path
+	}
+	# 1.10
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = ADU_BRANCHING
+				batch = $batch$
+			}
+		}
+	    clr_country_flag = adu_iberian_focus
+	    clr_country_flag = adu_maghrebi_focus
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = XBH_BRANCHING
+				batch = $batch$
+			}
+		}
+		clr_country_flag = xbh_jewish_path
+		clr_country_flag = xbh_syncretic_path
+	}
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = OTR_BRANCHING
+				batch = $batch$
+			}
+		}
+	    clr_country_flag = koj_unity_missions
+	    clr_country_flag = koj_tolerance_missions
+	}
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = HMD_BRANCHING
+				batch = $batch$
+			}
+		}
+	    clr_country_flag = hmd_western_focus
+	    clr_country_flag = hmd_mamluk_focus
+	}
+	# ]]]
+	### ABF MISSION PREVIEWS [[[
+	##---Catholic Poland---##
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = ABF_CATHOLIC_POL1_BRANCHING
+				batch = $batch$
+			}
+		}
+		clr_country_flag = abf_catholic_poland_commonwealth_enabled_flag
+		clr_country_flag = abf_catholic_poland_intermarium_enabled_flag
+	}
+	##---------------------##
+	##---Tocharia---##
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = ABF_TCR1_BRANCHING
+				batch = $batch$
+			}
+		}
+		clr_country_flag = abf_tcr_india_path
+		clr_country_flag = abf_tcr_persia_path
+		clr_country_flag = abf_tcr_china_path
+	}
+	##---------------------##
+	### ]]]
+}
+
+ab_preview_mission_branch_1 = {
+	# AB [[[
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_LIT
+				batch = $batch$
+			}
+		}
+		set_country_flag = lithuania_pagan_path
+		custom_tooltip = lithuania_pagan_path_preview_tt
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_SEL_LEGALISM_MYSTICISM_NOTMUSLIM
+				batch = $batch$
+			}
+		}
+		set_country_flag = tur_chose_legalism
+		custom_tooltip = tur_chose_legalism_preview_tt
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_SEL_ARAB_TURAN
+				batch = $batch$
+			}
+		}
+		set_country_flag = seljuk_arab
+		custom_tooltip = ab_seljuk_arab_preview_tt
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_GLH_TATARIA_HORDE
+				batch = $batch$
+			}
+		}
+		set_country_flag = glh_european_tree
+		custom_tooltip = glh_european_tree_preview_tt
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_GLH_FAITH_QUESTION
+				batch = $batch$
+			}
+		}
+		set_country_flag = glh_picked_orthodox
+		custom_tooltip = glh_picked_orthodox_preview_tt
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_SCO_ALBA_GAELDOM_SCOTLAND
+				batch = $batch$
+			}
+		}
+		set_country_flag = kingdom_alba
+		custom_tooltip = kingdom_alba_preview_tt
+	}
+	# Albania 100k
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_ALB
+				batch = $batch$
+			}
+		}
+		set_country_flag = alb_illyrian_path
+		custom_tooltip = alb_illyrian_path_preview_tt
+	}
+	## BOH
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = BOH_RELIGION
+				batch = $batch$
+			}
+		}
+	    set_country_flag = boh_catholic_missions
+	    custom_tooltip = boh_catholic_missions_preview_tt
+	}
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = BOH_EXPANSION
+				batch = $batch$
+			}
+		}
+	    set_country_flag = bohemia_slavic_missions
+	    custom_tooltip = bohemia_slavic_missions_preview_tt
+	}
+	## FRC
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = FRC_HRE_FRANKISH
+				batch = $batch$
+			}
+		}
+	    set_country_flag = frc_hre_focus
+	    custom_tooltip = frc_hre_focus_preview_tt
+	}
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = FRC_SICILIAN_ENGLISH
+				batch = $batch$
+			}
+		}
+	    set_country_flag = frc_sicilian_focus
+	    custom_tooltip = frc_sicilian_focus_preview_tt
+	}
+	# FRA
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = FRA1_BRANCHING
+				batch = $batch$
+			}
+		}
+	    set_country_flag = fra_monarchy_focus
+	    custom_tooltip = fra_monarchy_focus_preview_tt
+	}
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = FRA2_BRANCHING
+				batch = $batch$
+			}
+		}
+	    set_country_flag = fra_army_focus
+	    custom_tooltip = fra_army_focus_preview_tt
+	}
+	#HSN
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = HSN
+				batch = $batch$
+			}
+		}
+	    set_country_flag = hsn_unlock_anatolian_alliance
+	    custom_tooltip = hsn_anatolia_ally_preview_tt
+	}
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = HSN2
+				batch = $batch$
+			}
+		}
+	    set_country_flag = hsn_unlock_persian_alliance
+	    custom_tooltip = hsn_persian_ally_preview_tt
+	}
+	#TEU
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_TEU
+				batch = $batch$
+			}
+		}
+		set_country_flag = ab_teu_hre_missions
+		custom_tooltip = ab_teu_hre_missions_preview_tt
+	}
+	#NED
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_NED
+				batch = $batch$
+			}
+		}
+		set_country_flag = ned_baltic_focus
+		custom_tooltip = ned_baltic_focus_preview_tt
+	}
+	## NCI
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = NCI_RELIGION
+				batch = $batch$
+			}
+		}
+	    set_country_flag = nci_orthodox_path
+	    custom_tooltip = nci_orthodox_path_preview_tt
+	}
+	# 1.10
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = ADU_BRANCHING
+				batch = $batch$
+			}
+		}
+	    set_country_flag = adu_iberian_focus
+	    custom_tooltip = adu_iberian_focus_preview_tt
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = XBH_BRANCHING
+				batch = $batch$
+			}
+		}
+		set_country_flag = xbh_jewish_path
+		custom_tooltip = xbh_jewish_path_preview_tt
+	}
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = OTR_BRANCHING
+				batch = $batch$
+			}
+		}
+	    set_country_flag = koj_unity_missions
+	    custom_tooltip = otr_religious_branch_preview_tt
+	}
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = HMD_BRANCHING
+				batch = $batch$
+			}
+		}
+	    set_country_flag = hmd_western_focus
+	    custom_tooltip = hmd_western_branch_preview_tt
+	}
+	# ]]]
+	### ABF MISSION PREVIEWS [[[
+	##---Catholic Poland---##
+	if = { # 1.) Branch 1: ABF Intermarium
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = ABF_CATHOLIC_POL1_BRANCHING
+				batch = $batch$
+			}
+		}
+		set_country_flag = abf_catholic_poland_intermarium_enabled_flag
+		custom_tooltip = abf_catholic_intermarium_branch_preview_tt
+	}
+	##---------------------##
+	##---Tocharia---##
+	if = { # 1.) Branch 1: Kushan/India
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = ABF_TCR1_BRANCHING
+				batch = $batch$
+			}
+		}
+		set_country_flag = abf_tcr_india_path
+		custom_tooltip = abf_tcr_india_branch_preview_tt
+	}
+	##---------------------##
+	### ]]]
+}
+
+ab_preview_mission_branch_2 = {
+	# AB [[[
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_LIT
+				batch = $batch$
+			}
+		}
+		set_country_flag = lithuania_orthodox_path
+		custom_tooltip = lithuania_orthodox_path_preview_tt
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_SEL_LEGALISM_MYSTICISM_NOTMUSLIM
+				batch = $batch$
+			}
+		}
+		set_country_flag = tur_chose_mysticism
+		custom_tooltip = tur_chose_mysticism_preview_tt
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_SEL_ARAB_TURAN
+				batch = $batch$
+			}
+		}
+		set_country_flag = seljuk_turan
+		custom_tooltip = ab_seljuk_turan_preview_tt
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_GLH_TATARIA_HORDE
+				batch = $batch$
+			}
+		}
+		set_country_flag = glh_horde_tree
+		custom_tooltip = glh_horde_tree_preview_tt
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_GLH_FAITH_QUESTION
+				batch = $batch$
+			}
+		}
+		set_country_flag = glh_picked_sunni
+		custom_tooltip = glh_picked_sunni_preview_tt
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_SCO_ALBA_GAELDOM_SCOTLAND
+				batch = $batch$
+			}
+		}
+		set_country_flag = kingdom_gaeldom
+		custom_tooltip = kingdom_gaeldom_preview_tt
+	}
+	# Albania 100k
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_ALB
+				batch = $batch$
+			}
+		}
+		set_country_flag = alb_latin_path
+		custom_tooltip = alb_latin_path_preview_tt
+	}
+	## BOH
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = BOH_RELIGION
+				batch = $batch$
+			}
+		}
+	    set_country_flag = boh_hussite_missions
+	    custom_tooltip = boh_hussite_missions_preview_tt
+	}
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = BOH_EXPANSION
+				batch = $batch$
+			}
+		}
+	    set_country_flag = bohemia_germanic_missions
+	    custom_tooltip = bohemia_germanic_missions_preview_tt
+	}
+	## FRC
+	if = {
+        limit = {
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = FRC_HRE_FRANKISH
+				batch = $batch$
+			}
+		}
+        set_country_flag = frc_frankish_focus
+        custom_tooltip = frc_frankish_focus_preview_tt
+	}
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = FRC_SICILIAN_ENGLISH
+				batch = $batch$
+			}
+		}
+	    set_country_flag = frc_english_focus
+	    custom_tooltip = frc_english_focus_preview_tt
+	}
+	#FRA
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = FRA1_BRANCHING
+				batch = $batch$
+			}
+		}
+	    set_country_flag = fra_communist_focus
+	    custom_tooltip = fra_communist_focus_preview_tt
+	}
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = FRA2_BRANCHING
+				batch = $batch$
+			}
+		}
+	    set_country_flag = fra_navy_focus
+	    custom_tooltip = fra_navy_focus_preview_tt
+	}
+	#HSN
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = HSN
+				batch = $batch$
+			}
+		}
+	    set_country_flag = hsn_unlock_anatolian_conquest
+	    custom_tooltip = hsn_anatolia_conquest_preview_tt
+	}
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = HSN2
+				batch = $batch$
+			}
+		}
+	    set_country_flag = hsn_unlock_persian_conquest
+	    custom_tooltip = hsn_persian_conquest_preview_tt
+	}
+    #TEU
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_TEU
+				batch = $batch$
+			}
+		}
+		set_country_flag = ab_teu_ger_missions
+		custom_tooltip = ab_teu_ger_missions_preview_tt
+	}
+	#NED
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_NED
+				batch = $batch$
+			}
+		}
+		set_country_flag = ned_british_focus
+		custom_tooltip = ned_british_focus_preview_tt
+	}
+	## NCI
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = { 
+				key = NCI_RELIGION
+				batch = $batch$
+			}
+		}
+	    set_country_flag = nci_hellenic_path
+	    custom_tooltip = nci_hellenic_path_preview_tt
+	}
+	# 1.10
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = ADU_BRANCHING
+				batch = $batch$
+			}
+		}
+	    set_country_flag = adu_maghrebi_focus
+	    custom_tooltip = adu_maghrebi_focus_preview_tt
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = XBH_BRANCHING
+				batch = $batch$
+			}
+		}
+		set_country_flag = xbh_syncretic_path
+		custom_tooltip = xbh_syncretic_path_preview_tt
+	}
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = OTR_BRANCHING
+				batch = $batch$
+			}
+		}
+	    set_country_flag = koj_tolerance_missions
+	    custom_tooltip = otr_tolerance_branch_preview_tt
+	}
+	if = {
+	    limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = HMD_BRANCHING
+				batch = $batch$
+			}
+		}
+	    set_country_flag = hmd_mamluk_focus
+	    custom_tooltip = hmd_mamluk_branch_preview_tt
+	}
+	# ]]]
+	### ABF MISSION PREVIEWS [[[
+	##---Catholic Poland---##
+	if = { # 2.) Branch 2: West Slavic Commonwealth
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = ABF_CATHOLIC_POL1_BRANCHING
+				batch = $batch$
+			}
+		}
+		set_country_flag = abf_catholic_poland_commonwealth_enabled_flag
+		custom_tooltip = abf_catholic_commonwealth_branch_preview_tt
+	}
+	##---------------------##
+	##---Tocharia---##
+	if = { # 1.) Branch 2: Persian
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = ABF_TCR1_BRANCHING
+				batch = $batch$
+			}
+		}
+		set_country_flag = abf_tcr_persia_path
+		custom_tooltip = abf_tcr_persia_branch_preview_tt
+	}
+	##---------------------##
+	### ]]]
+}
+ab_preview_mission_branch_3 = {
+	# AB [[[
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_LIT
+				batch = $batch$
+			}
+		}
+		set_country_flag = lithuania_catholic_path
+		custom_tooltip = lithuania_catholic_path_preview_tt
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_GLH_FAITH_QUESTION
+				batch = $batch$
+			}
+		}
+		set_country_flag = glh_picked_buddhist
+		custom_tooltip = glh_picked_buddhist_preview_tt
+	}
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_SCO_ALBA_GAELDOM_SCOTLAND
+				batch = $batch$
+			}
+		}
+		set_country_flag = kingdom_scotland
+		custom_tooltip = kingdom_scotland_preview_tt
+	}
+	#TEU
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_TEU
+				batch = $batch$
+			}
+		}
+		set_country_flag = ab_teu_horde_missions
+		custom_tooltip = ab_teu_horde_missions_preview_tt
+	}
+	#NED
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_NED
+				batch = $batch$
+			}
+		}
+		set_country_flag = ned_german_focus
+		custom_tooltip = ned_german_focus_preview_tt
+	}
+	# ]]]
+	### ABF MISSION PREVIEWS [[[
+	##---Tocharia---##
+	if = { # 3.) Branch 3: Chinese
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = ABF_TCR1_BRANCHING
+				batch = $batch$
+			}
+		}
+		set_country_flag = abf_tcr_china_path
+		custom_tooltip = abf_tcr_china_branch_preview_tt
+	}
+	##---------------------##
+	### ]]]
+}
+ab_preview_mission_branch_4 = {
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_GLH_FAITH_QUESTION
+				batch = $batch$
+			}
+		}
+		set_country_flag = glh_picked_tengri
+		custom_tooltip = glh_picked_tengri_preview_tt
+	}
+	#NED
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_NED
+				batch = $batch$
+			}
+		}
+		set_country_flag = ned_dutch_focus
+		custom_tooltip = ned_dutch_focus_preview_tt
+	}
+}
+ab_preview_mission_branch_5 = {
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_GLH_FAITH_QUESTION
+				batch = $batch$
+			}
+		}
+		set_country_flag = glh_picked_judaism
+		custom_tooltip = glh_picked_judaism_preview_tt
+	}
+}
+ab_preview_mission_branch_6 = {
+	if = {
+		limit = {
+			ab_can_preview_mission_of_key_and_batch = {
+				key = AB_GLH_FAITH_QUESTION
+				batch = $batch$
+			}
+		}
+		set_country_flag = glh_picked_nestorian
+		custom_tooltip = glh_picked_nestorian_preview_tt
+	}
+}
+ab_preview_mission_branch = {
+	ab_clear_all_branching_flags = { batch = $batch$ }
+	ab_preview_mission_branch_$branch$ = { batch = $batch$ }
+	hidden_effect = { swap_non_generic_missions = yes }
+}
+ab_enable_branching_mission_review_of_batch = {
+	if = {
+		limit = { not = { has_country_flag = ab_has_batch_1_active } }
+		set_country_flag = ab_has_batch_1_active
+		set_country_flag = ab_can_choose_$key$_1_branching_missions
+	}
+	else_if = {
+		limit = { not = { has_country_flag = ab_has_batch_2_active } }
+		set_country_flag = ab_has_batch_2_active
+		set_country_flag = ab_can_choose_$key$_2_branching_missions
+	}
+	else_if = {
+		limit = { not = { has_country_flag = ab_has_batch_3_active } }
+		set_country_flag = ab_has_batch_3_active
+		set_country_flag = ab_can_choose_$key$_3_branching_missions
+	}
+	else = {
+		log = "Too many mission batches active at the same time. Make sure that any given moment only 3 batches are active to preview"
+	}
+}
+
+ab_select_current_missions_AB_LIT = {
+	if = {
+		limit = {
+			has_country_flag = lithuania_orthodox_path
+		}
+		custom_tooltip = AB_EMPTY
+
+		change_tag = LTV
+		change_religion = orthodox
+		swap_free_idea_group = yes
+		capital_scope = { change_religion = orthodox }
+		add_country_modifier = {
+			name = "gh_conversion"
+			duration = 3650
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = lithuania_catholic_path }
+		custom_tooltip = AB_EMPTY
+		
+		change_tag = LTV
+		override_country_name = LIT
+		change_religion = catholic
+		swap_free_idea_group = yes
+		capital_scope = { change_religion = catholic }
+		add_country_modifier = {
+			name = "gh_conversion"
+			duration = 3650
+		}
+	}
+}
+
+ab_select_current_missions_AB_SEL_LEGALISM_MYSTICISM_NOTMUSLIM = {
+	if = {
+		limit = { has_country_flag = tur_chose_legalism }
+		custom_tooltip = AB_EMPTY
+
+		add_country_modifier = {
+			name = tur_embraced_legalism_modifier
+			duration = 18250
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = tur_chose_mysticism }
+		custom_tooltip = AB_EMPTY
+		
+		add_country_modifier = {
+			name = tur_embraced_mysticism_modifier
+			duration = 18250
+		}
+	}
+}
+
+ab_select_current_missions_AB_SEL_ARAB_TURAN = {
+	if = {
+		limit = { has_country_flag = seljuk_arab }
+		custom_tooltip = AB_EMPTY
+		custom_tooltip = SELJUK_ARABIZATION
+		hidden_effect = {
+			move_turkish_into_levantine_group = yes
+			replace_culture_with_effect = {
+				new_culture = turkish_new
+				old_culture_1 = abazerbaijani
+			}
+		}
+		custom_tooltip = AB_EMPTY
+		maghreb_region = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = {  is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = seljuk_turan }
+		custom_tooltip = AB_EMPTY
+		custom_tooltip = SELJUK_TURAN
+		custom_tooltip = AB_EMPTY
+		crimea_region = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = {  is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		caucasia_region = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = {  is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+	}
+}
+
+ab_select_current_missions_AB_GLH_TATARIA_HORDE = {
+	set_country_flag = glh_can_convert
+	clr_country_flag = glh_unlocked_mission_tree
+
+	if = {
+		limit = { has_country_flag = glh_european_tree }
+		custom_tooltip = AB_EMPTY
+		
+		custom_tooltip = GLH_EUROPEAN_TREE
+
+		custom_tooltip = AB_EMPTY
+
+		override_country_name = TATARIA
+		hidden_effect = {
+			change_government = monarchy
+		}
+		swap_free_idea_group = yes
+		add_government_reform = tataria_kingdom
+		hidden_effect = {
+			change_estate_land_share = {
+				estate = estate_nomadic_tribes
+				share = -50
+			}
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = glh_horde_tree }
+		custom_tooltip = AB_EMPTY
+
+		custom_tooltip = GLH_HORDE_TREE
+	}
+}
+
+ab_select_current_missions_AB_GLH_FAITH_QUESTION = {
+	clr_country_flag = glh_can_convert
+
+	custom_tooltip = AB_EMPTY
+	
+	if = {
+		limit = {
+			has_country_flag = glh_picked_orthodox
+		}
+		change_religion = orthodox
+		capital_scope = {
+			change_religion = orthodox
+		}
+		add_country_modifier = {
+			name = "gh_conversion"
+			duration = 3650
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = glh_picked_sunni }
+		change_religion = sunni
+		capital_scope = {
+			change_religion = sunni
+		}
+		add_country_modifier = {
+			name = "gh_conversion"
+			duration = 3650
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = glh_picked_buddhist }
+		change_religion = vajrayana
+		capital_scope = {
+			change_religion = vajrayana
+		}
+		hidden_effect = {
+			add_prestige = 100
+			add_stability = 1
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = glh_picked_tengri }
+		add_stability = 1
+	}
+	else_if = {
+		limit = { has_country_flag = glh_picked_judaism }
+		change_religion = jewish
+		capital_scope = {
+			change_religion = jewish
+		}
+		add_country_modifier = {
+			name = "gh_conversion"
+			duration = 3650
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = glh_picked_nestorian
+		}
+		change_religion = nestorian
+		capital_scope = {
+			change_religion = nestorian
+		}
+		add_country_modifier = {
+			name = "gh_conversion"
+			duration = 3650
+		}
+	}
+
+	set_country_flag = glh_has_picked_religion
+}
+
+ab_select_current_missions_AB_SCO_ALBA_GAELDOM_SCOTLAND = {}
+ab_select_current_missions_AB_ALB = {
+	if = {
+		limit = {
+			has_country_flag = alb_illyrian_path
+		}
+		add_country_modifier = {
+			name = alb_revival
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = alb_latin_path
+		}
+		change_religion = catholic
+		add_country_modifier = {
+			name = alb_champion
+			duration = -1
+		}
+	}
+}
+
+ab_select_current_missions_BOH_RELIGION = {}
+ab_select_current_missions_BOH_EXPANSION = {
+
+	if = {
+		limit = {
+			has_country_flag = bohemia_germanic_missions
+		}
+		# To avoid dumb stuff
+		custom_tooltip = AB_EMPTY
+
+		custom_tooltip = BOH_GERMAN_CLAIM
+		hidden_effect = {
+			every_neighbor_province = {
+				limit = {
+					culture_group = germanic
+					NOT = { owned_by = ROOT }
+					NOT = { is_permanent_claim = ROOT	}
+					NOT = { is_core = ROOT	}
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+}
+ab_select_current_missions_FRC_HRE_FRANKISH = {
+	if = {
+		limit = { has_country_flag = frc_frankish_focus }
+		custom_tooltip = AB_EMPTY
+		
+		wallonia_area = {
+			limit = {
+				NOT = { is_permanent_claim = ROOT	}
+				NOT = { is_core = ROOT	}
+			}
+			add_permanent_claim = ROOT
+		}
+		lower_rhineland_area = {
+			limit = {
+				NOT = { is_permanent_claim = ROOT	}
+				NOT = { is_core = ROOT	}
+			}
+			add_permanent_claim = ROOT
+		}
+		piedmont_area = {
+			limit = {
+				NOT = { is_permanent_claim = ROOT	}
+				NOT = { is_core = ROOT	}
+			}
+			add_permanent_claim = ROOT
+		}
+		liguria_area = {
+			limit = {
+				NOT = { is_permanent_claim = ROOT	}
+				NOT = { is_core = ROOT	}
+			}
+			add_permanent_claim = ROOT
+		}
+		lombardy_area = {
+			limit = {
+				NOT = { is_permanent_claim = ROOT	}
+				NOT = { is_core = ROOT	}
+			}
+			add_permanent_claim = ROOT
+		}
+	}
+}
+ab_select_current_missions_FRC_SICILIAN_ENGLISH = {
+	if = {
+		limit = { has_country_flag = frc_sicilian_focus }
+		custom_tooltip = AB_EMPTY
+		
+		sicily_area = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		western_sicily_area = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+	}
+}
+ab_select_current_missions_FRA1_BRANCHING = {
+	if = {
+		limit = { has_country_flag = fra_monarchy_focus }
+		add_stability = -1
+		random_province = {
+			limit = {
+				region = france_region
+				owned_by = ROOT
+			}
+			leadered_peasant_rebels = 20
+		}
+		random_province = {
+			limit = {
+				region = france_region
+				owned_by = ROOT
+			}
+			leadered_peasant_rebels = 20
+		}
+		custom_tooltip = AB_EMPTY
+		country_event = { id = ab_france.1 }
+		custom_tooltip = AB_EMPTY
+		set_government_rank = 2
+		add_government_reform = fraelective
+		hidden_effect = {
+			swap_free_idea_group = yes
+		}
+		
+	}
+	else_if = {
+		limit = { has_country_flag = fra_communist_focus }
+		custom_tooltip = AB_EMPTY
+		custom_tooltip = FRA_release_appanages
+		define_ruler = {
+			claim = 75
+		}
+		set_government_rank = 2
+		change_government = republic
+		add_government_reform = frarepublic
+		hidden_effect = {
+			set_variable = {
+				which = fraBattleCount
+				value = 0
+			}
+			set_country_flag = ab_fra_win_battles_against_monarchy_check
+			set_global_flag = AB_FRA_REPUBLIC_RISE
+			swap_free_idea_group = yes
+			every_subject_country = {
+				restore_country_color = yes
+			}
+			release_all_subjects = yes
+		}
+	}
+}
+ab_select_current_missions_FRA2_BRANCHING = {}
+ab_select_current_missions_HSN = {}
+ab_select_current_missions_HSN2 = {}
+ab_select_current_missions_AB_TEU = {
+	if = {
+		limit = {
+			has_country_flag = ab_teu_hre_missions
+		}
+		if = {
+			limit = {
+				tag = TEU
+			}
+			change_tag = PRU
+			hidden_effect = {
+				country_event = { id = ab_brapru.9 }
+			}
+		}
+		else = {
+			change_tag = LVI
+		}
+		hidden_effect = {
+			unlock_government_reform = {
+				government_reform = prussian_monarchy
+			}
+		}
+		swap_free_idea_group = yes
+		custom_tooltip = AB_EMPTY
+		add_papal_influence = 100
+		add_country_modifier = {
+			name = teu_counter_reformist
+			duration = -1
+		}
+		change_government = monarchy
+		add_government_reform = prussian_monarchy
+	}
+	else_if = {
+		limit = {
+			has_country_flag = ab_teu_ger_missions
+		}
+		if = {
+			limit = {
+				tag = TEU
+			}
+			change_tag = PRU
+			hidden_effect = {
+				country_event = { id = ab_brapru.9 }
+			}
+		}
+		else = {
+			change_tag = LVI
+		}
+		hidden_effect = {
+			unlock_government_reform = {
+				government_reform = prussian_monarchy
+			}
+		}
+		change_religion = protestant
+		capital_scope = {
+			change_religion = protestant
+		}
+		swap_free_idea_group = yes
+		custom_tooltip = AB_EMPTY
+		change_government = monarchy
+		add_government_reform = prussian_monarchy
+		custom_tooltip = AB_EMPTY
+		add_country_modifier = {
+			name = gh_conversion
+			duration = 3650
+		}
+		north_german_region = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_claim = ROOT
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = ab_teu_horde_missions
+		}
+		override_country_name = BALTICORDER
+		custom_tooltip = TEU_COUNTER_REFORMATION
+		hidden_effect = {
+			capital_scope = {
+				add_reform_center = catholic
+			}
+			REB = {
+				change_variable = {
+					which = ab_counter_reformation_center_spawned_count_var
+					value = 1
+				}
+			}
+		}
+		custom_tooltip = AB_EMPTY
+		carpathia_region = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		ruthenia_region = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		russia_region = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+	}
+}
+ab_select_current_missions_AB_NED = {
+	if = {
+		limit = {
+			has_country_flag = ned_baltic_focus
+		}
+		create_admiral = { tradition = 80 }
+		add_country_modifier = {
+			name = ned_build_dutch_fleet
+			duration = 7300
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = ned_british_focus
+		}
+		add_power_projection = {
+			type = mission_rewards_power_projection
+			amount = 20
+		}
+		add_country_modifier = {
+			name = ned_build_dutch_fleet
+			duration = 7300
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = ned_german_focus
+		}
+		add_army_tradition_or_mil_power = { amount = 15 }
+		add_country_modifier = {
+			name = ned_inland_expansion
+			duration = 7300
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = ned_dutch_focus
+		}
+		add_stability_or_adm_power = yes
+		add_country_modifier = {
+			name = ned_inland_expansion
+			duration = 7300
+		}
+	}
+}
+
+ab_select_current_missions_NCI_RELIGION = {
+
+}
+ab_select_current_missions_ADU_BRANCHING = {
+
+}
+ab_select_current_missions_XBH_BRANCHING = {
+	if = {
+		limit = { has_country_flag = xbh_jewish_path }
+		custom_tooltip = AB_EMPTY
+		add_country_modifier = {
+			name = xbh_chosen_jew_path_mod
+			duration = 9125
+		}
+		basra_area = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		iraq_arabi_area = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		al_jazira_area = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = xbh_syncretic_path }
+		custom_tooltip = AB_EMPTY
+		add_country_modifier = {
+			name = xbh_chosen_syncretic_path_mod
+			duration = 9125
+		}
+	}
+}
+ab_select_current_missions_OTR_BRANCHING = {}
+ab_select_current_missions_HMD_BRANCHING = {
+	if = {
+		limit = {
+			has_country_flag = hmd_western_focus
+		}
+		add_government_reform = iqta
+		set_country_flag = hmd_western_selected
+		custom_tooltip = AB_EMPTY
+		custom_tooltip = HMD_western_preview_warning_tt
+		hidden_effect = {
+			add_country_modifier = {
+				name = hmd_west_no_slaves
+				hidden = yes
+				duration = -1
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = hmd_mamluk_focus
+		}
+		custom_tooltip = AB_EMPTY
+		custom_tooltip = HMD_mamluk_preview_warning_tt
+		set_country_flag = hmd_mamluk_selected
+		hidden_effect = {
+			add_country_modifier = {
+				name = hmd_mamluk_yes_slaves
+				hidden = yes
+				duration = -1
+			}
+		}
+	}
+}
+
+### ABF MISSION PREVIEWS [[[
+##--Catholic Poland--##
+ab_select_current_missions_ABF_CATHOLIC_POL1_BRANCHING = {
+	if = { # 1.) Choosing Intermarium
+		limit = {
+			has_country_flag = abf_catholic_poland_intermarium_enabled_flag
+		}
+		east_prussia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		west_prussia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		podlasie_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		volhynia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		red_ruthenia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+	}
+	else_if = { # 2.) Choosing Commonwealth Effects
+		limit = {
+			has_country_flag = abf_catholic_poland_commonwealth_enabled_flag
+		}
+		hidden_effect = {
+			set_country_flag = unlock_polish_ability_flag
+		}
+		east_prussia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		west_prussia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		moravia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		slovakia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+		eastslovakia_area = {
+			limit = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					is_permanent_claim = ROOT
+				}
+			}
+			add_permanent_claim = ROOT
+		}
+	}
+}
+##------------------##
+##--Tocharia--##
+ab_select_current_missions_ABF_TCR1_BRANCHING = {
+	if = {
+		limit = {
+			has_country_flag = abf_tcr_india_path
+		}
+		country_event = { 
+			id = ABF_tcr_event.2 
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = abf_tcr_persia_path
+		}
+		country_event = { 
+			id = ABF_tcr_event.4 
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = abf_tcr_china_path
+		}
+		country_event = { 
+			id = ABF_tcr_event.6
+		}
+	}
+	custom_tooltip = AB_EMPTY
+	if = { # 1.) Kushan
+		limit = {
+			has_country_flag = abf_tcr_india_path
+		}
+		hidden_effect = {
+			if = {
+ 				limit = { has_custom_ideas = no }
+ 				swap_free_idea_group = yes
+			}
+		}
+		change_technology_group = iranian
+		change_unit_type = iranian
+		override_country_name = abf_tcr_kushan
+		change_country_color = { 
+			color = { 33  96  48 } 
+		}
+		custom_tooltip = AB_EMPTY
+		enable_estate_effect = {
+			estate = estate_jains
+		}
+		hidden_effect = {
+			enable_estate_effect = {
+				estate = estate_burghers
+			}
+		}
+		custom_tooltip = AB_EMPTY
+		unlock_government_reform = {
+			government_reform = ABF_tcr_kushan_confederacy
+		}
+		hidden_effect = {
+			add_government_reform = ABF_tcr_kushan_confederacy
+			balkh_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				add_permanent_claim = ROOT
+			}
+			kabulistan_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				add_permanent_claim = ROOT
+			}
+			ghor_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				add_permanent_claim = ROOT
+			}
+			kashgaria_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	else_if = { # 2.) Persian
+		limit = {
+			has_country_flag = abf_tcr_persia_path
+		}
+		hidden_effect = {
+			if = {
+ 				limit = { has_custom_ideas = no }
+ 				swap_free_idea_group = yes
+			}
+		}
+		change_technology_group = iranian
+		change_unit_type = iranian
+		change_country_color = { 
+			color = { 86 17  62 }
+		}
+		custom_tooltip = AB_EMPTY
+		unlock_government_reform = {
+			government_reform = ABF_tcr_persianempire
+		}
+		hidden_effect = {
+			add_government_reform = ABF_tcr_persianempire
+			khorasan_region = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			has_country_flag = abf_tcr_china_path
+		}
+		hidden_effect = {
+			if = {
+ 				limit = { has_custom_ideas = no }
+ 				swap_free_idea_group = yes
+			}
+		}
+		change_technology_group = chinese
+		change_unit_type = chinese
+		override_country_name = abf_tcr_lesser_yuezhi
+		change_country_color = { 
+			color = { 249 191 1 }
+		}
+		custom_tooltip = AB_EMPTY
+		unlock_government_reform = {
+			government_reform = ABF_tcr_yuezhi_warlord
+		}
+		hidden_effect = {
+			add_government_reform = ABF_tcr_yuezhi_warlord
+		}
+		custom_tooltip = AB_EMPTY
+		event_target:EmperorOfChina = {
+			create_subject = {
+				subject_type = tributary_state
+				subject = TCR
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					culture_group = east_asian
+					NOT = {
+						has_province_modifier = abf_chinese_culture_assimilation_mod
+					}
+					NOT = {
+						has_owner_accepted_culture = yes
+					}
+					OR = {
+						religion = owner
+						has_owner_harmonized_religion = yes
+					}
+				}
+				add_province_modifier = {
+					name = abf_chinese_culture_assimilation_mod
+					duration = -1
+					hidden = yes
+				}
+			}
+			mongolia_region = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+}
+##------------------##
+### ]]]

@@ -1,0 +1,580 @@
+namespace = abf_lit_event
+namespace = abf_lit_dukes_event
+normal_or_historical_nations = yes
+
+#Fate of the Germans
+country_event = {
+	id = abf_lit_event.1
+	title = abf_lit_event.1.t
+	desc = abf_lit_event.1.d
+	picture = GERMAN_UNIFICATION_eventPicture
+	
+	is_triggered_only = yes
+
+
+	# Integration
+	option = {
+		name = abf_lit_event.1.a
+		set_country_flag = abf_lit_ger_loc_privilege_buff_flag
+		custom_tooltip = ABF_LIT_GER_LOC_PRIVILEGE_BUFF_TT
+		custom_tooltip = AB_EMPTY
+		custom_tooltip = ABF_LIT_INTEGRATE_GERMANS_TT
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						culture_group = germanic
+						culture_group = united_germanic
+					}
+					region = baltic_region
+				}
+				add_province_modifier = {
+					name = abf_lit_german_acceptance_mod
+					duration = -1
+				}
+			}
+		}
+	}
+
+	# Expulsion
+	option = {
+		name = abf_lit_event.1.b
+		set_country_flag = abf_lit_ger_battle_debuff_flag
+		custom_tooltip = ABF_LIT_GERMAN_BATTLE_DEBUFF_TT
+		tooltip = {
+			add_country_modifier = {
+				name = abf_lit_german_battle_debuff_mod
+				duration = 30
+			}
+		}
+		custom_tooltip = ABF_LIT_EXPEL_GERMANS_TT
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						culture_group = germanic
+						culture_group = united_germanic
+					}
+					region = baltic_region
+				}
+				change_culture = ROOT
+				change_religion = ROOT
+			}
+		}
+		custom_tooltip = AB_EMPTY
+		43 = {
+			add_trade_modifier = {
+				who = ROOT
+				duration = 5475
+				power = -10
+				key = "Mercantile Power Vacuum"
+			}
+		}
+	}
+}
+
+#Catholic Tsardom - Lithuania
+country_event = {
+	id = abf_lit_event.2
+	title = abf_lit_event.2.t
+	desc = abf_lit_event.2.d
+	picture = KREMLIN_eventPicture
+	
+	is_triggered_only = yes
+	
+	major = yes
+	
+	option = {
+		name = abf_lit_event.2.a
+		unlock_government_reform = {
+			government_reform = abf_ltv_rex_rusiae_reform
+		}
+		hidden_effect = {
+			add_government_reform = abf_ltv_rex_rusiae_reform
+		}
+		custom_tooltip = AB_EMPTY
+		country_event = {
+			id = abf_lit_event.4
+		}
+		custom_tooltip = LTV_EVOLVING_IDEA_2
+		hidden_effect = {
+			set_country_flag = ltvc_evolved_ideas
+			if = {
+				limit = {
+					tag = LTV
+					religion = catholic
+				}
+				swap_free_idea_group = yes
+			}
+		}
+	}
+}
+
+
+#Orthodox Tsardom - Litvinia
+country_event = {
+	id = abf_lit_event.3
+	title = abf_lit_event.3.t
+	desc = abf_lit_event.3.d
+	picture = KREMLIN_eventPicture
+	
+	is_triggered_only = yes
+	
+	major = yes
+	
+	option = {
+		name = abf_lit_event.3.a
+		unlock_government_reform = {
+			government_reform = abf_ltv_tsardom_reform
+		}
+		hidden_effect = {
+			add_government_reform = abf_ltv_tsardom_reform
+		}
+		custom_tooltip = AB_EMPTY
+		country_event = {
+			id = abf_lit_event.4
+		}
+		custom_tooltip = LTV_EVOLVING_IDEA_1
+		hidden_effect = {
+			set_country_flag = ltv_evolved_ideas
+			if = {
+				limit = {
+					tag = LTV
+				}
+				swap_free_idea_group = yes
+			}
+		}
+	}
+}
+
+#Country Rename
+country_event = {
+	id = abf_lit_event.4
+	title = abf_lit_event.4.t
+	desc = abf_lit_event.4.d
+	picture = REFORM_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = abf_lit_event.4.a
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ABF_LIT_CATHOLIC_PATH_TT
+				has_country_flag = lithuania_catholic_path
+				NOT = {
+					has_country_flag = lithuania_orthodox_path
+				}
+			}
+		}
+
+		override_country_name = ABF_LITHUANIA_RUS_CATH
+	}
+
+	option = {
+		name = abf_lit_event.4.b
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ABF_LIT_CATHOLIC_PATH_TT
+				has_country_flag = lithuania_catholic_path
+				NOT = {
+					has_country_flag = lithuania_orthodox_path
+				}
+			}
+		}
+
+		override_country_name = ABF_LITHUANIA_REX_RUSSIAE
+		
+	}
+
+	option = {
+		name = abf_lit_event.4.c
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ABF_LIT_ORTHODOX_PATH_TT
+				has_country_flag = lithuania_orthodox_path
+				NOT = {
+					has_country_flag = lithuania_catholic_path
+				}
+			}
+		}
+		
+		override_country_name = ABF_LITVINIA_RUS_ORTHO
+	}
+
+	option = {
+		name = abf_lit_event.4.de
+		override_country_name = RUS_KYIVANRUS
+	}
+
+	option = {
+		name = abf_lit_event.4.f
+		override_country_name = RUS_KIEVANRUS
+	}
+
+	option = {
+		name = abf_lit_event.4.g
+	}
+}
+
+#Catholic Cultural - Cultral Blossoming of Lithuania-Rus'
+country_event = {
+	id = abf_lit_event.5
+	title = abf_lit_event.5.t
+	desc = abf_lit_event.5.d
+	picture = CULTURE_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = abf_lit_event.5.a
+		set_country_flag = abf_lit_catholic_vystian_spread_flag
+		custom_tooltip = ABF_VYTSIAN_CULTURES_SHIFT_TT
+		custom_tooltip = AB_EMPTY
+		272 = {
+			change_culture = abf_west_slavic_vystian_culture
+			change_original_culture = abf_west_slavic_vystian_culture
+		}
+		hidden_effect = {
+			change_primary_culture = abf_west_slavic_vystian_culture
+			set_heir_culture = abf_west_slavic_vystian_culture
+			set_ruler_culture = abf_west_slavic_vystian_culture
+		}
+		custom_tooltip = AB_EMPTY
+		add_country_modifier = {
+			name = abf_lit_cath_vystian_spirit_mod
+			duration = -1
+		}
+	}
+
+	option = {
+		name = abf_lit_event.5.b
+		set_country_flag = abf_lit_cath_preserve_east_slav_flag
+		custom_tooltip = ABF_LIT_LITHUANIAN_BALTIC_REPLACE_TT
+		custom_tooltip = AB_EMPTY
+		add_country_modifier = {
+			name = abf_lit_catholic_baltic_spirit_mod
+			duration = -1
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					culture_group = baltic
+				}
+				change_original_culture = lithuanian
+				change_culture = lithuanian
+			}
+		}
+		unlock_estate_privilege = {
+			estate_privilege = estate_nobles_integrate_rus
+		}
+		custom_tooltip = AB_EMPTY
+		set_country_flag = abf_lit_cath_integrate_rus_priv_buff_flag
+		custom_tooltip = ABF_LIT_CATHOLIC_INTEGRATE_RUS_PRIVILEGE_BUFF_TT
+	}
+}
+
+#Duchy of Lithuania
+country_event = {
+	id = abf_lit_event.6
+	title = abf_lit_event.6.t
+	desc = {
+		trigger = {
+			has_country_flag = lithuania_catholic_path
+			NOT = { has_country_flag = lithuania_orthodox_path }
+		}
+		desc = abf_lit_event.6.d1
+	}
+	desc = {
+		trigger = {
+			has_country_flag = lithuania_orthodox_path
+			NOT = { has_country_flag = lithuania_catholic_path }
+		}
+		desc = abf_lit_event.6.d2
+	}
+	picture = NEGOTIATIONS_LUBLIN_eventPicture
+
+	trigger = {
+		mission_completed = lit_future
+		OR = {
+			has_country_flag = lithuania_catholic_path
+			has_country_flag = lithuania_orthodox_path
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+	
+	fire_only_once = yes
+	
+	option = {
+		name = abf_lit_event.6.a
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ABF_LIT_CATHOLIC_PATH_TT
+				has_country_flag = lithuania_catholic_path
+				NOT = {
+					has_country_flag = lithuania_orthodox_path
+				}
+			}
+		}
+
+		add_stability = -1
+		custom_tooltip = AB_EMPTY
+		unlock_government_reform = {
+			government_reform = abf_lit_catholic_grand_duchy
+		}
+		hidden_effect = {
+			add_government_reform = abf_lit_catholic_grand_duchy
+		}
+		custom_tooltip = AB_EMPTY
+		custom_tooltip = ABF_LIT_THREE_DUKES_CHRISTIAN_START_TT
+	}
+
+	option = {
+		name = abf_lit_event.6.b
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ABF_LIT_ORTHODOX_PATH_TT
+				has_country_flag = lithuania_orthodox_path
+				NOT = {
+					has_country_flag = lithuania_catholic_path
+				}
+			}
+		}
+
+		add_stability = -1
+		custom_tooltip = AB_EMPTY
+		unlock_government_reform = {
+			government_reform = abf_lit_orthodox_grand_duchy
+		}
+		hidden_effect = {
+			add_government_reform = abf_lit_orthodox_grand_duchy
+		}
+		custom_tooltip = AB_EMPTY
+		custom_tooltip = ABF_LIT_THREE_DUKES_CHRISTIAN_START_TT
+	}
+
+	after = {
+		set_country_flag = abf_lit_christian_three_dukes_active_flag
+	}
+}
+
+#Baltoscandia
+country_event = {
+	id = abf_lit_event.7
+	title = abf_lit_event.7.t
+	desc = abf_lit_event.7.d
+	picture = NORTH_SEA_MAPS_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = abf_lit_event.7.a
+		custom_tooltip = LIT_PP_PERMA
+		hidden_effect = {
+			add_power_projection = {
+				type = LIT_perma_pp
+				amount = 25
+			}
+		}
+		custom_tooltip = AB_EMPTY
+		override_country_name = BLTSC
+		custom_tooltip = AB_EMPTY
+		unlock_government_reform = {
+			government_reform = abf_lit_pagan_baltoscandian_federation_reform
+		}
+		hidden_effect = {
+			add_government_reform = abf_lit_pagan_baltoscandian_federation_reform
+		}
+		custom_tooltip = AB_EMPTY
+		set_country_flag = abf_lit_pagan_evolving_idea_1_flag
+		custom_tooltip = ABF_LIT_PAGAN_EVOLVING_IDEA_1_TT
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						tag = BLT
+					}
+				}
+				swap_free_idea_group = yes
+			}
+			else = {
+				add_country_modifier = {
+					name = abf_lit_pagan_evolving_idea_mod
+					hidden = yes
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#Baltic Federation
+country_event = {
+	id = abf_lit_event.8
+	title = abf_lit_event.8.t
+	desc = abf_lit_event.8.d
+	picture = NEGOTIATIONS_LUBLIN_eventPicture
+
+	trigger = {
+		mission_completed = lit_future
+		has_country_flag = lithuania_pagan_path
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+	
+	fire_only_once = yes
+	
+	option = {
+		name = abf_lit_event.8.a
+		add_stability = -1
+		custom_tooltip = AB_EMPTY
+		unlock_government_reform = {
+			government_reform = abf_lit_pagan_baltic_federation
+		}
+		hidden_effect = {
+			add_government_reform = abf_lit_pagan_baltic_federation
+		}
+		custom_tooltip = AB_EMPTY
+		custom_tooltip = ABF_LIT_THREE_DUKES_CHRISTIAN_START_TT
+	}
+
+	after = {
+		set_country_flag = abf_lit_christian_three_dukes_active_flag
+	}
+}
+
+
+################# WAR OF THE THREE DUKES #################
+
+
+#War Breaks Out
+country_event = {
+	id = abf_lit_dukes_event.1
+	title = abf_lit_dukes_event.1.t
+	desc = abf_lit_dukes_event.1.d
+	picture = east_slavic_RELIGIOUS_TURMOIL_eventPicture
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		hidden_effect = {
+			add_stability = -2
+			add_legitimacy = -50
+			random_owned_province = {
+				pretender_rebels = 3
+			}
+			random_owned_province = {
+				pretender_rebels = 3
+			}
+			random_owned_province = {
+				pretender_rebels = 3
+			}
+		}
+	}
+	
+	
+	option = {
+		name = abf_lit_dukes_event.1.a
+		tooltip = {
+			add_stability = -2
+			add_legitimacy = -50
+			random_owned_province = {
+				pretender_rebels = 3
+			}
+			random_owned_province = {
+				pretender_rebels = 3
+			}
+			random_owned_province = {
+				pretender_rebels = 3
+			}
+		}
+	}
+}
+
+#Three Dukes End 
+country_event = {
+	id = abf_lit_dukes_event.2
+	title = abf_lit_dukes_event.2.t
+	desc = abf_lit_dukes_event.2.d
+	picture = east_slavic_FAMINE_eventPicture
+	
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = abf_lit_had_three_dukes_war_flag
+	}
+	
+	option = {
+		name = abf_lit_dukes_event.2.a
+		
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ABF_LIT_CATHOLIC_PATH_TT
+				has_country_flag = lithuania_catholic_path
+				NOT = {
+					has_country_flag = lithuania_orthodox_path
+				}
+			}
+		}
+
+		add_stability = 1
+		add_legitimacy = 25
+		custom_tooltip = AB_EMPTY
+		set_country_flag = abf_lit_catholic_ruler_personality_flag
+		custom_tooltip = ABF_LIT_CATHOLIC_RULER_TRAIT_TT
+	}
+
+	option = {
+		name = abf_lit_dukes_event.2.b
+		
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ABF_LIT_ORTHODOX_PATH_TT
+				has_country_flag = lithuania_orthodox_path
+				NOT = {
+					has_country_flag = lithuania_catholic_path
+				}
+			}
+		}
+
+		add_stability = 1
+		add_legitimacy = 25
+		custom_tooltip = AB_EMPTY
+		set_country_flag = abf_lit_orthodox_ruler_personality_flag
+		custom_tooltip = ABF_LIT_ORTHODOX_RULER_TRAIT_TT
+	}
+
+	option = {
+		name = abf_lit_dukes_event.2.c
+		
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = ABF_LIT_PAGAN_PATH_TT
+				has_country_flag = lithuania_pagan_path
+				NOT = {
+					OR = {
+						has_country_flag = lithuania_catholic_path
+						has_country_flag = lithuania_orthodox_path
+					}
+				}
+			}
+		}
+
+		add_stability = 1
+		add_legitimacy = 25
+		custom_tooltip = AB_EMPTY
+		set_country_flag = abf_lit_pagan_ruler_personality_flag
+		custom_tooltip = ABF_LIT_PAGAN_RULER_TRAIT_TT
+	}
+	
+}

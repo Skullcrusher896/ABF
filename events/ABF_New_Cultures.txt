@@ -1846,7 +1846,12 @@ province_event = {
 		owner = {
 			has_country_flag = abf_pol_polonize_rus
 		}
-		religion = owner
+		OR = {
+			religion = owner
+			owner = {
+				has_estate_privilege = estate_burghers_abf_pol_freedom_of_religion_privilege
+			}
+		}
 		NOT = {
 			culture_group = west_slavic
 		}
@@ -1896,7 +1901,12 @@ province_event = {
 		owner = {
 			has_country_flag = abf_pol_polonize_rus
 		}
-		religion = owner
+		OR = {
+			religion = owner
+			owner = {
+				has_estate_privilege = estate_burghers_abf_pol_freedom_of_religion_privilege
+			}
+		}
 		NOT = {
 			culture_group = west_slavic
 		}
@@ -1948,7 +1958,12 @@ province_event = {
 		owner = {
 			has_country_flag = abf_pol_polonize_rus
 		}
-		religion = owner
+		OR = {
+			religion = owner
+			owner = {
+				has_estate_privilege = estate_burghers_abf_pol_freedom_of_religion_privilege
+			}
+		}
 		NOT = {
 			culture_group = west_slavic
 		}
@@ -2000,9 +2015,14 @@ province_event = {
 			}
 		}
 		owner = {
-			has_country_flag = abf_pol_polonize_rus
+			has_country_flag = abf_lit_lipkowie_spread_flag
 		}
-		religion = owner
+		OR = {
+			religion = owner
+			owner = {
+				has_estate_privilege = estate_burghers_abf_pol_freedom_of_religion_privilege
+			}
+		}
 		NOT = {
 			culture_group = west_slavic
 		}
@@ -2058,9 +2078,14 @@ province_event = {
 			}
 		}
 		owner = {
-			has_country_flag = abf_pol_polonize_rus
+			has_country_flag = abf_west_slavic_nagaybak_culture_spread_flag
 		}
-		religion = owner
+		OR = {
+			religion = owner
+			owner = {
+				has_estate_privilege = estate_burghers_abf_pol_freedom_of_religion_privilege
+			}
+		}
 		NOT = {
 			culture_group = west_slavic
 		}
@@ -2114,9 +2139,14 @@ province_event = {
 			}
 		}
 		owner = {
-			has_country_flag = abf_pol_polonize_rus
+			has_country_flag = abf_west_slavic_habriner_spread_flag
 		}
-		religion = owner
+		OR = {
+			religion = owner
+			owner = {
+				has_estate_privilege = estate_burghers_abf_pol_freedom_of_religion_privilege
+			}
+		}
 		NOT = {
 			culture_group = west_slavic
 		}
@@ -3295,5 +3325,162 @@ province_event = {
 	}
 }
 
+### Vystian (West Slavic) Spread  [[[ 
+province_event = {
+	id = abf_new_cultures.51
+	title = abf_new_cultures.51.t
+	desc = abf_new_cultures.51.d
+	picture = CULTURE_eventPicture
+
+	hidden = yes
+
+	mean_time_to_happen = {
+		months = 240
+
+		 modifier = {
+            factor = 0.7
+            owner = {
+                has_country_flag = nci_speed_up_cultures
+            }
+        }
+	}
+
+	trigger = {
+		owner = {
+			OR = {
+				NOT = {
+					tag = RMR 
+				}
+				NOT = {
+					tag = ROM
+				}
+			}
+		}
+        owner = {
+            has_country_flag = abf_lit_catholic_vystian_spread_flag
+        }
+        religion = owner 
+        NOT = {
+            culture_group = west_slavic
+        }
+       region = baltic_region
+    }
+
+    option = {
+        name = abf_new_cultures.51.a
+        change_original_culture = abf_west_slavic_vystian_culture
+	    change_culture = abf_west_slavic_vystian_culture
+    }
+}
+
+### Zuvedai (Baltic) Spread  [[[ 
+province_event = {
+	id = abf_new_cultures.52
+	title = abf_new_cultures.52.t
+	desc = abf_new_cultures.52.d
+	picture = CULTURE_eventPicture
+
+	hidden = yes
+
+	mean_time_to_happen = {
+		months = 240
+		modifier = {
+            factor = 0.7
+            owner = {
+                has_country_flag = nci_speed_up_cultures
+            }
+        }
+	}
+
+	trigger = {
+		owner = {
+			OR = {
+				NOT = {
+					tag = RMR 
+				}
+				NOT = {
+					tag = ROM
+				}
+			}
+		}
+        owner = {
+            has_country_flag = abf_baltic_zuvedai_culture_spread_flag
+        }
+        religion = owner 
+        NOT = {
+            culture_group = baltic
+        }
+        region = british_isles_region
+    }
+
+    option = {
+        name = abf_new_cultures.52.a
+	    change_culture = abf_baltic_zuvedai_culture
+    }
+}
+
+### Baltoscandian (Baltic) Spread  [[[ 
+province_event = {
+	id = abf_new_cultures.53
+	title = abf_new_cultures.53.t
+	desc = abf_new_cultures.53.d
+	picture = CULTURE_eventPicture
+
+	hidden = yes
+
+	mean_time_to_happen = {
+		months = 240
+		modifier = {
+            factor = 0.7
+            owner = {
+                has_country_flag = nci_speed_up_cultures
+            }
+        }
+	}
+
+	trigger = {
+		owner = {
+			OR = {
+				NOT = {
+					tag = RMR 
+				}
+				NOT = {
+					tag = ROM
+				}
+			}
+		}
+        owner = {
+            has_country_flag = abf_baltic_baltoscandian_culture_spread_flag
+        }
+		OR = {
+			 religion = owner
+			 AND = {
+				owner = {
+					has_estate_privilege = estate_church_pagan_reconciliation
+				}
+				OR = {
+					religion = reformed_norse
+					religion = norse_pagan_reformed
+					religion = suomi_pagan
+					religion = reformed_suomi
+				}
+			}
+		} 
+        NOT = {
+            culture_group = baltic
+        }
+        OR = {
+			culture_group = Finnic
+			region = scandinavia_region
+			region = baltic_region
+		}
+    }
+
+    option = {
+        name = abf_new_cultures.53.a
+		change_original_culture = abf_baltic_baltoscandian_culture
+	    change_culture = abf_baltic_baltoscandian_culture
+    }
+}
 
  

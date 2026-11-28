@@ -1,4 +1,5 @@
 namespace = abf_poland_orthodox_event
+normal_or_historical_nations = yes
 
 #The Question of Serfdom
 country_event = {
@@ -166,7 +167,23 @@ country_event = {
 				name = abf_pol_thriving_center_of_krolewiec
 				duration = -1 
 			}
-			change_culture = ROOT
+			if = {
+				limit = {
+					owner = {
+						culture_group = east_slavic
+					}
+				}
+				change_culture = Litvin
+			}
+			else_if = {
+				limit = { 
+					culture_group = west_slavic
+				}
+				change_culture = litvin_westslavic
+			}
+			else = {
+				change_culture = ROOT
+			}
 			custom_tooltip = AB_EMPTY
 			add_base_production = 1 
 			if = { 
@@ -245,22 +262,6 @@ country_event = {
 			type = all
 			owned_by = ROOT
 		}
-		silesia_area = {
-			type = all
-			religion = ROOT
-		}
-		silesia_area = {
-			type = all
-			NOT = {
-				local_autonomy = 1
-			}
-		}
-		silesia_area = {
-			type = all
-			NOT = {
-				nationalism = 1
-			}
-		}
 	}
 	
 	option = {
@@ -302,43 +303,12 @@ country_event = {
 			type = all
 			owned_by = ROOT
 		}
-		neumark_area = {
-			type = all
-			religion = ROOT
-		}
-		neumark_area = {
-			type = all
-			NOT = {
-				local_autonomy = 1
-			}
-		}
-		neumark_area = {
-			type = all
-			NOT = {
-				nationalism = 1
-			}
-		}
 		hinter_pommern_area = {
 			type = all
 			owned_by = ROOT
 		}
-		hinter_pommern_area = {
-			type = all
-			religion = ROOT
-		}
-		hinter_pommern_area = {
-			type = all
-			NOT = {
-				local_autonomy = 1
-			}
-		}
-		hinter_pommern_area = {
-			type = all
-			NOT = {
-				nationalism = 1
-			}
-		}
 	}
+	
 	
 	option = {
 		name = abf_poland_orthodox_event.6.a
@@ -365,17 +335,20 @@ country_event = {
 	option = {
 		ai_chance = { factor = 0 } 
 		name = abf_poland_orthodox_event.7.a
-		set_country_flag = pol_unlocked_lendia_rename
-		custom_tooltip = POL_UNLOCK_LENDIA
 		custom_tooltip = AB_EMPTY
 		poland_region = {
 			add_nationalism = -20
 		}
-		unify_polish_cultures_effect = yes
+		custom_tooltip = AB_EMPTY
+		set_country_flag = pol_unlocked_lendia_rename
+		custom_tooltip = POL_UNLOCK_LENDIA
+		custom_tooltip = AB_EMPTY
 		add_ruler_modifier = {
 			name = "pol_father_of_lendia"
 			duration = -1
 		}
+		unify_polish_cultures_effect = yes
+		custom_tooltip = AB_EMPTY
 		custom_tooltip = ABF_POL_ORTHODOX_NO_RUS_TT
 
 	}
@@ -395,6 +368,7 @@ country_event = {
 		}
 		custom_tooltip = AB_EMPTY
 		custom_tooltip = ABF_POL_UNIFY_POLISH_EAST_SLAVIC_TT
+		custom_tooltip = AB_EMPTY
 		poland_region = {
 			add_nationalism = -20
 		}

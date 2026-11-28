@@ -28,8 +28,10 @@ abf_crownpoland = {
 				AND = {
 					has_reform = abf_crownpoland
 					OR = {
+						was_tag = PLN
 						tag = POL
 						tag = PLC
+						tag = PLN
 					}
 				}
 			}
@@ -76,8 +78,44 @@ abf_pol_catholic_commonwealth_of_crowns = {
 		global_autonomy = -0.05
 		no_stability_loss_on_monarch_death = yes
 		parliament_backing_chance = 0.25
-		has_streltsy = yes
-		allowed_streltsy_fraction = 0.20
+	}
+
+	conditional = {
+		allow = { has_dlc = "Third Rome" }
+		claim_states = yes
+	}
+
+	government_abilities = {
+		commonwealth_mechanic
+	}
+	
+	ai = {
+		factor = 3
+	}
+}
+#------------------------------#
+
+#----Zapadoslavian Commonwealth----#
+abf_pol_catholic_com_zapadoslavian_commonwealth_reform = {
+	icon = "elective_monarchy"
+	allow_normal_conversion = no
+	has_cultural_union = yes
+	lock_level_when_selected = yes
+
+	potential = {
+		has_unlocked_government_reform = {
+			government_reform = abf_pol_catholic_com_zapadoslavian_commonwealth_reform
+		}
+	}
+
+	
+
+	modifiers = {
+		all_power_cost = -0.025
+		global_unrest = -2
+		state_governing_cost = -0.25
+		global_autonomy = -0.05
+		governing_capacity = 350
 	}
 
 	conditional = {
@@ -96,7 +134,7 @@ abf_pol_catholic_commonwealth_of_crowns = {
 #------------------------------#
 #### ]]]
 
-#### ABF Catholic Poland T2 [[[
+#### ABF Catholic Poland T3 [[[
 #---Henrician Articles---#
 abf_pol_catholic_henrician_articles = {
 	icon = "house_of_lords"
@@ -116,6 +154,73 @@ abf_pol_catholic_henrician_articles = {
 	custom_attributes = {
 		diet_increases_not_influence = yes
 	}
+	ai = {
+		factor = 3
+	}
+}
+#----------------------#
+
+#---Commonwealth Union of Krakow---#
+abf_pol_catholic_com_union_krakow_reform = {
+	icon = "cossacks"
+	allow_normal_conversion = no
+	lock_level_when_selected = yes
+	
+	potential = {
+		has_unlocked_government_reform = {
+			government_reform = abf_pol_catholic_com_union_krakow_reform
+		}
+	}
+	modifiers = {
+		reform_progress_growth = 0.15
+	}
+
+	custom_attributes = {
+		abf_pol_catholic_commonwealth_culture_mechanic = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					continent = europe
+					culture_group = owner
+				}
+				add_province_modifier = {
+					name = abf_pol_catholic_commonwealth_positive_modifier
+					duration = -1
+				}
+			}
+			every_owned_province = {
+				limit = {
+					NOT = { culture_group = owner }
+					continent = europe
+				}
+				add_province_modifier = {
+					name = abf_pol_catholic_commonwealth_negative_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+
+	removed_effect = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					has_province_modifier = abf_pol_catholic_commonwealth_positive_modifier
+				}
+				remove_province_modifier = abf_pol_catholic_commonwealth_positive_modifier
+			}
+			every_owned_province = {
+				limit = {
+					has_province_modifier = abf_pol_catholic_commonwealth_negative_modifier
+				}
+				remove_province_modifier = abf_pol_catholic_commonwealth_negative_modifier
+			}
+		}
+	}
+
 	ai = {
 		factor = 3
 	}
@@ -143,6 +248,32 @@ abf_pol_catholic_husaria_buffed = {
 	}
 	ai = {
 		factor = 300
+	}
+}
+#----------------------#
+
+#---Zapadoslavian Commonwealth: Wagenburg---#
+abf_pol_catholic_com_vozove_hradby_reform = {
+	icon = "vozove_hradby_reform"
+	allow_normal_conversion = yes
+
+	potential = {
+		has_unlocked_government_reform = {
+			government_reform = abf_pol_catholic_com_vozove_hradby_reform
+		}
+	}
+
+	modifiers = {
+		infantry_power = 0.10
+		morale_damage_received = -0.1
+	}
+
+	custom_attributes = {
+		battles_on_own_territory_bonus_tradition = yes
+	}
+	
+	ai = {
+		factor = 1
 	}
 }
 #----------------------#

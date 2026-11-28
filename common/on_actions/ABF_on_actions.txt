@@ -39,7 +39,7 @@ on_new_monarch = {
 			has_country_flag = ABF_pol_catholic_golden_liberty_ruler
 		}
 		country_event = {
-			id = abf_pol_events.5
+			id = abf_pol_flavor_events.5
 		}
 	}
 	# COMMONWEALTH GOVERNMENT MECHANIC [
@@ -79,6 +79,26 @@ on_new_monarch = {
 		add_ruler_personality = abf_lva_vanquisher_of_slavs
 	}
 	### ]]]
+	#### Lithuania (LIT/LTV) [[[
+	if = { # 1. ) Catholic Ruler Personality 
+		limit = {
+			has_country_flag = abf_lit_catholic_ruler_personality_flag
+		}
+		add_ruler_personality = abf_lit_catholic_crusader_king
+	}
+	if = { # 2. ) Orthodox Ruler Personality 
+		limit = {
+			has_country_flag = abf_lit_orthodox_ruler_personality_flag
+		}
+		add_ruler_personality = abf_lit_orthodox_descendant_litvin
+	}
+	if = { # 3. ) Pagan
+		limit = {
+			has_country_flag = abf_lit_pagan_ruler_personality_flag
+		}
+		add_ruler_personality = abf_lit_pagan_champion_perkunas
+	}
+	### ]]]
 }
 ####### RULER - END ]]]
 
@@ -95,8 +115,118 @@ on_reform_enacted = {
 		change_government_reform_progress = 25
 	}
 	### ]]]
-	### General [[[
+}
 
+on_advisor_hired = {
+	### Lithuania (LIT/LTV) [[[
+	if = {
+		limit = {
+			has_country_flag = abf_lit_pagan_hiring_advisors_buff_flag
+			OR = {
+				employed_advisor = {
+					category = ADM
+					religion = ROOT
+				}
+				employed_advisor = {
+					category = DIP
+					religion = ROOT
+				}
+				employed_advisor = {
+					category = MIL
+					religion = ROOT
+				}
+				employed_advisor = {
+					category = ADM
+					culture = lithuanian
+				}
+				employed_advisor = {
+					category = DIP
+					culture = lithuanian
+				}
+				employed_advisor = {
+					category = MIL
+					culture = lithuanian
+				}
+				employed_advisor = {
+					category = ADM
+					culture = abf_baltic_zuvedai_culture
+				}
+				employed_advisor = {
+					category = DIP
+					culture = abf_baltic_zuvedai_culture
+				}
+				employed_advisor = {
+					category = MIL
+					culture = abf_baltic_zuvedai_culture
+				}
+				employed_advisor = {
+					category = ADM
+					culture = abf_baltic_baltoscandian_culture
+				}
+				employed_advisor = {
+					category = DIP
+					culture = abf_baltic_baltoscandian_culture
+				}
+				employed_advisor = {
+					category = MIL
+					culture = abf_baltic_baltoscandian_culture
+				}
+				employed_advisor = {
+					category = ADM
+					culture = pruthenian
+				}
+				employed_advisor = {
+					category = DIP
+					culture = pruthenian
+				}
+				employed_advisor = {
+					category = MIL
+					culture = pruthenian
+				}
+				employed_advisor = {
+					category = ADM
+					culture = Yotvingian
+				}
+				employed_advisor = {
+					category = DIP
+					culture = Yotvingian
+				}
+				employed_advisor = {
+					category = MIL
+					culture = Yotvingian
+				}
+				employed_advisor = {
+					category = ADM
+					culture = Curonian
+				}
+				employed_advisor = {
+					category = DIP
+					culture = Curonian
+				}
+				employed_advisor = {
+					category = MIL
+					culture = Curonian
+				}
+				employed_advisor = {
+					category = ADM
+					culture = latvian
+				}
+				employed_advisor = {
+					category = DIP
+					culture = latvian
+				}
+				employed_advisor = {
+					category = MIL
+					culture = latvian
+				}
+			}
+		}
+		remove_country_modifier = abf_lit_pagan_hiring_advisors_mod
+		add_country_modifier = {
+			name = abf_lit_pagan_hiring_advisors_mod
+			duration = 730
+		}
+	}
 	### ]]]
 }
 
@@ -199,7 +329,10 @@ on_general_recruited = {
 	### Hetmanate (ZAZ/HTM) [[[
 	if = {
 		limit = {
-			has_country_modifier = abf_htm_expand_military_council
+			OR = {
+				has_country_modifier = abf_htm_expand_military_council
+				has_government_attribute = abf_generals_recruit_reform_bonus_flag # ABF generic attribute
+			}
 		}
 		change_government_reform_progress = 10
 	}
@@ -271,7 +404,7 @@ on_battle_won_country = {
 	### Catholic Poland (PLN/POL/PLC) [[[
 	if = { # 1.) Winning battles with # of Cossacks employed grants loyalty
 		limit = {
-			has_country_flag = abf_pol_cossack_loyalty_bonus_flag
+			has_country_flag = abf_cossack_loyalty_bonus_flag
 			num_of_cossacks = 20
 		}
 		add_estate_loyalty = {
@@ -279,17 +412,7 @@ on_battle_won_country = {
 			loyalty = 3
 		}
 	}
-	if = {
-		limit = { # 2.) Cossack Nobility mission reward mechanic 
-			has_country_flag = abf_pol_cossack_battle_win_bonus_flag
-		}
-		remove_country_modifier = ABF_pol_cossack_battle
-		add_country_modifier = {
-			name = ABF_pol_cossack_battle
-			duration = 60
-		}
-	}
-	if = { # 3.) Buffed Husaria gov mechanic modifier application 
+	if = { # 2.) Buffed Husaria gov mechanic modifier application 
 		limit = {
 			has_country_flag = abf_pol_winged_hussars_battle_bonus
 		}
@@ -299,7 +422,7 @@ on_battle_won_country = {
 			duration = 30
 		}
 	}
-	if = { # 4. ) Military mission reward 
+	if = { # 3. ) Military mission reward 
 		limit = {
 			has_country_flag = abf_pol_winning_battles_warx_reduce
 		}
@@ -311,6 +434,40 @@ on_battle_won_country = {
 			OR = {
 				has_mission = lva_sword_of_perkunas
 				has_mission = lva_thunderer
+			}
+			FROM = {
+				religion_group = christian
+			}
+		}
+		change_variable = { which = ABF_num_of_won_battles_against_christians value = 1 }
+	}
+	### ]]]
+	### Lithuania (LIT/LTV) [[[
+	if = {
+		limit = {
+			has_country_flag = abf_lit_ger_battle_debuff_flag
+			FROM = {
+				OR = {
+					culture_group = germanic
+					culture_group = united_germanic
+					government = theocracy
+				}
+			}
+		}
+		FROM = {
+			add_country_modifier = {
+				name = abf_lit_german_battle_debuff_mod
+				duration = 30
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = lithuania_pagan_path
+			OR = {
+				has_mission = lit_warriors_north
+				has_mission = lit_sword_perkunas
+				has_mission = lit_warrior_spirit
 			}
 			FROM = {
 				religion_group = christian
@@ -591,6 +748,28 @@ on_monthly_pulse = {
 
 ####### TECH/DEV BASED - START [[[
 
+on_new_age = {
+	#### Lithuania (LIT/LTV/BLT) 
+	if = { # 1. ) Pagan perm age reward 
+		limit = {
+			has_country_flag = abf_lit_pagan_warlord_dukes_age_ability_perm_flag
+			NOT = {
+				current_age = age_of_discovery
+			}
+			current_age = age_of_reformation
+			NOT = {
+				has_country_modifier = abf_lit_pagan_warlord_dukes_age_ability_perm_mod
+			}
+		}
+		add_country_modifier = {
+			name = abf_lit_pagan_warlord_dukes_age_ability_perm_mod
+			hidden = yes
+			duration = -1
+		}
+	}
+	### ]]]
+}
+
 on_tech_taken = {
 	### General [[[
 	if = {
@@ -678,6 +857,17 @@ on_institution_embracement = {
 	### ]]]
 }
 
+on_centralized_state = {
+	### Lithuania (LIT/LTV) [[[
+	if = { # Modifier extra crownland grant 
+		limit = {
+			has_country_modifier = abf_lit_growing_central_authority_mod
+		}
+		owner = { change_estate_land_share = { estate = all share = -0.5 } }
+	}
+	### ]]]
+}
+
 on_adm_development = {
 	### Zun (ROB/ZNN) [[[
 	if = {
@@ -685,6 +875,25 @@ on_adm_development = {
 			culture_group = western_aryan
 			owner = { 
 				has_country_flag = abf_znn_rajput_development_bonus_flag
+			}
+		}
+		random_list = { 
+			10 = { add_base_tax = 1 } 
+			90 = { } 
+		}
+	}
+	### ]]]
+	### Lithuania (LIT/LTV) [[[
+	if = { # 1.) Bounty of Eurasia buff
+		limit = {
+			OR = {
+				region = russia_region
+				region = ruthenia_region
+				region = ural_region
+				region = crimea_region
+			}
+			owner = { 
+				has_country_flag = abf_lit_eursia_bonus_dev_flag
 			}
 		}
 		random_list = { 
@@ -852,6 +1061,25 @@ on_dip_development = {
 			culture_group = western_aryan
 			owner = { 
 				has_country_flag = abf_znn_rajput_development_bonus_flag
+			}
+		}
+		random_list = { 
+			10 = { add_base_production = 1 } 
+			90 = { } 
+		}
+	}
+	### ]]]
+	### Lithuania (LIT/LTV) [[[
+	if = {
+		limit = { # 1.) Bounty of Eurasia buff
+			OR = {
+				region = russia_region
+				region = ruthenia_region
+				region = ural_region
+				region = crimea_region
+			}
+			owner = { 
+				has_country_flag = abf_lit_eursia_bonus_dev_flag
 			}
 		}
 		random_list = { 
@@ -1033,6 +1261,25 @@ on_mil_development = {
 			culture_group = western_aryan
 			owner = { 
 				has_country_flag = abf_znn_rajput_development_bonus_flag
+			}
+		}
+		random_list = { 
+			10 = { add_base_manpower = 1 } 
+			90 = { } 
+		}
+	}
+	### ]]]
+	### Lithuania (LIT/LTV) [[[
+	if = { # 1.) Bounty of Eurasia buff 
+		limit = {
+			OR = {
+				region = russia_region
+				region = ruthenia_region
+				region = ural_region
+				region = crimea_region
+			}
+			owner = { 
+				has_country_flag = abf_lit_eursia_bonus_dev_flag
 			}
 		}
 		random_list = { 
@@ -1521,7 +1768,78 @@ on_holy_order_established = {
 	### ]]]
 }
 
+on_province_religion_converted = {
+	### Lithuania (LIT/LTV) [[[
+	if = { # 1.) Pagan Autonomy decrease on conversion 
+		limit = {
+			owner = {
+				has_country_flag = abf_lit_pagan_convert_buff_flag
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_province_flag = abf_lit_pagan_convert_buff_flag_bonus
+				}
+				religion = owner
+			}
+			set_province_flag = abf_lit_pagan_convert_buff_flag_bonus
+			add_local_autonomy = -10
+		}
+	}
+	### ]]]
+	### General [[[
+	if = { # 1.) Converting a province gives +350 manpower 
+		limit = {
+			owner = {
+				has_country_flag = abf_converting_manpower_buff_flag
+			}
+			religion = owner 
+		}
+		owner = {
+			add_manpower = 350
+		}
+	}
+	### ]]]
+}
+
 on_province_culture_converted = {
+	### Catholic Poland (PLN/POL/PLC) [[[
+	# 2.) Commonwealth West Slavic Culture Mechanic 
+    if = {
+        limit = {
+            owner = {
+                has_government_attribute = abf_pol_catholic_commonwealth_culture_mechanic
+            }
+        }
+        if = { # Add Neg modifier if changed to non_west_slavic
+            limit = {
+                NOT = { culture_group = owner }
+                NOT = { has_province_modifier = abf_pol_catholic_commonwealth_negative_modifier }
+                continent = europe
+            }
+            remove_province_modifier = abf_pol_catholic_commonwealth_positive_modifier
+            add_province_modifier = {
+                name = abf_pol_catholic_commonwealth_negative_modifier
+                duration = -1
+            }
+        }
+        if = { # add pos if changed to west slavic
+            limit = {
+                NOT = {
+                    has_province_modifier = abf_pol_catholic_commonwealth_positive_modifier
+                }
+                culture_group = owner
+                continent = europe
+            }
+            remove_province_modifier = abf_pol_catholic_commonwealth_negative_modifier
+            add_province_modifier = {
+                name = abf_pol_catholic_commonwealth_positive_modifier
+                duration = -1
+            }
+        }
+    }
+    ### ]]]
 	### Orthodox Poland (LUD/LCT) [[[
 	if = { # 1.) bonus if convert to Lendish
 		limit = {
@@ -1543,7 +1861,26 @@ on_province_culture_converted = {
 		}
 	}
 	### ]]]
-	### Catholic Poland (PLN/POL/PLC) [[[
+	### Livonia (LVA/KRZ) [[[
+	if = { # 1.) bonus if convert to Baltic culture
+		limit = {
+			owner = {
+				has_country_flag = abf_lva_culture_convert_flag
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_province_flag = abf_lva_culture_convert_bonus_gained_flag
+				}
+				culture_group = baltic
+			}
+			set_province_flag = abf_lva_culture_convert_bonus_gained_flag
+			add_base_tax = 1
+			add_base_production = 1
+			add_base_manpower = 1
+		}
+	}
 	### ]]]
 }
 
@@ -1563,6 +1900,42 @@ on_province_owner_change = {
 		add_province_modifier = {
 			name = abf_pol_culture_modifier
 			duration = -1
+		}
+	}
+	# 2.) West Slavic Commonwealth Mechanic
+	if = {
+		limit = {
+			owner = {
+				has_government_attribute = abf_pol_catholic_commonwealth_culture_mechanic
+			}
+		}
+		if = {
+			limit = {
+				continent = europe
+				culture_group = owner
+				NOT = {
+                    has_province_modifier = abf_pol_catholic_commonwealth_positive_modifier
+                }
+			}
+			remove_province_modifier = abf_pol_catholic_commonwealth_negative_modifier
+			add_province_modifier = {
+				name = abf_pol_catholic_commonwealth_positive_modifier
+				duration = -1
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { culture_group = owner }
+				NOT = {
+                    has_province_modifier = abf_pol_catholic_commonwealth_negative_modifier
+                }
+				continent = europe
+			}
+			remove_province_modifier = abf_pol_catholic_commonwealth_positive_modifier
+			add_province_modifier = {
+				name = abf_pol_catholic_commonwealth_negative_modifier
+				duration = -1
+			}
 		}
 	}
 	### ]]]
@@ -1706,6 +2079,40 @@ on_province_culture_changed = {
 				}
 			}
 			remove_province_modifier = abf_pol_culture_modifier
+		}
+	}
+	# 2.) Commonwealth West Slavic Culture Mechanic 
+	if = {
+		limit = {
+			owner = {
+				has_government_attribute = abf_pol_catholic_commonwealth_culture_mechanic
+			}
+		}
+		if = { # Add Neg modifier if changed to non_west_slavic
+			limit = {
+				NOT = { culture_group = owner }
+				NOT = { has_province_modifier = abf_pol_catholic_commonwealth_negative_modifier }
+				continent = europe
+			}
+			remove_province_modifier = abf_pol_catholic_commonwealth_positive_modifier
+			add_province_modifier = {
+				name = abf_pol_catholic_commonwealth_negative_modifier
+				duration = -1
+			}
+		}
+		if = { # add pos if changed to west slavic
+			limit = {
+				NOT = {
+					has_province_modifier = abf_pol_catholic_commonwealth_positive_modifier
+				}
+				culture_group = owner
+				continent = europe
+			}
+			remove_province_modifier = abf_pol_catholic_commonwealth_negative_modifier
+			add_province_modifier = {
+				name = abf_pol_catholic_commonwealth_positive_modifier
+				duration = -1
+			}
 		}
 	}
 	### ]]]

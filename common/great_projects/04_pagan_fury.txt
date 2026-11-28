@@ -425,6 +425,29 @@ nidaros = {
 			navy_tradition_decay = -0.01
 		}
 
+		### ABF Conditional Mod [[[
+		# LIT PAGAN
+        conditional_modifier = {
+            tooltip_potential = {
+                owner = {
+                    has_country_flag = abf_lit_pagan_nidaros_gp_buff_flag
+                }
+            }
+            trigger = {
+                custom_trigger_tooltip = {
+                    tooltip = enable_korean_palace_tt
+                    owner = {
+                        has_country_flag = abf_lit_pagan_nidaros_gp_buff_flag 
+                    }
+                }
+            }
+            modifier = {
+               naval_forcelimit_modifier = 0.15
+			   global_naval_engagement_modifier = 0.10
+            }
+        }
+        ### ]]]
+
 		#what effects happen when this tier is achieved
 		on_upgraded = {
 			owner = {

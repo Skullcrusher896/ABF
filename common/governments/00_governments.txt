@@ -95,7 +95,6 @@ monarchy = {
 				# irish_highkingdom_reform
 				# scottish_monarchy_reform
 				sharifate_reform
-				caliphate_reform
 				barbary_sultanate_reform
 				roman_empire_reform
 				persian_government_reform
@@ -106,7 +105,7 @@ monarchy = {
 				stadthalter_monarchy_reform
 				janissary_autocracy_reform
 				admiralty_regime_reform
-				# system_of_councils_reform
+				system_of_councils_reform
 				courts_of_navarra
 				league_of_lezhe_reform
 				tibetan_dual_government_reform
@@ -134,7 +133,6 @@ monarchy = {
 				chinawarlord
 				japanempire
 				frankish_crown
-				andalusian_caliphate
 				imperial_autocracy
 				wenceslas
 				caliphate_reform
@@ -146,7 +144,6 @@ monarchy = {
 				swekingdom
 				witenred
 				crownpoland
-				iberian_crown
 				sicsultanate
 				sicitaliyya
 				ximiniah
@@ -199,6 +196,27 @@ monarchy = {
 				prr_pruthenian_warchiefdom
 				est_council_of_chiefs
 				krz_tsardom_of_krievzeme
+				# 1.10
+				islamic_caliphate
+				fatimid_caliphate
+				sicromancaliphate
+				almohad_state
+				abbasid_caliphate
+				chorathi_kingdom
+				chorathi_kingdom_2
+				bedouin_monarchy
+				hsncaliphate_reform
+				bhw_kharjite_legacy_of_salih_ibn_tarif
+				bhw_ibadi_legacy_of_khalid_ibn_hamid
+				bhw_arab_cooperation
+				mzb_mozabite_imamate
+				hmd_western_government
+				hmd_mamluk_government
+				mrn_moroccan_sultanate
+				mrn_maghrebi_sultanate
+				kingdom_of_asturias
+				cortes_of_navarra
+				xunta_of_galicia
 				# France
 				fraelective
 				# ]]]
@@ -212,6 +230,32 @@ monarchy = {
 				abf_crownpoland
 					# Commonwealth of Crowns
 				abf_pol_catholic_commonwealth_of_crowns
+					# Zapadoslavian Commonwealth
+				abf_pol_catholic_com_zapadoslavian_commonwealth_reform
+				#-----------------#
+				#---Lithuania (LIT/LTV)----#
+				#-------Orthodox--------#
+					# Litvinian Grand Duchies
+				abf_lit_orthodox_grand_duchy
+				abf_lit_orthodox_grand_duchy_buffed
+					# Litvinian Tsardom
+				abf_ltv_tsardom_reform
+				#------------------------#
+				#-------Catholic--------#
+					# Catholic Grand Duchies
+				abf_lit_catholic_grand_duchy
+				abf_lit_catholic_grand_duchy_buffed
+					# Catholic Tsardom 
+				abf_ltv_rex_rusiae_reform
+				#------------------------#
+				#-------Pagan--------#
+					# Pagan Unbuffed
+				abf_lit_pagan_baltic_federation
+					# Pagan buffed
+				abf_lit_pagan_baltic_federation_buffed
+					# Pagan Baltoscandian Federation  
+				abf_lit_pagan_baltoscandian_federation_reform
+				#------------------------#
 				#-----------------#
 				#---ZNN (ROB/ZUN)----#
 					# Persianate Radiant State - Radiance + Ottoman gov reforms
@@ -360,11 +404,35 @@ monarchy = {
 				magdeburg_rights_reform
 				bav_council_of_eight
 				mgygyula
+				# 1.10
+				abbasid_second_golden_age
+				nazcaliph_naz
+				nazcaliph_abs
+				nazcaliph_co
+				xbh_arts_patronage_reform
+				pastoral_society
+				tribal_chief_authority
+				hsnatabegs_buffed
+				maghreb_makhzen
+				maghreb_makhzen_araboberber_west
+				maghreb_makhzen_mamluk_contribution
+				mrn_zenata_fed_reform
+				mrn_masmuda_fed_reform
+				mrn_sanhaja_fed_reform
+				ibemercedes
 				# ]]]
 				### ABF Monarchist T2 [[[
 				#---ROB/ZUN----#
 					# Tribal loyalties - similar to GHU
 				abf_znn_tribal_loyalties_reform
+				#-----------------#
+				#---Lithunia(LIT/LTV)----#
+					# Catholic - Buffed Crusader Nobiity reform
+				abf_lit_catholic_crusader_nobility_reform_buffed
+					# Orthodox - Cossack nobiltiy Reform
+				abf_lit_cossack_nobility_reform
+					# Pagan - Warlord Dukes Reform
+				abf_lit_pagan_warlord_dukes_reform
 				#-----------------#
 				#---Tocharia/TCR----#
 				# China/Yuezhi
@@ -423,7 +491,6 @@ monarchy = {
 				aduprovincial
 				adutolerance
 				swewesternize
-				ibecouncils
 				ibebanish
 				ibeintegrate
 				ibeviceroyalties
@@ -509,12 +576,32 @@ monarchy = {
 				# Blood and Iron
 				ger_state_captains_reform
 				holy_imperial_monarchy_reform
+				# 1.10
+				xbh_temple_archivist_reform
+				contact_with_westerners
+				hsnwaqf_buffed
+				bhw_movement_of_centralization
+				bhw_strengthened_tribal_confederacy
+				maghreb_vizier_gov
+				hmd_power_emirs
+				hmd_merit_umals
+				establish_the_eyalets
 				# ]]]
 				### ABF Monarchist T3 [[[
 				#---PLN:POL:PLC_Catholic----#
 					# Henrician Articles
                 abf_pol_catholic_henrician_articles
+					# Krakow Union Commonwealth
+				abf_pol_catholic_com_union_krakow_reform
                 #-----------------#
+				#---Lithuania (LIT/LTV)----#
+				# Christian
+					# Council of Lords
+				abf_lit_council_of_lords_reform
+				#Pagan
+					# Council of Clans 
+				abf_lit_pagan_council_of_clans_reform
+				#-----------------#
 				#---Tocharia:TCR:SLH:KUC:KRR/Shared Path----#
 					# Syncretic Bureaucracy 
                 abf_tcr_syncretic_bureacracy_reform
@@ -580,7 +667,7 @@ monarchy = {
 				qollar_aghasi_regiments_reform
 				manrent_reform
 				merchant_arsenal_reform
-				# tercios_reform
+				tercios_reform
 				expanded_black_army_reform
 				theme_system_reform
 				#1.36
@@ -688,11 +775,37 @@ monarchy = {
 				# Baltic
 				blt_forest_warfare
 				blt_pulka_system
+				# 1.10
+				xbh_bedouin_compact_reform
+				nnv_assyrian_chariots_reform
+				camel_cavalry
+				desert_corps
+				camel_cavalry_upgrade
+				otr_cavalry_buffed
+				morblackguard
+				bhw_berber_cavalry
+				maghreb_slave_armies
+				maghreb_barvary_corsairs
+				amh_banu_hilal
+				hmd_western_army_tactics
+				hmd_mam_fifth_corps
 				# ]]]
 				### ABF Mil T4 [[[
 				#---PLN:POL:PLC_Catholic----#
 					# Husaria Buffed
 				abf_pol_catholic_husaria_buffed
+					# Zapadoslavian Wagenburg
+				abf_pol_catholic_com_vozove_hradby_reform
+				#-----------------#
+				#---Lithuania (LIT/LTV)----#
+					# Crusader Military
+				abf_lit_catholic_crusader_mil_reform
+					# Cossack Hosts
+				abf_lit_cossacks_hosts_reform
+					# Pagan Warriors of the North reform
+				abf_lit_pagan_north_warriors_land_reform
+					# Pagan reavers of the sea
+				abf_lit_pagan_north_warriors_sea_reform
 				#-----------------#
 				#---ZUN/ROB----#
 					# Indo-Afghan Rajputs
@@ -701,6 +814,9 @@ monarchy = {
 				#---Tocharia/TCR----#
 					# Yuezhi Eight Banners
 				abf_tcr_china_eight_banners_reform
+				#-----------------#
+				#----General Monarchist versions-----#
+				abf_htm_cossacks_registry_reform
 				#-----------------#
 				### ]]]
 			}
@@ -762,6 +878,13 @@ monarchy = {
 				rhl_atheist_ideas
 				# Baltic
 				est_harmony
+				# 1.10
+				xbh_cult_yahweh_reform
+				travelling_scholars
+				maghreb_embrace_sufism
+				amh_doctrine
+				amh_doctrine_buffed
+				kharijite_preachers
 				# ]]]
 				### ABF Religious Monarchist T5 [[[
 				#---ZUN/ROB----#
@@ -848,6 +971,13 @@ monarchy = {
 				polempowertribal
 				# Blood and Iron
 				reformed_landstande_reform
+				# 1.10
+				xbh_scribes_torah_reform
+				modernized_bedouin_federation
+				otr_muslim_court_reform
+				bhw_government_amins
+				ibelimpieza
+				amh_colonial_almohadi_doctrine_reform
 				# ]]]
 				### ABF T6 [[[
 				#---Tocharia (TCR)----#
@@ -919,6 +1049,10 @@ monarchy = {
 				pacta_conventa
 				# pol
 				polestablishsejm
+				# 1.10
+				xbh_royal_assembly_reform
+				amh_mahdi
+				maghreb_assembly
 				# ]]]
 				### ABF Assembly Monarchist T7 [[[
 				#---Tocharia/TCR----#
@@ -967,7 +1101,18 @@ monarchy = {
 				poljews
 				# Baltic
 				blt_amber_trade_charter
+				# 1.10
+				xbh_forested_prosperity_reform
+				mrn_economic_modernization_reform
 				# ]]]
+				### ABF T8 Monarchist Reform [[[
+				#---Lithuania (LIT/LTV)----#
+					# Volok Reform
+				abf_lit_christian_volok_reform
+					# Pagan Naturalism Reform
+				abf_lit_pagan_naturalism_reform
+				#-----------------#
+				### ]]]
 			}
 		}
 		legitimation_of_power = {
@@ -979,9 +1124,17 @@ monarchy = {
 				the_social_contract_reform
 				# AB 1.9
 				slv_princes_stone_ceremony
+				# 1.10
+				xbh_crown_covenant_reform
+				adudiwanalamal
+				ibeintendancy
+				amh_realm_of_purity_reform
 				# ]]]
 				### ABF T9 Monarchist Reform [[[
 				#---Tocharia (TCR)----#
+				#---Indian Path----#
+				abf_tcr_kushan_right_conquest_reform
+				#-----------------#
 				#---Persian Path----#
 					# Macedonian Heritage 
 				abf_tcr_per_macedonian_heritage_reform
@@ -1033,6 +1186,9 @@ monarchy = {
 				lit_power_tsar
 				# 100k
 				croatian_absolutism
+				# 1.10
+				xbh_will_of_elyon_reform
+				mrn_commander_muslims_reform
 				# ]]]
 			}
 		}
@@ -1074,6 +1230,8 @@ monarchy = {
 				rustsar
 				ghujahansuz
 				sweabsolutism
+				hmd_enlightened_maghreb_reform
+				amh_global_ummah_reform
 				# pol
 				polthirdrome
 				polonenationunderthegods
@@ -1082,6 +1240,14 @@ monarchy = {
 				#---PLN:POL:PLC_Catholic----#
 					# Prometheism
 				abf_pol_catholic_republic_of_three_nations_reform
+				#-----------------#
+				#---Lithuania (LIT/LTV)----#
+					# Orthodox Tsar of All East
+				abf_lit_orthodox_tsar_east_reform
+					# Catholic Enlightened Beacon of Eastern Civilization 
+				abf_lit_westernization_reform
+					# Pagan Past, Pagan Future
+				abf_lit_pagan_past_future_reform
 				#-----------------#
 				#---Tocharia/TCR: China Path----#
 					# Sino-Yuezhi Spirit
@@ -1342,6 +1508,8 @@ republic = {
 				frarepublic
 				fragrandrepublic
 				fradictatorialconsulship
+				# 1.10
+				sll_maghrebi_pirate_republic_reform
 				# ]]]
 				### ABF Republican T1 [[[
 				#---ZAZ/Hetmanate---#
@@ -1397,6 +1565,7 @@ republic = {
 				rusvechesupremacy
 				htm_refuge
 				min_persian_admin
+				establish_the_eyalets
 				# ]]]
 				# Blood and Iron
 				bav_council_of_eight
@@ -1487,7 +1656,7 @@ republic = {
 				qollar_aghasi_regiments_reform
 				manrent_reform
 				merchant_arsenal_reform
-				# tercios_reform
+				tercios_reform
 				expanded_black_army_reform
 				theme_system_reform
 				#1.36
@@ -1682,6 +1851,7 @@ republic = {
 				ruskontsy
 				htm_kurin
 				ab_roman_provinces
+				sll_pirate_code_reform
 				# ]]]
 				### ABF Republican T7 [[[
 				#---ZAZ/Hetmanate---#
@@ -1787,6 +1957,7 @@ republic = {
 				# AB [[[
 				hansacolonial
 				htm_council
+				sll_no_gods_reform
 				# ]]]
 				### ABF Republican T11 [[[
 				#---ZAZ/Hetmanate---#
@@ -1937,6 +2108,8 @@ tribal = {
 				ab_holy_horde_reform
 				grh_ashen_horde_reform
 				magyar_tribal_union
+				# 1.10
+				bedouin_tribal_monarchy
 				# ]]]
 				### ABF Tribal T1 [[[
 				#---SHH---#
@@ -1958,6 +2131,8 @@ tribal = {
 				cmnmongol
 				mgs_ferghana
 				mgygyula
+				pastoral_society
+				tribal_chief_authority
 				# ]]]
 			}
 		}
@@ -1976,6 +2151,7 @@ tribal = {
 				mgs_footsteps
 				mgytaltos
 				mgygreek
+				travelling_scholars
 				# ]]]
 			}
 		}
@@ -2035,7 +2211,7 @@ tribal = {
 				qollar_aghasi_regiments_reform
 				manrent_reform
 				merchant_arsenal_reform
-				# tercios_reform
+				tercios_reform
 				expanded_black_army_reform
 				#1.36
 				sparapet_office
@@ -2051,6 +2227,10 @@ tribal = {
 				russian_mercenary_guard_reform 
 				mgyslavic
 				mgyispan
+				# 1.10
+				camel_cavalry
+				desert_corps
+				camel_cavalry_upgrade
 			}
 		}
 		tribal_modernization = {
@@ -2065,6 +2245,7 @@ tribal = {
 				glh_kurultai
 				cmncanon
 				mgs_patriarchate
+				contact_with_westerners
 				# ]]]
 			}
 		}
@@ -2081,6 +2262,7 @@ tribal = {
 				# AB [[[
 				mch_jin
 				AB_SHH_Modernize_Tribal_Values
+				modernized_bedouin_federation
 				# ]]]
 			}
 		}
@@ -2197,8 +2379,10 @@ theocracy = {
 				fkn_holy_knights
 				rhl_confederation_reform
 				teu_order_of_steppes
-				ab_kingdom_of_god
+                ab_kingdom_of_god
 				# ]]]
+				# 1.10
+				jannabi_qarmatian_republic
 			}
 		}
 		internal_vs_external_mission = {
@@ -2251,6 +2435,7 @@ theocracy = {
 				# AB [[[
 				rusmetropolitanschools
 				# ]]]
+				QRM_education_of_the_nomads
 			}
 		}
 		military_doctrines = {
@@ -2309,7 +2494,7 @@ theocracy = {
 				qollar_aghasi_regiments_reform
 				manrent_reform
 				merchant_arsenal_reform
-				# tercios_reform
+				tercios_reform
 				expanded_black_army_reform
 				#1.36
 				sparapet_office

@@ -19,6 +19,12 @@ country_event = {
 				value = 0
 			}
 		}
+		LIT = {
+			set_variable = {
+				which = ABF_num_of_won_battles_against_christians
+				value = 0
+			}
+		}
 		PLN = {
 			set_country_flag = abf_pln_crownpoland_popular
 		}

@@ -211,6 +211,17 @@ PLC_ideas = {
 	
 	trigger = {
 		tag = PLC
+		### ABF Modified Trigger [[[
+		NOT = {
+			has_country_flag = plc_evolved_ideas1
+		}
+		NOT = {
+			has_country_flag = abf_pol_catholic_polonized_ni_evolving_idea_1_flag
+		}
+		NOT = {
+			has_country_flag = abf_pol_catholic_polonized_ni_evolving_idea_2_flag
+		}
+		## ]]]
 	}
 	free = yes		#will be added at load.
 	
@@ -252,6 +263,14 @@ PLC2_ideas = {
 	trigger = {
 		tag = PLC
 		has_country_flag = plc_evolved_ideas1
+		### ABF Modified Trigger [[[
+		NOT = {
+			has_country_flag = abf_pol_catholic_polonized_ni_evolving_idea_1_flag
+		}
+		NOT = {
+			has_country_flag = abf_pol_catholic_polonized_ni_evolving_idea_2_flag
+		}
+		### ]]]
 	}
 	free = yes		#will be added at load.
 	

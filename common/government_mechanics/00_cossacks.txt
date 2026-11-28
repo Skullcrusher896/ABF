@@ -3,6 +3,11 @@ cossacks_mechanic = {
 	alert_icon_index = 6
 	available = {
 		has_dlc = "The Cossacks"
+		### ABF [[[
+		NOT = {
+			has_government_mechanic = cossack_militarization_abilities_mechanic
+		}
+		### ]]]
 	}
 	
 	powers = {

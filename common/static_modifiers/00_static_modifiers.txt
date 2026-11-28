@@ -53,12 +53,18 @@ difficulty_very_hard_player = {
 ##########################################################################
 
 difficulty_very_easy_ai = {
+	interest = -1
+	colony_cost_modifier = -0.9
 }
 
 difficulty_easy_ai = {
+	interest = -1
+	colony_cost_modifier = -0.9
 }
 
 difficulty_normal_ai = {
+	interest = -1
+	colony_cost_modifier = -0.9
 }
 
 difficulty_hard_ai = {
@@ -68,7 +74,7 @@ difficulty_hard_ai = {
 	interest = -1
 	ae_impact = -0.33
 	missionary_maintenance_cost = -0.15
-
+	colony_cost_modifier = -0.9
 }
 
 difficulty_very_hard_ai = {
@@ -89,6 +95,7 @@ difficulty_very_hard_ai = {
 	build_cost = -0.25
 	ae_impact = -0.33
 	missionary_maintenance_cost = -0.3
+	colony_cost_modifier = -0.5
 }
 
 
@@ -670,6 +677,7 @@ negative_stability = {
 	monthly_royalistsvpeasants = -0.25
 	# ]]]
 	monthly_authority_power = 0.05
+	monthly_caliphal_authority_power = -0.05
 }
 
 positive_mandate = {	# 100% strength at 100 mandate, 0% at 50 mandate
@@ -1170,7 +1178,7 @@ prestige = {
 	embracement_cost = -0.1
 	monthly_heir_claim_increase = 0.05
 
-	#monthly_persian_influence = 0.25
+	monthly_persian_influence = 0.25
 
 	brahmins_hindu_loyalty_modifier = 0.05
 	brahmins_muslim_loyalty_modifier = 0.05
@@ -1655,6 +1663,7 @@ autonomy_increased = {
 	picture="autonomy_increased"
 
 	#AB [[[
+	monthly_ayyubid_collective_sovereignty = 0.01
 	monthly_royalistsvpeasants = -0.05
 	#]]]]
 
@@ -1667,6 +1676,7 @@ autonomy_decreased = {
 	local_unrest = 10
 
 	#AB [[[
+	monthly_ayyubid_collective_sovereignty = -0.01
 	monthly_royalistsvpeasants = 0.05
 	#]]]]
 
@@ -2070,6 +2080,78 @@ hussite_scholar_modifier = {
 	expire_message_type = "RELIGIOUS_SCHOLAR_EXPIRY"
 	harsh_treatment_cost = -0.2
 }
+
+zahiri_scholar_modifier = {
+	religion_sub_modifier = yes # Will make icon placed next to religion modifier
+	religion = yes
+	is_scholar_modifier = yes # Tells the AI and will only show the alert if country has none
+	expire_message_type = "RELIGIOUS_SCHOLAR_EXPIRY"
+	yearly_corruption = -0.02
+}
+
+almohadi_scholar_modifier = {
+	religion_sub_modifier = yes # Will make icon placed next to religion modifier
+	religion = yes
+	is_scholar_modifier = yes # Tells the AI and will only show the alert if country has none
+	expire_message_type = "RELIGIOUS_SCHOLAR_EXPIRY"
+	manpower_recovery_speed = 0.1
+}
+
+waqifa_scholar_modifier = {
+	religion_sub_modifier = yes # Will make icon placed next to religion modifier
+	religion = yes
+	is_scholar_modifier = yes # Tells the AI and will only show the alert if country has none
+	expire_message_type = "RELIGIOUS_SCHOLAR_EXPIRY"
+	province_warscore_cost = -0.05
+}
+
+kharijite_scholar_modifier = {
+	religion_sub_modifier = yes # Will make icon placed next to religion modifier
+	religion = yes
+	is_scholar_modifier = yes # Tells the AI and will only show the alert if country has none
+	expire_message_type = "RELIGIOUS_SCHOLAR_EXPIRY"
+	manpower_in_true_faith_provinces = 0.1
+}
+
+wahbi_scholar_modifier = {
+	religion_sub_modifier = yes # Will make icon placed next to religion modifier
+	religion = yes
+	is_scholar_modifier = yes # Tells the AI and will only show the alert if country has none
+	expire_message_type = "RELIGIOUS_SCHOLAR_EXPIRY"
+	global_missionary_strength = 0.01
+}
+
+mozabite_scholar_modifier = {
+	religion_sub_modifier = yes # Will make icon placed next to religion modifier
+	religion = yes
+	is_scholar_modifier = yes # Tells the AI and will only show the alert if country has none
+	expire_message_type = "RELIGIOUS_SCHOLAR_EXPIRY"
+	same_culture_advisor_cost = -0.1
+}
+
+sufri_scholar_modifier = {
+	religion_sub_modifier = yes # Will make icon placed next to religion modifier
+	religion = yes
+	is_scholar_modifier = yes # Tells the AI and will only show the alert if country has none
+	expire_message_type = "RELIGIOUS_SCHOLAR_EXPIRY"
+	global_unrest = -1
+}
+
+najdat_scholar_modifier = {
+	religion_sub_modifier = yes # Will make icon placed next to religion modifier
+	religion = yes
+	is_scholar_modifier = yes # Tells the AI and will only show the alert if country has none
+	expire_message_type = "RELIGIOUS_SCHOLAR_EXPIRY"
+	diplomatic_reputation = 1
+}
+
+maliki_scholar_modifier_buffed = {
+	religion_sub_modifier = yes # Will make icon placed next to religion modifier
+	religion = yes
+	is_scholar_modifier = yes # Tells the AI and will only show the alert if country has none
+	expire_message_type = "RELIGIOUS_SCHOLAR_EXPIRY"
+	development_cost = -0.15
+}
 # ]]]
 
 hanafi_scholar_modifier = {
@@ -2113,6 +2195,14 @@ ismaili_scholar_modifier = {
 	legitimacy = 1
 	republican_tradition = 0.5
 	devotion = 1
+}
+
+qarmatian_scholar_modifier = {
+	religion_sub_modifier = yes # Will make icon placed next to religion modifier
+	religion = yes
+	is_scholar_modifier = yes # Tells the AI and will only show the alert if country has none
+	expire_message_type = "RELIGIOUS_SCHOLAR_EXPIRY"
+	cavalry_power = 0.1
 }
 
 jafari_scholar_modifier = {

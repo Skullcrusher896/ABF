@@ -1423,6 +1423,7 @@ cossack_second_group = {
 			}
 			custom_tooltip = AB_EMPTY
 			custom_tooltip = ABF_POL_UNIFY_POLISH_EAST_SLAVIC_TT
+			custom_tooltip = AB_EMPTY
 			hidden_effect = {
 				add_accepted_culture_or_dip_power = {
 					culture = abf_polish_eastern
@@ -3220,6 +3221,12 @@ cossack_third_group = {
 		effect = {
 			unlock_government_reform = {
 				government_reform = abf_htm_cossacks_registry_reform
+			}
+			if = {
+				limit = {
+					has_reform = cossacks_registry_reform
+				}
+				add_government_reform = abf_htm_cossacks_registry_reform
 			}
 			custom_tooltip = AB_EMPTY
 			if = {

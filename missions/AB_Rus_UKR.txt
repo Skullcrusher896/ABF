@@ -2971,6 +2971,7 @@ ab_russia_fifth_formable = {
 		effect = {
 			### ABF - new culture reward [[[
 			custom_tooltip = ABF_POL_UNIFY_POLISH_EAST_SLAVIC_TT
+			custom_tooltip = AB_EMPTY
 			hidden_effect = {
 				every_province = {
 					limit = {

@@ -1,0 +1,94 @@
+abf_lit_war_three_dukes_disaster = {
+	potential = {
+		OR = {
+			tag = LIT
+			tag = LTV
+            tag = BLT
+		}
+		OR = {
+            custom_trigger_tooltip = {
+				tooltip = ABF_LIT_ORTHODOX_PATH_TT
+				has_country_flag = lithuania_orthodox_path
+				NOT = {
+					has_country_flag = lithuania_catholic_path
+				}
+            }
+			custom_trigger_tooltip = {
+				tooltip = ABF_LIT_CATHOLIC_PATH_TT
+				has_country_flag = lithuania_catholic_path
+				NOT = {
+					has_country_flag = lithuania_orthodox_path
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = ABF_LIT_PAGAN_PATH_TT
+				has_country_flag = lithuania_pagan_path
+				NOT = {
+					has_country_flag = lithuania_orthodox_path
+				}
+				NOT = {
+					has_country_flag = lithuania_catholic_path
+				}
+			}
+        }
+		NOT = {
+			has_country_flag = abf_lit_had_three_dukes_war_flag
+		}
+		num_of_cities = 2
+		any_owned_province = {
+			is_capital = no
+			is_core = ROOT
+		}
+		government = monarchy
+		is_free_or_tributary_trigger = yes
+		uses_doom = no
+		normal_or_historical_nations = yes
+	}
+	
+	can_start = {
+		OR = {
+            has_reform = abf_lit_catholic_grand_duchy
+            has_reform = abf_lit_orthodox_grand_duchy
+        }
+	}
+	
+	can_stop = {
+		has_any_disaster = yes
+	}
+	
+	progress = {
+		modifier = {
+			factor = 1
+			tag = LTV
+		}
+		modifier = {
+			factor = 1
+			tag = LTV
+		}
+		modifier = {
+			factor = 1
+			NOT = { stability = 1 }
+		}
+		modifier = {
+			factor = 1
+			NOT = { legitimacy = 75 }
+		}
+	}
+	
+	modifier = {
+		global_unrest = 5
+		global_missionary_strength = -0.10
+		manpower_recovery_speed = -0.25
+	}
+	
+	can_end = {
+		is_at_war = no
+		NOT = { num_of_rebel_controlled_provinces = 1 }
+		NOT = { num_of_rebel_armies = 1 }
+		stability = 1
+		legitimacy = 75
+	}
+	
+	on_start = abf_lit_dukes_event.1
+	on_end = abf_lit_dukes_event.2
+}

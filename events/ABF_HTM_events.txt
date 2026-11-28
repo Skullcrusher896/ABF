@@ -1,4 +1,5 @@
 namespace = abf_hetmanate
+normal_or_historical_nations = yes
 
 #Hussar Regiments
 country_event = {

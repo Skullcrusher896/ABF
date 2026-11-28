@@ -284,6 +284,7 @@ mva_first_group2 = {
 					duration = -1
 				}
 			}
+			set_country_flag = mva_gold_development
 			custom_tooltip = MVA_GOLD
 		}
 	}

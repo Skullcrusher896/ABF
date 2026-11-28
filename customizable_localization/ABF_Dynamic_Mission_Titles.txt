@@ -1,0 +1,194 @@
+###### ---ABF Dynamic Mission Names: RUS -- ######
+
+### Lithuanian (LIT/LTV/BLT) ###
+
+
+##  convert [[ 
+defined_text = {
+    name = mission_abf_lit_convert_title
+	random = no
+    text = { 
+		localisation_key = mission_abf_lit_convert_title_catholic
+		trigger = { 
+			has_country_flag = lithuania_catholic_path
+		} 
+	}
+    text = { 
+		localisation_key = mission_abf_lit_convert_title_orthodox
+		trigger = { 
+			has_country_flag = lithuania_orthodox_path
+		} 
+	}
+}
+
+defined_text = {
+    name = mission_abf_lit_convert_desc
+	random = no
+    text = { 
+		localisation_key = mission_abf_lit_convert_desc_catholic
+		trigger = { 
+			has_country_flag = lithuania_catholic_path
+		} 
+	}
+    text = { 
+		localisation_key = mission_abf_lit_convert_desc_orthodox
+		trigger = { 
+			has_country_flag = lithuania_orthodox_path
+		} 
+	}
+}
+
+## ]]
+
+##  moravia [[ 
+defined_text = {
+    name = mission_abf_lit_moravia_title
+	random = no
+    text = { 
+		localisation_key = mission_abf_lit_moravia_title_catholic
+		trigger = { 
+			has_country_flag = lithuania_catholic_path
+		} 
+	}
+    text = { 
+		localisation_key = mission_abf_lit_moravia_title_orthodox
+		trigger = { 
+			has_country_flag = lithuania_orthodox_path
+		} 
+	}
+}
+
+defined_text = {
+    name = mission_abf_lit_moravia_desc
+	random = no
+    text = { 
+		localisation_key = mission_abf_lit_moravia_desc_catholic
+		trigger = { 
+			has_country_flag = lithuania_catholic_path
+		} 
+	}
+    text = { 
+		localisation_key = mission_abf_lit_moravia_desc_orthodox
+		trigger = { 
+			has_country_flag = lithuania_orthodox_path
+		} 
+	}
+}
+
+## ]]
+
+##  myth [[ 
+defined_text = {
+    name = mission_abf_lit_myth_title
+	random = no
+    text = { 
+		localisation_key = mission_abf_lit_myth_title_catholic
+		trigger = { 
+			has_country_flag = lithuania_catholic_path
+		} 
+	}
+    text = { 
+		localisation_key = mission_abf_lit_myth_title_orthodox
+		trigger = { 
+			has_country_flag = lithuania_orthodox_path
+		} 
+	}
+}
+
+defined_text = {
+    name = mission_abf_lit_myth_desc
+	random = no
+    text = { 
+		localisation_key = mission_abf_lit_myth_desc_catholic
+		trigger = { 
+			has_country_flag = lithuania_catholic_path
+		} 
+	}
+    text = { 
+		localisation_key = mission_abf_lit_myth_desc_orthodox
+		trigger = { 
+			has_country_flag = lithuania_orthodox_path
+		} 
+	}
+}
+
+## ]]
+
+
+##  new_culture [[ 
+defined_text = {
+    name = mission_abf_lit_new_culture_title
+	random = no
+    text = { 
+		localisation_key = mission_abf_lit_new_culture_title_catholic
+		trigger = { 
+			has_country_flag = lithuania_catholic_path
+		} 
+	}
+    text = { 
+		localisation_key = mission_abf_lit_new_culture_title_orthodox
+		trigger = { 
+			has_country_flag = lithuania_orthodox_path
+		} 
+	}
+}
+
+defined_text = {
+    name = mission_abf_lit_new_culture_desc
+	random = no
+    text = { 
+		localisation_key = mission_abf_lit_new_culture_desc_catholic
+		trigger = { 
+			has_country_flag = lithuania_catholic_path
+		} 
+	}
+    text = { 
+		localisation_key = mission_abf_lit_new_culture_desc_orthodox
+		trigger = { 
+			has_country_flag = lithuania_orthodox_path
+		} 
+	}
+}
+
+## ]]
+
+
+##  tsardom [[ 
+defined_text = {
+    name = mission_abf_lit_tsardom_title
+	random = no
+    text = { 
+		localisation_key = mission_abf_lit_tsardom_title_catholic
+		trigger = { 
+			has_country_flag = lithuania_catholic_path
+		} 
+	}
+    text = { 
+		localisation_key = mission_abf_lit_tsardom_title_orthodox
+		trigger = { 
+			has_country_flag = lithuania_orthodox_path
+		} 
+	}
+}
+
+defined_text = {
+    name = mission_abf_lit_tsardom_desc
+	random = no
+    text = { 
+		localisation_key = mission_abf_lit_tsardom_desc_catholic
+		trigger = { 
+			has_country_flag = lithuania_catholic_path
+		} 
+	}
+    text = { 
+		localisation_key = mission_abf_lit_tsardom_desc_orthodox
+		trigger = { 
+			has_country_flag = lithuania_orthodox_path
+		} 
+	}
+}
+
+## ]]
+
+
+##### ---------------------------------------------------- #####

@@ -148,7 +148,7 @@ east_asian = {	# Chinese Group
 			Zongqian Zhongxian Zhongyong Zhongyu
 		}
 		female_names = {
-			Fen Jian Wen Hejing Hejia Hexiao Zhuangjing
+			Fen Jian Wen Hejing Hejia Hexiao Zhuangjing 
 		}
 	}
 	vietnamese_new = {
@@ -238,7 +238,7 @@ east_asian = {	# Chinese Group
 			Jiwon Gwangjo Sukju Hongdo Yong-bok Jong-un Chung-hee Yeong-sil Yun-ui Myung-shin Chae-ho Chwa-jin Honghi Byong-hi
 			Hwang Jae-sang Yu-sin Wonjong Jong-seo Jangchun Museon Sung-gyeom Seungman Sun-sin Chang-ho Dae-seung Jae-suk
 			Dae-yong Eok-gi Si-min Gam-chan Chung-heon U Tong-jeon In-seon Gwanghyeon Gyun Yul Wi Im Geon Jun Mok Il Tak
-
+ 
 		}
 		female_names = {
 			Ae-jung Areum Bit-na Bo-young Bora Chae-won Chae-young Cho-hee Chun-hwa Chun-ja Da-hee Da-hyun Do-hee Eun-ah 

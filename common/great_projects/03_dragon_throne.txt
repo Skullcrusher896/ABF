@@ -178,6 +178,7 @@ yuelu_academy = {
 			innovativeness_gain = 0.75
 		}
 
+		#### ABF Conditional Modifiers [[[
 		# TCR
         conditional_modifier = {
             tooltip_potential = {
@@ -198,7 +199,7 @@ yuelu_academy = {
 				yearly_innovativeness = 0.25
             }
         }
-        # ]]]
+        ###  ]]]
 
 		#what effects happen when this tier is achieved
 		on_upgraded = {
@@ -453,6 +454,12 @@ mukden = {
 				tag = QNG
 				was_tag = QNG
 				mission_completed = tmg_recruit
+				#### ABF MODIFIED TRIGGER [[[
+				custom_trigger_tooltip = {
+                    tooltip = enable_korean_palace_tt
+                    has_country_flag = abf_tcr_china_muduken_palace_unlock_flag 
+                }
+				### ]]]
 			}
 		}
 	}
@@ -474,6 +481,12 @@ mukden = {
 				tag = QNG
 				was_tag = QNG
 				mission_completed = tmg_recruit
+				#### ABF MODIFIED TRIGGER [[[
+				custom_trigger_tooltip = {
+                    tooltip = enable_korean_palace_tt
+                    has_country_flag = abf_tcr_china_muduken_palace_unlock_flag 
+                }
+				### ]]]
 			}
 		}
 	}
@@ -487,6 +500,12 @@ mukden = {
 				tag = QNG
 				was_tag = QNG
 				mission_completed = tmg_recruit
+				#### ABF MODIFIED TRIGGER [[[
+				custom_trigger_tooltip = {
+                    tooltip = enable_korean_palace_tt
+                    has_country_flag = abf_tcr_china_muduken_palace_unlock_flag 
+                }
+				### ]]]
 			}
 		}
 	}
@@ -814,6 +833,7 @@ koreana = {
 			embracement_cost = -0.25
 		}
 
+		### ABF Conditional Mod [[[
 		# TCR
         conditional_modifier = {
             tooltip_potential = {
@@ -834,6 +854,7 @@ koreana = {
             }
         }
         # ]]]
+		### ]]]
 
 		#what effects happen when this tier is achieved
 		on_upgraded = {

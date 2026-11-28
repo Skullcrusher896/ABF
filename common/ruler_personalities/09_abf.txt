@@ -43,13 +43,80 @@ abf_heir_of_rus_personality = { #Orthodox Poland (LUD/LCT)
 }
 ### ]]]
 
-###ABF Livonia [[[
+### ABF Livonia [[[
 abf_lva_vanquisher_of_slavs = {
 	allow = {
 	}
 	idea_cost = -0.05
 	governing_capacity_modifier = 0.1
 	manpower_in_own_culture_provinces = 0.15
+	nation_designer_cost = 1000
+	
+	easy_war_chance_multiplier = 1000
+	war_chance_multiplier = 1000
+	enemy_strength_multiplier = 0.5
+	building_budget_multiplier = 2
+	wants_land = yes
+	
+	chance = {
+		modifier = {
+			factor = -2
+		}
+	}
+}
+
+### ]]]
+
+### ABF Lithuania (All Faiths) [[[
+
+# Catholic Lithuania
+abf_lit_catholic_crusader_king = {
+	allow = {
+	}
+	yearly_army_professionalism = 0.005
+	warscore_cost_vs_other_religion = -0.10
+	nation_designer_cost = 1000
+	
+	easy_war_chance_multiplier = 1000
+	war_chance_multiplier = 1000
+	enemy_strength_multiplier = 0.5
+	building_budget_multiplier = 2
+	wants_land = yes
+	
+	chance = {
+		modifier = {
+			factor = -2
+		}
+	}
+}
+
+# Orthodox Lithuania
+abf_lit_orthodox_descendant_litvin = {
+	allow = {
+	}
+	missionaries = 1
+	fire_damage_received = -0.05
+	nation_designer_cost = 1000
+	
+	easy_war_chance_multiplier = 1000
+	war_chance_multiplier = 1000
+	enemy_strength_multiplier = 0.5
+	building_budget_multiplier = 2
+	wants_land = yes
+	
+	chance = {
+		modifier = {
+			factor = -2
+		}
+	}
+}
+
+# Pagan 
+abf_lit_pagan_champion_perkunas = {
+	allow = {
+	}
+	infantry_shock = 0.15
+	yearly_corruption = -0.05
 	nation_designer_cost = 1000
 	
 	easy_war_chance_multiplier = 1000
