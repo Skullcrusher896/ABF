@@ -1659,13 +1659,10 @@ gov_rank_10 = {
 # For autonomy mechanics
 autonomy_increased = {
 	local_unrest = -10
-	
-	picture="autonomy_increased"
-
 	#AB [[[
-	monthly_ayyubid_collective_sovereignty = 0.01
 	monthly_royalistsvpeasants = -0.05
-	#]]]]
+	# ]]]
+	picture="autonomy_increased"
 
 	### ABF Commonwealth Mechanic [[[
 	monthly_commonwealth_popular_sovereignity = 0.01
@@ -1674,11 +1671,9 @@ autonomy_increased = {
 
 autonomy_decreased = {
 	local_unrest = 10
-
-	#AB [[[
-	monthly_ayyubid_collective_sovereignty = -0.01
+	# AB [[[
 	monthly_royalistsvpeasants = 0.05
-	#]]]]
+	# ]]]
 
 	### ABF Commonwealth Mechanic [[[
 	monthly_commonwealth_popular_sovereignity = -0.01

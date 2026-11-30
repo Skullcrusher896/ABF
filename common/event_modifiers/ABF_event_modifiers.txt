@@ -870,12 +870,6 @@
 				candidate_random_bonus = 1
 			}
 
-			abf_htm_streltsy = {
-				has_streltsy = yes
-				allowed_streltsy_fraction = 0.10
-				amount_of_streltsy = 10
-			}
-
 			abf_htm_danube_sich = {
 				reform_progress_growth = 0.1
 				manpower_in_culture_group_provinces = 0.1 
@@ -895,12 +889,10 @@
 			}
 
 			abf_htm_rostov = {
-				province_trade_power_value = 10
-				local_institution_spread = 0.25
+				allowed_num_of_buildings = 2
 				local_development_cost = -0.10
-				local_prosperity_growth = 0.1
-				allowed_num_of_buildings = 1
-				allowed_num_of_manufactories = 1
+				province_trade_power_value = 15
+				local_institution_spread = 0.25
 			}
 
 			abf_htm_nagaybak_host = {
@@ -950,7 +942,6 @@
 				technology_cost = -0.05
 				yearly_innovativeness = 0.10
 				global_institution_spread = 0.10
-				monthly_splendor = 1
 			}
 
 			abf_htm_vodka = {
@@ -1015,8 +1006,8 @@
 		abf_htm_uniate_church = {
 			local_missionary_strength = -1
 			local_religious_unity_contribution = -1
-			local_unrest = -4
-			trade_goods_size_modifier = 0.33
+			local_unrest = -3
+			trade_goods_size_modifier = 0.20
 			local_tax_modifier = 0.33
 		}
 		## ]]

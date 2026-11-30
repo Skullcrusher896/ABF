@@ -2194,7 +2194,7 @@ pol_catholic_second_locked = {
 		icon = mission_locked_mission
 		position = 7
 		required_missions = {
-			pol_catholic_locked_7 pol_catholic_mater_polonia
+			pol_catholic_mater_polonia
 		}
 		provinces_to_highlight = { }
 		trigger = { 
@@ -4100,7 +4100,7 @@ pol_catholic_third_locked = {
 		icon = mission_locked_mission
 		position = 8
 		required_missions = {
-			pol_catholic_locked_7 pol_catholic_locked_12 pol_catholic_locked_2 pol_catholic_locked_8
+			pol_catholic_locked_7 pol_catholic_locked_12 pol_catholic_locked_8
 		}
 		provinces_to_highlight = { }
 		trigger = { }
@@ -7327,7 +7327,7 @@ pol_catholic_fifth_locked = {
 		icon = mission_locked_mission
 		position = 8
 		required_missions = {
-			pol_catholic_locked_2 pol_catholic_locked_8
+			pol_catholic_locked_8
 		}
 		provinces_to_highlight = { }
 		trigger = { }

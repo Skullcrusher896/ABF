@@ -123,5 +123,5 @@ country_decisions = {
 		}
 		ai_importance = 500		
 	}
-
+	
 }

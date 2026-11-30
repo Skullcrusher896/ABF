@@ -1742,6 +1742,7 @@ republic = {
 				ireceithearn
 				perasawaran
 				perexpandimmortals
+				otr_cavalry_buffed
 				# ]]]
 				# Blood and Iron
 				fkn_blitzkrieg
@@ -2579,6 +2580,7 @@ theocracy = {
 				ireceithearn
 				perasawaran
 				perexpandimmortals
+				otr_cavalry_buffed
 				# ]]]
 				# Blood and Iron
 				fkn_blitzkrieg

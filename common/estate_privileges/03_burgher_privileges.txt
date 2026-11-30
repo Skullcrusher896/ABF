@@ -1454,6 +1454,10 @@ estate_burghers_private_trade_fleets = {
             max_absolutism = 5
         }
     }
+	conditional_modifier = {
+		trigger = { has_country_flag = mam_upgrade_private_trade_fleets_flag }
+		modifier = { burghers_influence_modifier = -0.1 }
+	}
 	# ]]]
 	ai_will_do = {
 		factor = 1

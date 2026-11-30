@@ -21,6 +21,7 @@ cossack_first_group = {
 			OR = {
 				area = west_dniepr_area
 				area = east_dniepr_area
+				area = chernigov_area
 			}
 			NOT = {
 				owned_by = ROOT
@@ -28,15 +29,14 @@ cossack_first_group = {
 
 		}
 		trigger = {
-			west_dniepr_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 6
+				OR = {
+					area = east_dniepr_area
+					area = west_dniepr_area
+					area = chernigov_area
+				}
 			}
-			east_dniepr_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-
 		}
 		effect = {
 			add_army_tradition = 10
@@ -104,32 +104,29 @@ cossack_first_group = {
 
 		trigger = {
 			280 = {
-				country_or_non_sovereign_subject_holds = ROOT
 				development = 25
-				OR = {
-					has_building = temple
-					has_building = cathedral
-				}
+				has_tax_building_trigger = yes
 				has_production_building_trigger = yes
 				has_trade_building_trigger = yes
+				province_has_center_of_trade_of_level = 2
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 
 		effect = {
-			set_capital = 280
+			add_prestige = 15
+			add_splendor = 100
 			custom_tooltip = AB_EMPTY
 			280 = {
+				move_capital_effect = yes
+				custom_tooltip = AB_EMPTY
 				add_province_modifier = {
 					name = htm_kyiv
 					duration = -1
 				}
-				add_great_project_tier = {
-					type = kiev_pechersk_lavra
-					tier = 1
-				}
-			}
-			custom_tooltip = AB_EMPTY
-			280 = {
+				change_trade_goods = iron
+				add_manufactory = yes
+				custom_tooltip = AB_EMPTY
 				if = {
 					limit = {
 						NOT = {
@@ -158,7 +155,7 @@ cossack_first_group = {
 		}
 
 		provinces_to_highlight = {
-			owned_by = ROOT
+			country_or_non_sovereign_subject_holds = ROOT
 			OR = {
 				NOT = {
 					OR = {
@@ -173,27 +170,32 @@ cossack_first_group = {
 		}
 
 		trigger = {
-			patriarch_authority = 0.5
-			calc_true_if = {
-				all_owned_province = {
-					has_tax_building_trigger = yes
-				}
-				amount = 15
+			OR = {
+				patriarch_authority = 0.5
+				is_defender_of_faith = yes
 			}
-			calc_true_if = {
-				all_owned_province = {
-					has_state_patriach = yes
-				}
-				amount = 30
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 15
+				religion = owner
+				has_tax_building_trigger = yes
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 30
+				has_state_patriach = yes
 			}
 		}
 
 		effect = {
+			define_advisor = {
+				type = theologian
+				skill = 3
+				cost_multiplier = 0.33
+			}
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = htm_kyiv_metro
 				duration = 7300
 			}
-			
 			custom_tooltip = HTM_DEV
 			hidden_effect = {
 				for = {
@@ -211,64 +213,20 @@ cossack_first_group = {
 			custom_tooltip = AB_EMPTY
 			if = {
 				limit = {
-					OR = {
-						280 = {
-							has_great_project = {
-								type = kiev_pechersk_lavra
-								tier = 2
-							}
-						}
-						280 = {
-							has_great_project = {
-								type = kiev_pechersk_lavra
-								tier = 3
-							}
+					280 = {
+						has_great_project = {
+							type = kiev_pechersk_lavra
+							tier = 3
 						}
 					}
 				}
-				custom_tooltip = HTM_MONUMENT
-				tooltip = {
-					add_country_modifier = {
-						name = htm_warriors
-						duration = -1
-					}
-				}
-				set_country_flag = sel_convert_steppe
-				custom_tooltip = SEL_CONVERT_STEPPE
+				custom_tooltip = HTM_280_MONUMENT_YES
+				set_country_flag = abf_htm_lavra_manpower_buff_unlock_flag
+				custom_tooltip = HTM_280_LAVRA_BUFF_UNLOCK_TT
 			}
 			else = {
-				custom_tooltip = HTM_MONUMENT_NO
-				tooltip = {
-					add_country_modifier = {
-						name = htm_warriors
-						duration = -1
-					}
-				}
-				custom_tooltip = SEL_CONVERT_STEPPE
-			}
-			hidden_effect = {
-				if = {
-					limit = {
-						OR = {
-							280 = {
-								has_great_project = {
-									type = kiev_pechersk_lavra
-									tier = 2
-								}
-							}
-							280 = {
-								has_great_project = {
-									type = kiev_pechersk_lavra
-									tier = 3
-								}
-							}
-						}
-					}
-					add_country_modifier = {
-						name = htm_warriors
-						duration = -1
-					}
-				}
+				custom_tooltip = HTM_280_MONUMENT_NO
+				custom_tooltip = HTM_280_LAVRA_BUFF_UNLOCK_TT
 			}
 		}
 	}
@@ -302,28 +260,23 @@ cossack_first_group = {
 				value = 3
 			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 10
-				region = crimea_region
-				has_road_building_trigger = yes
-			} 
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 5
-				region = crimea_region
-				has_trade_building_trigger = yes
-			}
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 1
 				region = crimea_region
 				province_has_center_of_trade_of_level = 2
 			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				region = crimea_region
+				OR = {
+					has_trade_building_trigger = yes
+					has_road_building_trigger = yes
+				}
+			} 
 		}
 
 		effect = { 
-			define_advisor = {
-				type = trader
-				skill = 3
-				cost_multiplier = 0.33
-			}
+			set_country_flag = abf_htm_road_building_bonus_flag
+			custom_tooltip = ABF_HTM_ROAD_BUILDING_BONUS_TT
 			custom_tooltip = AB_EMPTY
 			custom_tooltip = ABF_CHUMAKS_TT
 			tooltip = {
@@ -332,8 +285,9 @@ cossack_first_group = {
 					duration = -1
 				}
 			}
-			set_country_flag = abf_htm_road_building_bonus_flag
-			custom_tooltip = ABF_HTM_ROAD_BUILDING_BONUS_TT 
+			unlock_estate_privilege = {
+				estate_privilege = estate_burghers_lit_deforestation
+			} 
 			hidden_effect = {
 				every_province = {
 					limit = {
@@ -376,15 +330,16 @@ cossack_first_group = {
 			}
 		}
 
-		trigger = { 
+		trigger = {
+			accepted_culture = abf_chernomoriya_cossack_culture 
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 8
+				culture = abf_chernomoriya_cossack_culture
 				OR = {
 					area = yedisan_area
 					area = crimea_area
 					area = zaporizhia_area
 				}
-				culture = abf_chernomoriya_cossack_culture
 				NOT = {
 					local_autonomy_above_min = 10
 				}
@@ -392,7 +347,6 @@ cossack_first_group = {
 					nationalism = 1
 				}
 			}
-			accepted_culture = abf_chernomoriya_cossack_culture
 		}
 
 		effect = { 
@@ -404,10 +358,6 @@ cossack_first_group = {
 				siege = 1
 			}
 			custom_tooltip = AB_EMPTY
-			add_country_modifier = {
-				name = abf_htm_chernomoriya_cossacks
-				duration = -1
-			}
 			set_country_flag = abf_htm_chernomoriya_host_mercs_unlock
 			custom_tooltip = ABF_HTM_CHERNOMORIYA_HOST_MERCS_UNLOCK_TT
 			hidden_effect = {
@@ -416,6 +366,11 @@ cossack_first_group = {
 						merc_company = abf_merc_chernomoriya_host
 					}
 				}
+			}
+			custom_tooltip = AB_EMPTY
+			add_country_modifier = {
+				name = abf_htm_chernomoriya_cossacks
+				duration = -1
 			}
 		}
 	}
@@ -432,43 +387,29 @@ cossack_first_group = {
 		}
 		
 		trigger = {
-			1955 = {
-				owned_by = ROOT
-				development = 10
-				OR = {
-					has_trade_building_trigger = yes
-					has_dock_building_trigger = yes
-				}
-			}
 			33 = {
-				owned_by = ROOT
 				development = 20
 				has_trade_building_trigger = yes
 				OR = {
-					has_trade_building_trigger = yes
+					has_shipyard_building_trigger = yes
 					has_dock_building_trigger = yes
 				}
+				province_has_center_of_trade_of_level = 2
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			1955 = {
+				development = 15
+				has_trade_building_trigger = yes
+				OR = {
+					has_shipyard_building_trigger = yes
+					has_dock_building_trigger = yes
+				}
+				province_has_center_of_trade_of_level = 2
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 
 		effect = {
-			add_country_modifier = {
-				name = "rus_secured_white_sea"
-				duration = 3650
-			}
-			1955 = {
-				change_province_name = "Arkhangelsk"
-				rename_capital = "Arkhangelsk"
-				custom_tooltip = AB_EMPTY
-				add_province_modifier = {
-					name = "arkhangelsk_modifier"
-					duration = -1
-				}
-				add_base_tax = 2
-				add_base_production = 2
-				add_base_manpower = 2
-			}
-			custom_tooltip = AB_EMPTY
 			33 = {
 				change_province_name = "Admiralteyskaya"
 				rename_capital = "Admiralteyskaya"
@@ -481,6 +422,16 @@ cossack_first_group = {
 			}
 			set_country_flag = abf_htm_dev_neva_flag
 			custom_tooltip = ABF_HTM_DEV_NEVA_TT
+			custom_tooltip = AB_EMPTY
+			1955 = {
+				change_province_name = "Arkhangelsk"
+				rename_capital = "Arkhangelsk"
+				custom_tooltip = AB_EMPTY
+				add_province_modifier = {
+					name = "arkhangelsk_modifier"
+					duration = -1
+				}
+			}
 		}
 	}
 
@@ -490,18 +441,21 @@ cossack_first_group = {
 		required_missions = {
 			htm_true_heirs
 		}
+
 		provinces_to_highlight = { 
 			region = baltic_region
 			NOT = {
 				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
+
 		trigger = { 
 			baltic_region = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
+
 		effect = { 
 			define_advisor = {
 				type = inquisitor
@@ -544,23 +498,15 @@ cossack_first_group = {
 		}
 
 		effect = { 
+			set_country_flag = cmn_unlocked_magyar_project
+			custom_tooltip = ABF_ACCESS_MAG_STABLES_TT
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = abf_htm_danube_sich
 				duration = -1
 			}
-			set_country_flag = cmn_unlocked_magyar_project
-			custom_tooltip = ABF_ACCESS_MAG_STABLES_TT
-			custom_tooltip = AB_EMPTY
 			set_country_flag = abf_budjak_culture_spread
 			custom_tooltip = ABF_BUDJAK_CULTURE_SPREAD_TT
-			custom_tooltip = AB_EMPTY
-			carpathia_region = {
-				limit = {
-					NOT = { is_core = ROOT}
-					NOT = { owned_by = ROOT}
-				}
-				add_permanent_claim = ROOT
-			}
 		}
 	}
 
@@ -591,7 +537,7 @@ cossack_first_group = {
 				type = planner
 				skill = 3
 				religion = ROOT
-				cost_multiplier = 0.5
+				cost_multiplier = 0.33
 			}
 			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
@@ -604,21 +550,11 @@ cossack_first_group = {
 				}
 				custom_tooltip = ABF_GRANTED_EXPLORATION_EXPEDITIONS_REWARD_YES
 				set_country_flag = abf_htm_exploration_expeditions_upgrade
-				custom_tooltip = ABF_HTM_EXPLORATION_EXPEDITIONS_UPGRADE_TT
-				custom_tooltip = AB_EMPTY
-				custom_tooltip = gain_10_crownland_tt
-				hidden_effect = {
-					change_estate_land_share = {
-						estate = all 
-						share = -10 
-					}
-				}
+				custom_tooltip = ABF_HTM_EXPLORATION_EXPEDITIONS_UPGRADE_TT 
 			}
 			else = {
 				custom_tooltip = ABF_GRANTED_EXPLORATION_EXPEDITIONS_REWARD_NO
 				custom_tooltip = ABF_HTM_EXPLORATION_EXPEDITIONS_UPGRADE_TT
-				custom_tooltip = AB_EMPTY
-				custom_tooltip = gain_10_crownland_tt
 			}
 		}
 	}
@@ -639,33 +575,24 @@ cossack_first_group = {
 		}
 
 		trigger = { 
+			trading_part = {
+				trade_goods = livestock
+				value = 0.15
+			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 15
 				base_production = 8
 				trade_goods = livestock
 				has_manufactory_trigger = yes
 			}
-			trading_part = {
-				trade_goods = livestock
-				value = 0.15
-			}
 		}
 
 		effect = { 
-			add_years_of_owned_provinces_production_income = {
-				years = 5
-				trigger = {
-					trade_goods = livestock
-					country_or_non_sovereign_subject_holds = ROOT
-				}
-				custom_tooltip = ABF_FROM_LIVESTOCK
-			}
+			set_country_flag = abf_htm_host_upgrade_mechanic_flag
+			custom_tooltip = ABF_HTM_HOST_UPGRADE_MECHANIC_TT
 			custom_tooltip = AB_EMPTY
 			set_country_flag = abf_htm_upgrade_prime_herding_rights_flag
 			custom_tooltip = ABF_HTM_PRIME_HERDING_RIGHTS_PRODUCTION_BUFF_TT
-			custom_tooltip = AB_EMPTY
-			set_country_flag = abf_htm_host_upgrade_mechanic_flag
-			custom_tooltip = ABF_HTM_HOST_UPGRADE_MECHANIC_TT
 		}
 	}
 
@@ -689,7 +616,7 @@ cossack_first_group = {
 
 		trigger = { 
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 10
+				value = 5
 				development = 10
 				OR = {
 					trade_goods = wine
@@ -699,7 +626,6 @@ cossack_first_group = {
 					has_production_building_trigger = yes
 					has_manufactory_trigger = yes
 				}
-				has_road_building_trigger = yes
 			}
 		}
 
@@ -954,8 +880,6 @@ cossack_first_group = {
 		}
 
 		effect = { 
-			change_government_reform_progress = 100
-			custom_tooltip = AB_EMPTY
 			if = {
 				limit = {
 					AND = {
@@ -1069,6 +993,9 @@ cossack_second_group = {
 
 		trigger = { 
 			OR = {
+				NOT = {
+					exists = VOL
+				}
 				AND = {
 					red_ruthenia_area = {
 						type = all
@@ -1078,9 +1005,6 @@ cossack_second_group = {
 						type = all
 						country_or_non_sovereign_subject_holds = ROOT
 					}
-				}
-				NOT = {
-					exists = VOL
 				}
 			}
 		}
@@ -1135,12 +1059,14 @@ cossack_second_group = {
 			}
 		}
 		effect = { 
+			define_advisor = {
+				type = ae_advisor
+				skill = 2
+				cost_multiplier = 0.33
+			}
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = htm_unite_ruthenia
-				duration = 5475
-			}
-			add_country_modifier = {
-				name = lit_draining
 				duration = 5475
 			}
 			custom_tooltip = LIT_NEGATE_DEV
@@ -1154,10 +1080,6 @@ cossack_second_group = {
 						duration = -1
 					}
 				}
-			}
-			custom_tooltip = AB_EMPTY
-			poland_region = {
-				add_permanent_claim = ROOT
 			}
 		}
 	}
@@ -1239,21 +1161,35 @@ cossack_second_group = {
 
 		trigger = { 
 			2410 = {
-				owned_by = ROOT
-				religion = ROOT
 				development = 20
-				has_dock_building_trigger = yes
-				has_shipyard_building_trigger = yes
+				has_trade_building_trigger = yes
+				has_tax_building_trigger = yes
+				OR = {
+					has_dock_building_trigger = yes
+					has_shipyard_building_trigger = yes
+				}
+				culture_group = owner
+				religion = owner
+				country_or_non_sovereign_subject_holds = ROOT
 			}
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 4
+			crimea_area = {
+				type = all
 				development = 10
-				area = crimea_area
+				has_tax_building_trigger = yes
 				has_road_building_trigger = yes
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 
 		effect = { 
+			custom_tooltip = ABF_HTM_2410_BUILDINGS_TT
+			hidden_effect = {
+				2410 = {
+					add_or_upgrade_dock_building = yes
+					add_or_upgrade_shipyard_building = yes
+				}
+			}
+			custom_tooltip = AB_EMPTY
 			2410 = {
 				change_province_name = "Sevastopol"
 				rename_capital = "Sevastopol"
@@ -1263,11 +1199,6 @@ cossack_second_group = {
 					name = rus_sevastopol
 					duration = -1
 				}
-				upgrade_dock_building = yes
-				upgrade_shipyard_building = yes
-			}
-			custom_tooltip = AB_EMPTY
-			2410 = {
 				if = {
 					limit = {
 						NOT = { province_has_center_of_trade_of_level = 1 }
@@ -1304,16 +1235,21 @@ cossack_second_group = {
 
 		}
 		trigger = {
-			novgorod_area = {
-				type = all
+			310 = {
 				country_or_non_sovereign_subject_holds = ROOT
 			}
-			karelia_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 6
+				OR = {
+					area = novgorod_area
+					area = karelia_area
+				}
 			}
 		}
 		effect = {
+			set_country_flag = enable_special_trader_flag
+			custom_tooltip = POL_TRADER_SCALING
+			custom_tooltip = AB_EMPTY
 			310 = {
 				add_province_modifier = {
 					name = htm_great_city
@@ -1332,8 +1268,6 @@ cossack_second_group = {
 					add_center_of_trade_level = 1
 				}
 			}
-			set_country_flag = enable_special_trader_flag
-			custom_tooltip = POL_TRADER_SCALING
 			custom_tooltip = AB_EMPTY
 			bothnia_area = {
 				limit = {
@@ -1394,36 +1328,26 @@ cossack_second_group = {
 			}
 		}
 
-		trigger = { 
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 16
-				region = poland_region
-				NOT = {
-					nationalism = 5
-				}
-				NOT = {
-					local_autonomy_above_min = 10
-				}
-			}
+		trigger = {
 			NOT = {
 				OR = {
 					exists = POL
 					exists = PLC
 				}
+			} 
+			poland_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 
 		effect = {
-			set_country_flag = abf_htm_hussar_spawn_event
-			custom_tooltip = ABF_HTM_HUSSAR_SPAWN_TT
-			hidden_effect = {
-				country_event = {
-					id = abf_hetmanate.1
-				}
+			poland_region = {
+				add_nationalism = -20
+				add_local_autonomy = -20
 			}
 			custom_tooltip = AB_EMPTY
 			custom_tooltip = ABF_POL_UNIFY_POLISH_EAST_SLAVIC_TT
-			custom_tooltip = AB_EMPTY
 			hidden_effect = {
 				add_accepted_culture_or_dip_power = {
 					culture = abf_polish_eastern
@@ -1465,12 +1389,38 @@ cossack_second_group = {
 					change_original_culture = abf_polish_eastern
 				}
 			}
+			custom_tooltip = AB_EMPTY
 			carpathia_region = {
 				limit = {
 					NOT = { is_core = ROOT }
 					NOT = { is_permanent_claim = ROOT }
 				}
 				add_permanent_claim = ROOT
+			}
+			custom_tooltip = AB_EMPTY
+			if = {
+				limit = {
+					OR = {
+						has_idea_group = aristocracy_ideas
+						has_idea_group = horde_gov_ideas
+					}
+				}
+				custom_tooltip = ABF_HTM_HUSSAR_YES
+				set_country_flag = abf_htm_hussar_spawn_event
+				country_event = {
+					id = abf_hetmanate.1
+				}
+				custom_tooltip = ABF_HTM_HUSSAR_SPAWN_MISSION_TT
+			}
+			else = {
+				custom_tooltip = ABF_HTM_HUSSAR_NO
+				tooltip = {
+					country_event = {
+						id = abf_hetmanate.1
+					}
+				}
+				custom_tooltip = AB_EMPTY
+				custom_tooltip = ABF_HTM_HUSSAR_SPAWN_MISSION_TT
 			}
 		}
 	}
@@ -1481,21 +1431,22 @@ cossack_second_group = {
 		required_missions = {
 			htm_ural
 		}
+
 		provinces_to_highlight = {
 			region = west_siberia_region
 			has_discovered = ROOT
 			NOT = {
 				country_or_non_sovereign_subject_holds = ROOT
 			}
-
 		}
+
 		trigger = {
 			num_of_owned_provinces_with = {
 				region = west_siberia_region
 				value = 15
 			}
-
 		}
+
 		effect = {
 			define_conquistador = {
 				name = "Yermak Timofeyevich"
@@ -1505,10 +1456,6 @@ cossack_second_group = {
 				siege = 0
 			}
 			custom_tooltip = AB_EMPTY
-			add_country_modifier = {
-				name = ibe_colonization
-				duration = 7300
-			}
 			custom_tooltip = HTM_SIBERIA
 			tooltip = {
 				add_province_modifier = {
@@ -1526,6 +1473,10 @@ cossack_second_group = {
 						duration = 7300
 					}
 				}
+			}
+			add_country_modifier = {
+				name = ibe_colonization
+				duration = 7300
 			}
 		}
 	}
@@ -1816,8 +1767,13 @@ cossack_second_group = {
 		}
 
 		trigger = { 
-			prestige = 50
-			production_income_percentage = 0.25
+			OR = {
+				mercantilism = 25
+				estate_loyalty = {
+					estate = estate_burghers
+					loyalty = 60
+				}
+			}
 			OR = {
 				trading_bonus = {
 					trade_goods = grain
@@ -1826,6 +1782,17 @@ cossack_second_group = {
 				trading_bonus = {
 					trade_goods = wine
 					value = yes
+				}
+			}
+			num_of_owned_provinces_with = {
+				value = 20
+				OR = {
+					trade_goods = grain
+					trade_goods = wine
+				}
+				OR = {
+					has_production_building_trigger = yes
+					has_manufactory_trigger = yes
 				}
 			}
 		}
@@ -1858,12 +1825,20 @@ cossack_second_group = {
 		provinces_to_highlight = { }
 
 		trigger = { 
-			reform_level = 3
 			republican_tradition = 90
 			monthly_adm = 8
+			monthly_mil = 8
+			has_mil_advisor_2 = yes
+			has_adm_advisor_2 = yes
 		}
 
 		effect = { 
+			add_country_modifier = {
+				name = abf_htm_expand_military_council
+				duration = 7300
+			}
+			custom_tooltip = ABF_HTM_GENERAL_RECRUITED_REFORM_MODIFIER_MECHANIC_TT
+			custom_tooltip = AB_EMPTY
 			custom_tooltip = ABF_HTM_EMPOWER_COSSACK_COUNCIL_BUFF_TT
 			hidden_effect = {
 				unlock_government_reform = {
@@ -1876,12 +1851,6 @@ cossack_second_group = {
 					add_government_reform = abf_htm_council_buffed
 				}
 			}
-			custom_tooltip = AB_EMPTY
-			add_country_modifier = {
-				name = abf_htm_expand_military_council
-				duration = 7300
-			}
-			custom_tooltip = ABF_HTM_GENERAL_RECRUITED_REFORM_MODIFIER_MECHANIC_TT
 		}
 	}
 
@@ -1923,15 +1892,15 @@ cossack_second_group = {
 		}
 
 		effect = { 
-			add_country_modifier = {
-				name = abf_htm_appoint_colonels
-				duration = -1
-			}
 			set_country_flag = abf_htm_chernihiv_order_unlocked
 			set_country_flag = abf_htm_starodub_order_unlocked
 			set_country_flag = abf_htm_lubny_order_unlocked
 			custom_tooltip = ABF_HTM_UNLOCK_MORE_REGIMENTAL_DISTRICTS_TT
 			custom_tooltip = AB_EMPTY
+			add_country_modifier = {
+				name = abf_htm_appoint_colonels
+				duration = -1
+			}
 			set_country_flag = abf_generals_grant_cossack_loyalty
 			custom_tooltip = ABF_COSSACK_GENERAL_LOYALTY_TT
 			custom_tooltip = AB_EMPTY
@@ -1995,12 +1964,19 @@ cossack_second_group = {
 		trigger = {
 			army_size_percentage = 1.0
 			army_professionalism = 0.75
-			army_tradition = 75
+			army_tradition = 80
 			monthly_mil = 12
 			has_government_power = {
 				mechanic_type = cossack_militarization_mechanic
 				power_type = cossack_militarized_society
 				value = 100
+			}
+			5014 = {
+				base_manpower = 10
+				has_fort_building_trigger = yes
+				has_forcelimit_building_trigger = yes
+				has_manpower_building_trigger = yes
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 50
@@ -2010,15 +1986,12 @@ cossack_second_group = {
 					has_forcelimit_building_trigger = yes
 				}
 			}
-			5014 = {
-				has_fort_building_trigger = yes
-				has_forcelimit_building_trigger = yes
-				has_manpower_building_trigger = yes
-				base_manpower = 10
-			}
 		}
 
 		effect = { 
+			set_country_flag = abf_htm_reification_mil_buff
+			custom_tooltip = ABF_HTM_REIFICATION_MIL_BUFF_TT
+			custom_tooltip = AB_EMPTY
 			set_country_flag = abf_htm_nova_sich_unlock_flag
 			custom_tooltip = ABF_HTM_NOVA_SICH_UNLOCK_TT
 			hidden_effect = {
@@ -2039,9 +2012,6 @@ cossack_second_group = {
 					}
 				}
 			}
-			custom_tooltip = AB_EMPTY
-			set_country_flag = abf_htm_reification_mil_buff
-			custom_tooltip = ABF_HTM_REIFICATION_MIL_BUFF_TT
 		}
 	}
 }
@@ -2065,8 +2035,7 @@ cossack_third_group = {
 		provinces_to_highlight = { }
 
 		trigger = { 
-			army_size_percentage = 1
-			num_of_generals = 1
+			army_size_percentage = 0.85
 		}
 
 		effect = { 
@@ -2147,25 +2116,11 @@ cossack_third_group = {
 
 		trigger = { 
 			tag = HTM
-			stability = 3
-			monthly_mil = 9
 		}
 
 		effect = { 
 			country_event = {
 				id = abf_hetmanate.4
-			}
-			custom_tooltip = AB_EMPTY
-			ruthenia_region = {
-				limit = {
-					NOT = {
-						is_core = ROOT
-					}
-					NOT = {
-						owned_by = ROOT
-					}
-				}
-				add_permanent_claim = ROOT
 			}
 		}
 	}
@@ -2188,13 +2143,15 @@ cossack_third_group = {
 		}
 
 		trigger = {
-			astrakhan_area = {
-				type = all
+			466 = {
 				country_or_non_sovereign_subject_holds = ROOT
 			}
-			lower_don_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 5
+				OR = {
+					area = astrakhan_area
+					area = lower_don_area
+				}
 			}
 		}
 
@@ -2205,16 +2162,6 @@ cossack_third_group = {
 				name = htm_ended_yoke
 				duration = 9125
 			}
-			custom_tooltip = remove_tatar_yoke_debuff
-			hidden_effect = {
-				every_country = {
-					limit = {
-						has_country_modifier = rus_tatar_yoke
-					}
-					remove_country_modifier = rus_tatar_yoke
-				}
-			}
-			custom_tooltip = AB_EMPTY
 			set_country_flag = abf_htm_povolzyhe_cossack_culture_spread
 			custom_tooltip = ABF_HTM_POVOLZYHE_COSSACK_SPREAD_TT
 			custom_tooltip = AB_EMPTY
@@ -2223,6 +2170,28 @@ cossack_third_group = {
 				every_province = {
 					limit = {
 						is_core = GLH
+						NOT = {
+							is_core = ROOT
+						}
+						NOT = {
+							is_permanent_claim = ROOT
+						}
+					}
+					add_permanent_claim = ROOT
+				}
+				dagestan_area = {
+					limit = {
+						NOT = {
+							is_core = ROOT
+						}
+						NOT = {
+							is_permanent_claim = ROOT
+						}
+					}
+					add_permanent_claim = ROOT
+				}
+				circassia_area = {
+					limit = {
 						NOT = {
 							is_core = ROOT
 						}
@@ -2255,25 +2224,16 @@ cossack_third_group = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
 			}
-			custom_trigger_tooltip = {
-				tooltip = ABF_HTM_NO_RUS_ARMY_TRIGGER_TT
-				NOT = {
-					any_country = {
-						capital_scope = { region = russia_region }
-						army_size = ROOT
-					}
-				}
-			}
 		}
 
 		effect = { 
+			set_country_flag = abf_htm_cossack_militarization_interactions_buff1
+			custom_tooltip = ABF_HTM_COSSACK_MILITARIZATION_INTERACTIONS_COST_BUFF_TT
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = abf_htm_free_ruthenia
 				duration = -1
 			}
-			set_country_flag = abf_htm_cossack_militarization_interactions_buff1
-			custom_tooltip = ABF_HTM_COSSACK_MILITARIZATION_INTERACTIONS_COST_BUFF_TT
-			custom_tooltip = AB_EMPTY
 			russia_region = {
 				limit = {
 					NOT = {
@@ -2306,7 +2266,6 @@ cossack_third_group = {
 		}
 
 		trigger = { 
-			stability = 3
 			russia_region = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
@@ -2318,7 +2277,10 @@ cossack_third_group = {
 		}
 
 		effect = { 
-			set_government_rank = 3
+			country_event = {
+				id = abf_hetmanate.6
+			}
+			custom_tooltip = AB_EMPTY
 			custom_tooltip = NOV_PP
 			hidden_effect = {
 				add_power_projection = {
@@ -2327,24 +2289,22 @@ cossack_third_group = {
 				}
 			}
 			custom_tooltip = AB_EMPTY
-			country_event = {
-				id = abf_hetmanate.6
-			}
-			custom_tooltip = AB_EMPTY
 			add_ruler_modifier = {
 				name = htm_heir
 				duration = -1
 			}
-			custom_tooltip = ABF_HTM_STRELTSY_UNLOCK_TT
-			hidden_effect = {
-				add_country_modifier = {
-					name = abf_htm_streltsy
-					duration = -1
-					hidden = yes
-				}
-			}
-			custom_tooltip = AB_EMPTY
 			baltic_region = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				add_permanent_claim = ROOT
+			}
+			poland_region = {
 				limit = {
 					NOT = {
 						is_core = ROOT
@@ -2366,18 +2326,7 @@ cossack_third_group = {
 				}
 				add_permanent_claim = ROOT
 			}
-			circassia_area = {
-				limit = {
-					NOT = {
-						is_core = ROOT
-					}
-					NOT = {
-						owned_by = ROOT
-					}
-				}
-				add_permanent_claim = ROOT
-			}
-			dagestan_area = {
+			central_asia_region = {
 				limit = {
 					NOT = {
 						is_core = ROOT
@@ -2510,7 +2459,7 @@ cossack_third_group = {
 			730 = {
 				is_strongest_trade_power = ROOT
 			}
-			num_of_owned_provinces_with = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 15
 				region = manchuria_region
 			}
@@ -2530,14 +2479,6 @@ cossack_third_group = {
 			}
 			set_country_flag = abf_kharbinskiye_cossack_culture_spread
 			custom_tooltip = ABF_KHARBINSKIYE_COSSACK_CULTURE_TT
-			custom_tooltip = AB_EMPTY
-			manchuria_region = {
-				limit = {
-					NOT = { is_core = ROOT}
-					NOT = { owned_by = ROOT}
-				}
-				add_permanent_claim = ROOT
-			}
 			custom_tooltip = AB_EMPTY
 			if = {
 				limit = {
@@ -2602,18 +2543,18 @@ cossack_third_group = {
 
 		trigger = { 
 			monthly_income = 12
-			monthly_mil = 6
 			has_wartaxes = yes
 			is_in_deficit = no
 		}
 
 		effect = {
+			set_country_flag = abf_htm_reification_buff1
+			custom_tooltip = ABF_HTM_REIFICATION_BUFF1_TT
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = naz_military_readiness
 				duration = 9125
 			}
-			set_country_flag = abf_htm_reification_buff1
-			custom_tooltip = ABF_HTM_REIFICATION_BUFF1_TT
 		}
 	}
 
@@ -2637,10 +2578,6 @@ cossack_third_group = {
 		trigger = { 
 			OR = {
 				AND = {
-					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-						value = 10
-						has_tax_building_trigger = yes
-					}
 					patriarch_authority = 0.25
 					num_of_estate_privileges = {
 						estate = estate_church
@@ -2650,13 +2587,17 @@ cossack_third_group = {
 						estate = estate_church
 						influence = 60
 					}
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						value = 10
+						has_tax_building_trigger = yes
+					}
 				}
 				AND = {
+					republican_tradition = 75
 					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 						value = 10
 						has_courthouse_building_trigger = yes
 					}
-					republican_tradition = 75
 					NOT = {
 						estate_influence = {
 							estate = estate_church
@@ -2690,22 +2631,6 @@ cossack_third_group = {
 					name = pol_unity_by_faith
 					duration = 7300
 				}
-				custom_tooltip = CRN_CHURCH_UPGRADE
-				hidden_effect = {
-					for = {
-						amount = 5
-						effect = "
-							random_owned_province = {
-								limit = {
-									has_building = temple
-								}
-								remove_building = temple
-								add_building = cathedral
-							}
-						"
-					}
-				}
-				custom_tooltip = AB_EMPTY
 				set_country_flag = xbh_religious_state_buff2
 				custom_tooltip = XBH_RELIGIOUS_STATE_PRIVILEGE2
 			}
@@ -2717,8 +2642,6 @@ cossack_third_group = {
 						duration = 7300
 					}
 				}
-				custom_tooltip = CRN_CHURCH_UPGRADE
-				custom_tooltip = AB_EMPTY
 				custom_tooltip = XBH_RELIGIOUS_STATE_PRIVILEGE2
 			}
 			custom_tooltip = AB_EMPTY
@@ -2738,10 +2661,6 @@ cossack_third_group = {
 				}
 				custom_tooltip = ABF_HTM_CURBED_CLERGY_YES
 				set_country_flag = abf_htm_curbed_clergy_flag
-				add_country_modifier = {
-					name = "lom_administration"
-					duration = 5475
-				}
 				custom_tooltip = LOM_AUTONOMY
 				hidden_effect = {
 					every_owned_province = {
@@ -2749,11 +2668,14 @@ cossack_third_group = {
 					}
 				}
 				custom_tooltip = AB_EMPTY
+				add_country_modifier = {
+					name = "lom_administration"
+					duration = 5475
+				}
 				change_estate_land_share = {
 					estate = estate_church
 					share = -5
 				}
-				custom_tooltip = AB_EMPTY
 				add_estate_influence_modifier = {
 					estate = estate_church
 					influence = -10
@@ -2770,17 +2692,16 @@ cossack_third_group = {
 			else = {
 				custom_tooltip = ABF_HTM_CURBED_CLERGY_NO
 				tooltip = {
+					custom_tooltip = LOM_AUTONOMY
+					custom_tooltip = AB_EMPTY
 					add_country_modifier = {
 						name = "lom_administration"
 						duration = 5475
 					}
-					custom_tooltip = LOM_AUTONOMY
-					custom_tooltip = AB_EMPTY
 					change_estate_land_share = {
 						estate = estate_church
 						share = -5
 					}
-					custom_tooltip = AB_EMPTY
 					add_estate_influence_modifier = {
 						estate = estate_church
 						influence = -10
@@ -2807,21 +2728,6 @@ cossack_third_group = {
 		provinces_to_highlight = { }
 
 		trigger = { 
-			OR = {
-				production_income_percentage = 0.30
-				trade_income_percentage = 0.30
-				tax_income_percentage = 0.30
-			}
-			mercantilism = 25
-			inflation = 0
-			estate_loyalty = {
-				estate = estate_burghers
-				loyalty = 60
-			}
-			num_of_estate_privileges = {
-				estate = estate_burghers
-				value = 3
-			}
 			custom_trigger_tooltip = {
 				tooltip = ABF_HTM_CHOICE_OF_ECO
 				reform_level = 8
@@ -2830,6 +2736,20 @@ cossack_third_group = {
 					has_reform = abf_htm_mixed_economy
 					has_reform = abf_htm_urbanization
 				}
+			}
+			inflation = 0
+			mercantilism = 25
+			estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 60
+			}
+			num_of_estate_privileges = {
+				estate = estate_burghers
+				value = 3
+			}
+			num_of_estate_agendas_completed = {
+				estate = estate_burghers
+				value = 3
 			}
 		}
 
@@ -2843,16 +2763,11 @@ cossack_third_group = {
 					has_reform = abf_htm_urbanization
 				}
 				custom_tooltip = ABF_HTM_URBANIZED_YES
-				set_country_flag = ven_scaling_planner
-				custom_tooltip = VEN_SCALING_PLANNER
-				custom_tooltip = AB_EMPTY
 				set_country_flag = rmg_monetary_policy_no_power_cost_flag
 				custom_tooltip = RMG_MONETARY_POLICY_NO_POWER
 			}
 			else = {
 				custom_tooltip = ABF_HTM_URBANIZED_NO
-				custom_tooltip = VEN_SCALING_PLANNER
-				custom_tooltip = AB_EMPTY
 				custom_tooltip = RMG_MONETARY_POLICY_NO_POWER
 			}
 			custom_tooltip = AB_EMPTY
@@ -2906,16 +2821,11 @@ cossack_third_group = {
 		}
 	
 		provinces_to_highlight = { 
-			
+			country_or_non_sovereign_subject_holds = ROOT
 		}
 
 		trigger = { 
-			trade_income_percentage = 0.25
-			mercantilism = 40
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 3
-				province_has_center_of_trade_of_level = 3
-			}
+			mercantilism = 35
 			280 = {
 				trade_share = {
 					country = ROOT
@@ -2934,7 +2844,12 @@ cossack_third_group = {
 					share = 50
 				}
 			}
-			num_of_light_ship = 15
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 3
+				development = 30
+				has_trade_building_trigger = yes
+				province_has_center_of_trade_of_level = 3
+			}
 		}
 
 		effect = {
@@ -2944,13 +2859,16 @@ cossack_third_group = {
 				cost_multiplier = 0.67
 			}
 			custom_tooltip = AB_EMPTY
+			custom_tooltip = HMD_enable_trading_policy_maximize_profit_upgraded_tt
+			hidden_effect = {
+				enable_trading_policy = { policy = maximize_profit_upgraded }
+				disable_trading_policy = { policy = maximize_profit }
+			}
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = abf_htm_levy_customs
 				duration = -1
 			}
-			enable_trading_policy = { policy = hostile_trading_upgraded }
-			enable_trading_policy = { policy = improve_inland_routes_upgraded }
-			enable_trading_policy = { policy = establish_communities_upgraded }
 		}
 	}
 
@@ -2964,11 +2882,6 @@ cossack_third_group = {
 		}
 
 		trigger = { 
-			283 = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			republican_tradition = 80
-			reform_level = 3
 			custom_trigger_tooltip = {
 				tooltip = ABF_FORMED_HETMANATE_TT
 				OR = {
@@ -2979,6 +2892,10 @@ cossack_third_group = {
 					was_tag = ZAZ
 					tag = HTM
 				}
+			}
+			republican_tradition = 75
+			283 = {
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 
@@ -3027,18 +2944,13 @@ cossack_third_group = {
 		}
 		provinces_to_highlight = { }
 		trigger = { 
-			tag = HTM
-			num_of_cavalry = 10
+			num_of_cavalry = 20
 			has_global_modifier_value = {
 				which = cavalry_power
 				value = 0.4
 			}
 		}
 		effect = { 
-			add_country_modifier = {
-				name = htm_cossack_horde
-				duration = 9125
-			}
 			custom_tooltip = SEL_CAVALRY
 			custom_tooltip = AB_EMPTY
 			hidden_effect = {
@@ -3144,6 +3056,11 @@ cossack_third_group = {
 				set_country_flag = htm_evolved_ideas1
 				swap_free_idea_group = yes
 			}
+			custom_tooltip = AB_EMPTY
+			add_country_modifier = {
+				name = htm_cossack_horde
+				duration = 9125
+			}
 		}
 	}
 
@@ -3188,9 +3105,6 @@ cossack_third_group = {
 			unlock_government_reform = {
 				government_reform = abf_htm_regimental_rule
 			}
-			custom_tooltip = AB_EMPTY
-			set_country_flag = abf_tcr_tradition_from_manpower_buildings
-			custom_tooltip = ABF_TCR_MANPOWER_BUILDINGS_GRANT_TRADITION_TT
 		}
 	}
 
@@ -3206,8 +3120,8 @@ cossack_third_group = {
 
 		trigger = { 
 			army_size = 100
-			army_tradition = 75
 			num_of_cossacks = 50
+			army_tradition = 75
 			estate_loyalty = {
 				estate = estate_cossacks
 				loyalty = 70
@@ -3270,13 +3184,24 @@ cossack_third_group = {
 		provinces_to_highlight = { }
 
 		trigger = {
-			army_size = 125
-			army_tradition = 95
-			power_projection = 80
 			reform_level = 13
+			power_projection = 80
+			army_tradition = 95
+			army_size = 125
 		}
 
 		effect = {
+			set_country_flag = rmg_winning_war_ae
+			custom_tooltip = RMG_WINNING_WAR_REDUCE_AE
+			custom_tooltip = AB_EMPTY
+			custom_tooltip = ABF_HTM_WINNING_BATTLES_COSSACK_FURY_TT
+			set_country_flag = abf_htm_battles_cossack_fury
+			tooltip = {
+				add_country_modifier = {
+					name = abf_htm_cossack_fury_debuff
+					duration = 30
+				}
+			}
 			custom_tooltip = HTM_COSSACK_THREAT
 			tooltip = {
 				custom_tooltip = HTM_THREAT
@@ -3298,17 +3223,6 @@ cossack_third_group = {
 					}
 				}
 			}
-			custom_tooltip = AB_EMPTY
-			custom_tooltip = ABF_HTM_WINNING_BATTLES_COSSACK_FURY_TT
-			set_country_flag = abf_htm_battles_cossack_fury
-			tooltip = {
-				add_country_modifier = {
-					name = abf_htm_cossack_fury_debuff
-					duration = 30
-				}
-			}
-			set_country_flag = rmg_winning_war_ae
-			custom_tooltip = RMG_WINNING_WAR_REDUCE_AE
 		}
 	}
 }
@@ -3339,21 +3253,17 @@ cossack_fourth_group = {
 
 		trigger = { 
 			OR = {
+				NOT = {
+					exists = GLH
+				}
 				has_spy_network_in = {
 					who = GLH
 					value = 40
-				}
-				NOT = {
-					exists = GLH
 				}
 			}
 		}
 
 		effect = { 
-			add_country_modifier = {
-				name = htm_mongol_towns
-				duration = 5475
-			}
 			custom_tooltip = HTM_FOG
 			hidden_effect = {
 				GLH = {
@@ -3361,6 +3271,10 @@ cossack_fourth_group = {
 				}
 			}
 			custom_tooltip = AB_EMPTY
+			add_country_modifier = {
+				name = htm_mongol_towns
+				duration = 5475
+			}
 			yedisan_area = {
 				limit = {
 					NOT = {
@@ -3506,44 +3420,21 @@ cossack_fourth_group = {
 				amount = 10
 			}
 			custom_tooltip = AB_EMPTY
+			custom_tooltip = remove_tatar_yoke_debuff
+			hidden_effect = {
+				every_country = {
+					limit = {
+						has_country_modifier = rus_tatar_yoke
+					}
+					remove_country_modifier = rus_tatar_yoke
+				}
+			}
+			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = htm_rally_cossacks
 				duration = 7300
 			}
-			azov_area = {
-				limit = {
-					NOT = {
-						is_core = ROOT
-					}
-					NOT = {
-						owned_by = ROOT
-					}
-				}
-				add_permanent_claim = ROOT
-			}
-			crimea_area = {
-				limit = {
-					NOT = {
-						is_core = ROOT
-					}
-					NOT = {
-						owned_by = ROOT
-					}
-				}
-				add_permanent_claim = ROOT
-			}
-			lower_don_area = {
-				limit = {
-					NOT = {
-						is_core = ROOT
-					}
-					NOT = {
-						owned_by = ROOT
-					}
-				}
-				add_permanent_claim = ROOT
-			}
-			astrakhan_area = {
+			crimea_region = {
 				limit = {
 					NOT = {
 						is_core = ROOT
@@ -3647,13 +3538,15 @@ cossack_fourth_group = {
 
 		trigger = { 
 			286 = {
-				country_or_non_sovereign_subject_holds = ROOT
 				development = 20
 				has_tax_building_trigger = yes
-				has_road_building_trigger = yes
-				has_dock_building_trigger = yes
 				has_trade_building_trigger = yes
 				has_production_building_trigger = yes
+				OR = {
+					has_dock_building_trigger = yes
+					has_shipyard_building_trigger = yes
+				}
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 
@@ -3668,9 +3561,6 @@ cossack_fourth_group = {
 					duration = -1
 				}
 				change_trade_goods = iron
-			}
-			custom_tooltip = AB_EMPTY
-			286 = {
 				if = {
 					limit = {
 						NOT = { province_has_center_of_trade_of_level = 1 }
@@ -3709,17 +3599,16 @@ cossack_fourth_group = {
 		}
 
 		trigger = {
-			moscow_area = {
-				type = all
+			295 = {
 				country_or_non_sovereign_subject_holds = ROOT
 			}
-			vladimir_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			suzdal_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 5
+				OR = {
+					area = moscow_area
+					area = vladimir_area
+					area = suzdal_area
+				}
 			}
 		}
 
@@ -3740,12 +3629,6 @@ cossack_fourth_group = {
 					}
 				}
 				custom_tooltip = HTM_RURIK
-				tooltip = {
-					add_country_modifier = {
-						name = htm_thrones
-						duration = -1
-					}
-				}
 				custom_tooltip = add_5_crown_land_share
 				hidden_effect = {
 					change_estate_land_share = {
@@ -3753,16 +3636,24 @@ cossack_fourth_group = {
 						share = -5
 					}
 				}
-			}
-			else = {
-				custom_tooltip = HTM_RURIK_NO
+				custom_tooltip = AB_EMPTY
 				tooltip = {
 					add_country_modifier = {
 						name = htm_thrones
 						duration = -1
 					}
 				}
+			}
+			else = {
+				custom_tooltip = HTM_RURIK_NO
 				custom_tooltip = add_5_crown_land_share
+				custom_tooltip = AB_EMPTY
+				tooltip = {
+					add_country_modifier = {
+						name = htm_thrones
+						duration = -1
+					}
+				}
 			}
 			hidden_effect = {
 				if = {
@@ -3894,6 +3785,13 @@ cossack_fourth_group = {
 					name = "siberian_fur_production"
 					duration = 7300
 				}
+			}
+			manchuria_region = {
+				limit = {
+					NOT = { is_core = ROOT}
+					NOT = { owned_by = ROOT}
+				}
+				add_permanent_claim = ROOT
 			}
 			cascadia_region = {
 				limit = {
@@ -4137,6 +4035,19 @@ cossack_fourth_group = {
 		}
 
 		effect = {
+			custom_tooltip = ABF_HTM_STEPPE_DEVELOPMENT_TT
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						has_terrain = steppe
+					}
+					add_province_modifier = {
+						name = abf_htm_steppe_dev
+						duration = -1
+					}
+				}
+			}
+			custom_tooltip = AB_EMPTY
 			custom_tooltip = HTM_NEW_TOWNS
 			tooltip = {
 				add_province_modifier = {
@@ -4156,19 +4067,6 @@ cossack_fourth_group = {
 					}
 				}
 			}
-			custom_tooltip = ABF_HTM_STEPPE_DEVELOPMENT_TT
-			hidden_effect = {
-				every_owned_province = {
-					limit = {
-						has_terrain = steppe
-					}
-					add_province_modifier = {
-						name = abf_htm_steppe_dev
-						duration = -1
-					}
-				}
-			}
-			custom_tooltip = AB_EMPTY
 			set_country_flag = nci_speed_up_cultures
 			custom_tooltip = NCI_SPEED_UP
 		}
@@ -4182,15 +4080,7 @@ cossack_fourth_group = {
 		}
 		provinces_to_highlight = { }
 
-		trigger = { 
-			num_of_estate_agendas_completed = {
-				estate = estate_cossacks
-				value = 3
-			}
-			num_of_estate_privileges = {
-				estate = estate_cossacks
-				value = 4
-			}
+		trigger = { 		
 			estate_loyalty = {
 				estate = estate_cossacks
 				loyalty = 70
@@ -4199,14 +4089,19 @@ cossack_fourth_group = {
 				estate = estate_cossacks
 				influence = 60
 			}
+			num_of_estate_privileges = {
+				estate = estate_cossacks
+				value = 4
+			}
+			num_of_estate_agendas_completed = {
+				estate = estate_cossacks
+				value = 3
+			}
 		}
 
 		effect = {
-			define_advisor = {
-				type = dragoon
-				skill = 3
-				cost_multiplier = 0.33
-			}
+			set_country_flag = abf_htm_cossack_raised_loyalty
+			custom_tooltip = ABF_HTM_COSSACK_RAISED_LOYALTY_TT
 			custom_tooltip = AB_EMPTY
 			custom_tooltip = ABF_UNLOCK_STARSHYNA_ESTATE_PRIVILEGE_TT
 			hidden_effect = {
@@ -4214,9 +4109,6 @@ cossack_fourth_group = {
 					estate_privilege = estate_cossacks_abf_htm_starshyna_council
 				}
 			}
-			custom_tooltip = AB_EMPTY
-			set_country_flag = abf_htm_cossack_raised_loyalty
-			custom_tooltip = ABF_HTM_COSSACK_RAISED_LOYALTY_TT
 		}
 	}
 
@@ -4234,17 +4126,7 @@ cossack_fourth_group = {
 			}
 		}
 
-		trigger = {
-			production_income_percentage = 0.30 
-			num_of_trading_bonuses = 1
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 15
-				base_production = 8
-				OR = {
-					has_manufactory_trigger = yes
-					has_production_building_trigger = yes
-				}
-			}
+		trigger = { 
 			estate_loyalty = {
 				estate = estate_burghers
 				loyalty = 60
@@ -4253,21 +4135,29 @@ cossack_fourth_group = {
 				estate = estate_cossacks
 				loyalty = 60
 			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				base_production = 6
+				OR = {
+					has_manufactory_trigger = yes
+					has_production_building_trigger = yes
+				}
+			}
 		}
 
 		effect = { 
-			define_advisor = {
-				type = natural_scientist
-				skill = 3
-				cost_multiplier = 0.67
-			}
-			custom_tooltip = AB_EMPTY
 			add_years_of_owned_provinces_production_income = {
-				years = 0.5
+				years = 1
 				trigger = {
 					has_production_building_trigger = yes
 				}
 				custom_tooltip = INCOME_FROM_WORKSHOPS_DESC
+			}
+			custom_tooltip = AB_EMPTY
+			define_advisor = {
+				type = natural_scientist
+				skill = 3
+				cost_multiplier = 0.67
 			}
 			custom_tooltip = AB_EMPTY
 			custom_tooltip = FRC_PRODUCTION
@@ -4444,25 +4334,21 @@ cossack_fifth_group = {
 		 }
 
 		trigger = {
-			diplomatic_reputation = 2
-			prestige = 25
 			stability = 1
-			calc_true_if = {
-				amount = 1
-				any_country = {
-					alliance_with = ROOT
-					government = monarchy
-					has_opinion = {
-						who = ROOT
-						value = 150
-					}
+			prestige = 25
+			diplomatic_reputation = 2
+			any_ally = {
+				government = monarchy
+				has_opinion = {
+					who = ROOT
+					value = 150
 				}
 			}
 		 }
 
 		effect = {
-			set_country_flag = abf_htm_cossack_refund
-			custom_tooltip = ABF_HTM_COSSACK_REFUND_TT
+			set_country_flag = abf_htm_recieve_fleeing_serfs_buff
+			custom_tooltip = ABF_HTM_RECIEVE_SERFS_BUFF_TT
 			custom_tooltip = AB_EMPTY
 			set_country_flag = abf_htm_haven_mechanic
 			custom_tooltip = ABF_HTM_HAVEN_MECHANIC_TT
@@ -4471,9 +4357,6 @@ cossack_fifth_group = {
 					id = abf_hetmanate.9
 				}
 			}
-			custom_tooltip = AB_EMPTY 
-			set_country_flag = abf_htm_recieve_fleeing_serfs_buff
-			custom_tooltip = ABF_HTM_RECIEVE_SERFS_BUFF_TT
 		}
 	}
 
@@ -4493,11 +4376,11 @@ cossack_fifth_group = {
 
 		trigger = { 
 			accepted_culture = crimean
-			stability = 2
 			crimea_region = {				
 				type = all
 				NOT = { local_autonomy_above_min = 10 }
 				NOT = { nationalism = 5 }
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 		
@@ -4505,23 +4388,6 @@ cossack_fifth_group = {
 		effect = { 
 			country_event = {
 				id = abf_hetmanate.2
-			}
-			custom_tooltip = AB_EMPTY
-			set_country_flag = abf_htm_tolerate_tatars_malus_buff
-			custom_tooltip = ABF_HTM_TOLERATE_TATARS_MALUS_BUFF_TT
-			hidden_effect = {
-				every_owned_province = {
-					limit = {
-						AND = {
-							culture_group = tartar
-							has_owner_accepted_culture = no
-						}
-					}
-					add_province_modifier = {
-						name = abf_pol_culture_modifier
-						duration = -1
-					}
-				}
 			}
 			custom_tooltip = AB_EMPTY
 			set_country_flag = ABF_htm_raiding_parties_interaction_buff
@@ -4549,17 +4415,20 @@ cossack_fifth_group = {
 		}
 
 		trigger = { 
-			num_of_estate_agendas_completed = {
-				estate = estate_burghers
-				value = 3
-			}
 			estate_loyalty = {
 				estate = estate_burghers
 				loyalty = 60
 			}
-			num_of_light_ship = 10
+			num_of_estate_privileges = {
+				estate = estate_burghers
+				value = 3
+			}
+			num_of_estate_agendas_completed = {
+				estate = estate_burghers
+				value = 2
+			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 10
+				value = 15
 				has_road_building_trigger = yes
 				OR = {
 					area = astrakhan_area
@@ -4574,22 +4443,12 @@ cossack_fifth_group = {
 		}
 
 		effect = {
-			define_advisor = {
-				type = trader
-				skill = 3
-				cost_multiplier = 0.33
-			}
-			custom_tooltip = AB_EMPTY
 			custom_tooltip = ABF_UNLOCK_BELYANA_ESTATE_PRIVILEGE_TT
 			hidden_effect = {
 				unlock_estate_privilege = {
 					estate_privilege = estate_burghers_abf_htm_belyana_trade
 				}
 			} 
-			custom_tooltip = AB_EMPTY
-			unlock_estate_privilege = {
-				estate_privilege = estate_burghers_lit_deforestation
-			}
 		}
 	}
 
@@ -4601,20 +4460,19 @@ cossack_fifth_group = {
 		}
 
 		provinces_to_highlight = { 
-			area = azov_area
-			area = lower_don_area
+			OR = {
+				area = azov_area
+				area = lower_don_area
+			}
 			NOT = {
 				culture = abf_don_cossack_culture
 			}
 		}
 
 		trigger = { 
+			accepted_culture = abf_don_cossack_culture
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 5
-				OR = {
-					area = azov_area
-					area = lower_don_area
-				}
 				culture = abf_don_cossack_culture
 				NOT = {
 					local_autonomy_above_min = 10
@@ -4622,8 +4480,11 @@ cossack_fifth_group = {
 				NOT = {
 					nationalism = 1
 				}
+				OR = {
+					area = azov_area
+					area = lower_don_area
+				}
 			}
-			accepted_culture = abf_don_cossack_culture
 		}
 
 		effect = { 
@@ -4635,16 +4496,17 @@ cossack_fifth_group = {
 				siege = 2
 			}
 			custom_tooltip = AB_EMPTY
-			add_country_modifier = {
-				name = abf_htm_don_kuban_cossacks
-				duration = -1
-			}
 			set_country_flag = abf_htm_don_kuban_host_mercs_unlock
 			custom_tooltip = ABF_HTM_DON_KUBAN_HOST_MERCS_UNLOCK_TT
 			hidden_effect = {
 				unlock_merc_company = {
                     merc_company = abf_merc_don_kuban_host
                 }
+			}
+			custom_tooltip = AB_EMPTY
+			add_country_modifier = {
+				name = abf_htm_don_kuban_cossacks
+				duration = -1
 			}
 		}
 	}
@@ -4676,14 +4538,11 @@ cossack_fifth_group = {
 		}
 
 		trigger = {
-			republican_tradition = 100
-			stability = 3 
-			crown_land_share = 50
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 25
-				base_manpower = 5
-				has_tax_building_trigger = yes
+			OR = {
+				republican_tradition = 100
+				stability = 3 
 			}
+			crown_land_share = 50
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 10
 				OR = {
@@ -4693,21 +4552,14 @@ cossack_fifth_group = {
 				development = 10
 				has_manufactory_trigger = yes
 			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 25
+				base_manpower = 5
+				has_tax_building_trigger = yes
+			}
 		}
 
 		effect = {
-			unlock_government_reform = {
-				government_reform = abf_htm_kurin_buffed
-			}
-			hidden_effect = {
-				if = {
-					limit = {
-						has_reform = htm_kurin
-					}
-					add_government_reform = abf_htm_kurin_buffed
-				}
-			}
-			custom_tooltip = AB_EMPTY
 			custom_tooltip = ABF_HTM_TIMED_BUILDING_TAX
 			hidden_effect = {
 				add_country_modifier = {
@@ -4731,6 +4583,18 @@ cossack_fifth_group = {
                     "
                 }
 			}
+			custom_tooltip = AB_EMPTY
+			unlock_government_reform = {
+				government_reform = abf_htm_kurin_buffed
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_reform = htm_kurin
+					}
+					add_government_reform = abf_htm_kurin_buffed
+				}
+			}
 		}
 	}
 
@@ -4753,6 +4617,13 @@ cossack_fifth_group = {
 		}
 
 		effect = { 
+			add_country_modifier = {
+				name = abf_htm_nagaybak_host
+				duration = -1
+			}
+			set_country_flag = abf_nagaybak_culture_spread
+			custom_tooltip = ABF_NAGAYBAK_CULTURE_SPREAD_TT
+			custom_tooltip = AB_EMPTY
 			central_asia_region = {
 				limit = {
 					owned_by = ROOT
@@ -4762,13 +4633,6 @@ cossack_fifth_group = {
 					duration = 7300
 				}
 			}
-			add_country_modifier = {
-				name = abf_htm_nagaybak_host
-				duration = -1
-			}
-			set_country_flag = abf_nagaybak_culture_spread
-			custom_tooltip = ABF_NAGAYBAK_CULTURE_SPREAD_TT
-			custom_tooltip = AB_EMPTY
 			central_asia_region = {
 				limit = {
 					NOT = { is_core = ROOT}
@@ -4798,23 +4662,17 @@ cossack_fifth_group = {
 
 		trigger = { 
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 40
-				region = central_asia_region
-			}
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 25
 				region = central_asia_region
 				culture_group = east_slavic
 			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 40
+				region = central_asia_region
+			}
 		}
 
 		effect = {
-			define_advisor = {
-				type = dragoon
-				skill = 5
-				cost_multiplier = 0.67
-			}
-			custom_tooltip = AB_EMPTY
 			custom_tooltip = RUS_CENTRAL_ASIA
 			hidden_effect = {
 				every_owned_province = {
@@ -4824,6 +4682,13 @@ cossack_fifth_group = {
 					add_local_autonomy = -25
 				}
 			}
+			custom_tooltip = AB_EMPTY
+			define_advisor = {
+				type = dragoon
+				skill = 5
+				cost_multiplier = 0.67
+			}
+			custom_tooltip = AB_EMPTY
 			set_country_flag = abf_htm_nagaybak_culture_expanded_spread
 			custom_tooltip = ABF_HTM_NAGAYBAK_CULTURE_EXPANDED_SPREAD_TT
 			custom_tooltip = AB_EMPTY
@@ -4848,33 +4713,45 @@ cossack_fifth_group = {
 		}
 
 		trigger = {
+			2613 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 15
 				region = cascadia_region
 			}
-			2613 = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
 		}
 
 		effect = {
+			set_country_flag = pap_scaling_colonist
+			custom_tooltip = PAP_SCALING_COLONIST
+			custom_tooltip = AB_EMPTY
 			2613 = {
 				change_province_name = "Novo-Arkhangelsk"
 				rename_capital = "Novo-Arkhangelsk"
-				add_base_tax = 1
-				add_base_production = 1
-				add_base_manpower = 1
+				custom_tooltip = AB_EMPTY
+				if = {
+					limit = {
+						NOT = {
+							province_has_center_of_trade_of_level = 1
+						}
+					}
+					center_of_trade = 1
+				}
+				else_if = {
+					limit = {
+						NOT = {
+							province_has_center_of_trade_of_level = 3
+						}
+					}
+					add_center_of_trade_level = 1
+				}
 			}
 			custom_tooltip = AB_EMPTY
 			add_country_modifier = {
 				name = "rus_alaska_modifier"
 				duration = 7300
 			}
-			set_country_flag = pap_scaling_colonist
-			custom_tooltip = PAP_SCALING_COLONIST
-			custom_tooltip = AB_EMPTY
-			set_country_flag = hansa_buff_new_world_charters_flag
-			custom_tooltip = HAS_NEW_WORLD_CHARTERS_PRIVILEGE
 		}
 	}
 
@@ -4898,7 +4775,6 @@ cossack_fifth_group = {
 		}
 
 		trigger = { 
-			inflation = 0
 			monthly_income = 50
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 5
@@ -4949,22 +4825,13 @@ cossack_fifth_group = {
 		}
 
 		trigger = { 
-			splendor = 100
-			OR = {
-				employed_advisor = {
-					type = scholar
-				}
-				employed_advisor = {
-					type = in_advisor
-				}
-				employed_advisor = {
-					type = visionary
-				}
-			}
+			monthly_adm = 9
+			prestige = 25
 			OR = {
 				innovativeness = 20
 				has_idea_group = innovativeness_ideas
 			}
+			has_adm_advisor = yes
 		}
 
 		effect = { 
@@ -5020,10 +4887,13 @@ cossack_fifth_group = {
 		}
 
 		trigger = { 
-			prestige = 50
+			OR = {
+				num_of_completed_idea_groups_adm = { amount = 1 }
+				num_of_completed_idea_groups_dip = { amount = 1 }
+			}
 			280 = {
-				country_or_non_sovereign_subject_holds = ROOT
 				development = 30
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 			OR = {
 				innovativeness = 40
@@ -5031,22 +4901,17 @@ cossack_fifth_group = {
 					has_building = university
 				}
 			}
-			OR = {
-				num_of_completed_idea_groups_adm = { amount = 1 }
-				num_of_completed_idea_groups_dip = { amount = 1 }
-			}
 		}
 
 		effect = {
+			change_innovativeness = 3
+			custom_tooltip = AB_EMPTY
 			280 = {
 				add_province_modifier = {
 					name = abf_htm_kyiv_collegium
 					duration = -1
 				}
-				add_or_upgrade_courthouse_building = yes
-			}
-			280 = {
-				add_or_upgrade_university_building = yes
+				add_building = university
 			}
 			custom_tooltip = AB_EMPTY
 			set_country_flag = koj_scholar_chance
@@ -5066,16 +4931,10 @@ cossack_fifth_group = {
 		}
 
 		trigger = {
+			prestige = 75
+			splendor = 200
 			OR = {
-				splendor = 400
-				prestige = 75
-			}
-			OR = {
-				advisor = in_advisor
-				advisor = artist
-				advisor = visionary
-				advisor = architect
-				advisor = philosopher
+				has_adm_advisor_3 = yes
 				has_estate_privilege = estate_burghers_patronage_of_the_arts
 			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
@@ -5090,6 +4949,9 @@ cossack_fifth_group = {
 				name = abf_htm_flourshing_arts
 				duration = 7300
 			}
+			set_country_flag = AB_SHH_improved_patronage_privilege
+			custom_tooltip = AB_SHH_patronage_arts_empowered_tt
+			custom_tooltip = AB_EMPTY
 			custom_tooltip = GER_GOLDEN_AGE
             hidden_effect = {
                 if = {
@@ -5101,9 +4963,6 @@ cossack_fifth_group = {
                     extend_golden_age = 360
                 }
             }
-			custom_tooltip = AB_EMPTY
-			set_country_flag = AB_SHH_improved_patronage_privilege
-			custom_tooltip = AB_SHH_patronage_arts_empowered_tt
 		}
 	}
 }

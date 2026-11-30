@@ -103,3 +103,36 @@ ab_is_italy_tag_trigger = {
 		}
 	}
 }
+
+is_nizzarids_or_nizzarid_caliphate_trigger = {
+	custom_trigger_tooltip = {
+		tooltip = AB_IS_NIZZARIDS
+		OR = {
+			tag = NAZ
+			AND = {
+				tag = TCL
+				was_tag = NAZ
+			}
+		}
+	}
+}
+
+# EU4 has no generic trigger for royal marriage mechanics.
+# Keep this list in sync whenever government reforms add or remove royal_marriage = yes
+# (or if a monarchy/tribal reform sets royal_marriage = no).
+ab_can_royal_marry_trigger = {
+	OR = {
+		government = monarchy
+		government = tribal
+		has_reform = signoria_reform
+		has_reform = dutch_republic
+		has_reform = dynastic_rulership_reform
+		has_reform = dutch_theocracy_reform
+		has_reform = ajuuraan_theocracy_reform
+		has_reform = commander_king_reform
+		has_reform = admiral_king_reform
+		has_reform = signoria
+		has_reform = noble_republic
+		has_reform = dutch_republic_legacy
+	}
+}

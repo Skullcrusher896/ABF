@@ -287,7 +287,6 @@ diwan_three = {
 holy_order_salihiyya = {
     icon = GFX_holy_order_salihiyya
     trigger = {
-        tag = HSN
         has_country_flag = hsn_unlock_salihiyya
     }
     cost = 50
@@ -313,7 +312,6 @@ holy_order_salihiyya = {
 holy_order_jamdariyya = {
     icon = GFX_holy_order_jamdariyya
     trigger = {
-        tag = HSN
         has_country_flag = hsn_unlock_jamdariyya
     }
     cost = 50
@@ -339,7 +337,6 @@ holy_order_jamdariyya = {
 holy_order_bahriyya = {
     icon = GFX_holy_order_bahriyya
     trigger = {
-        tag = HSN
         has_country_flag = hsn_unlock_bahriyya
     }
     cost = 50

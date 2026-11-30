@@ -81,7 +81,6 @@ ab_merc_santiago = {
     home_province = 206
 	sprites = { westerngfx_sprite_pack }
     trigger = {
-		tag = IBE
 		has_government_attribute = unlocks_knights_of_santiago
 	}
 	modifier = { land_morale = 0.2 }

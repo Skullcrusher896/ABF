@@ -134,7 +134,7 @@
 #--------------------------------------------------------------------------------------------------------------------#
 
 #----Poles---#
- ABF_POL_UNIFY_POLISH_EAST_SLAVIC_TT: "Unifies §YPolan§!, §YLendian§!, §YVistulan§!, and §YMazovian§! into the §YEast Slavic Lendish§! culture"
+ ABF_POL_UNIFY_POLISH_EAST_SLAVIC_TT: "§GUnifies§! §YPolan§!, §YLendian§!, §YVistulan§!, and §YMazovian§! into the §YLendish§!, a member of the §YEast Slavic§! culture group."
 #--------------------------------------------------------------------------------------------------------------------#
 
 #----Moravia---#
@@ -225,7 +225,7 @@ ABF_CLOTH_PROVINCES: "Every owned province that produces §YCloth§! will receiv
 ABF_SALT_PROVINCES: "Every owned province that produces §YSalt§! will receive:"
 ABF_WOOL_PROVINCES: "Every owned province that produces §YWool§! will receive:"
 ABF_HAS_150_REFORM_PROGRESS_YES: "£yes£ If we complete this mission while we have §G150§! Government Reform Progress, we will also receive:"
-ABF_HAS_150_REFORM_PROGRESS_NO: "£no£ If we complete this mission while we have §YG50§! Government Reform Progress, we will also receive:"
+ABF_HAS_150_REFORM_PROGRESS_NO: "£no£ If we complete this mission while we have §G150§! Government Reform Progress, we will also receive:"
 ABF_INCOME_FROM_LIVESTOCK_PRODUCTION: "from §YTax§! and §YProduction§! buildings in §YLivestock§! producing provinces."
 ABF_CHRISTIAN_YES: "£yes£ If we complete this mission while we we are §YChristian§!, we will also receive:"
 ABF_CHRISTIAN_NO: "£no£ If we complete this mission while we are §YChristian§!, we will also receive:"
