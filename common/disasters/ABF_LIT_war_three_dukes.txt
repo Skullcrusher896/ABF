@@ -49,6 +49,7 @@ abf_lit_war_three_dukes_disaster = {
 		OR = {
             has_reform = abf_lit_catholic_grand_duchy
             has_reform = abf_lit_orthodox_grand_duchy
+			has_reform = abf_lit_pagan_baltic_federation
         }
 	}
 	
