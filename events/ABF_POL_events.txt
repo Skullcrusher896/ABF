@@ -176,19 +176,6 @@ country_event = {
 	option = {
 		name = abf_pol_events.2.a
 
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = ABF_POL_POLONIZED_COMMONWEALTH
-				has_country_flag = abf_pol_polonize_rus
-			}
-			NOT = {
-				custom_trigger_tooltip = {
-					tooltip = ABF_POL_CATHOLIC_INTERMARIUM_PATH_TRIGGER_TT
-					has_country_flag = abf_catholic_poland_intermarium_enabled_flag
-				}
-			}
-		}
-
 		set_country_flag = nci_speed_up_cultures
 		custom_tooltip = NCI_SPEED_UP
 		custom_tooltip = AB_EMPTY
@@ -201,19 +188,6 @@ country_event = {
 	
 	option = {
 		name = abf_pol_events.2.b
-
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = ABF_POL_CATHOLIC_INTERMARIUM_PATH_TRIGGER_TT
-				has_country_flag = abf_catholic_poland_intermarium_enabled_flag
-			}
-			NOT = {
-				custom_trigger_tooltip = {
-					tooltip = ABF_POL_POLONIZED_COMMONWEALTH
-					has_country_flag = abf_pol_polonize_rus
-				}
-			}
-		}
 
 		set_country_flag = abf_pol_commonwealth_tartar_access
 		custom_tooltip = ABF_POL_TARTAR_COMMMONWEALTH_INTERACTION_BUFF_TT
